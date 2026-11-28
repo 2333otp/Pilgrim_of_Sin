@@ -544,6 +544,8 @@ namespace PilgrimOfSin.StateMachine
                     Boss.FaceDirection(_kickFace, dt, 12f);
                     _animTime += dt;
                     Boss.Feedback.Tick(Progress);
+                    if (Progress >= c.kickCamReleaseRatio)
+                        Boss.EndKickCamera();   // 提早交回鏡頭：俯衝前玩家就要看清楚（重複呼叫無害）
                     if (!_kickFired && Progress >= c.kickImpactRatio)
                     {
                         _kickFired = true;

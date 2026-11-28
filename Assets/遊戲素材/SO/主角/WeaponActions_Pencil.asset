@@ -168,7 +168,7 @@ MonoBehaviour:
       boneName: 
       positionOffset: {x: 0, y: 0, z: 0}
       rotationOffset: {x: 0, y: 0, z: 0}
-      normalizedTime: 0
+      normalizedTime: 0.505
       followBone: 0
       lifetime: 0
   - stateName: WeaponSwitch_Pencil
@@ -278,7 +278,14 @@ MonoBehaviour:
       voiceTaiwanese: []
       voiceVolume: 1
       voiceNormalizedTime: 0
-      vfx: []
+      vfx:
+      - prefab: {fileID: 8662500761505484649, guid: 718835a27c25f1241b9fe9e1e7438433, type: 3}
+        boneName: DEF-hand_attach.R
+        positionOffset: {x: 0, y: -1, z: -0.2}
+        rotationOffset: {x: 90, y: 0, z: 180}
+        normalizedTime: 0.4
+        followBone: 0
+        lifetime: 0
     n2:
       clip: {fileID: 7400000, guid: 49c6a26ea53f16a4ea3c899e65e62138, type: 2}
       speed: 1
@@ -317,7 +324,14 @@ MonoBehaviour:
       voiceTaiwanese: []
       voiceVolume: 1
       voiceNormalizedTime: 0
-      vfx: []
+      vfx:
+      - prefab: {fileID: 8662500761505484649, guid: 718835a27c25f1241b9fe9e1e7438433, type: 3}
+        boneName: 
+        positionOffset: {x: 0, y: 0, z: -0.2}
+        rotationOffset: {x: 90, y: 0, z: 180}
+        normalizedTime: 0
+        followBone: 0
+        lifetime: 0
     n3:
       clip: {fileID: 7400000, guid: 4713010be3a0a214588548223197c725, type: 2}
       speed: 1
@@ -370,7 +384,14 @@ MonoBehaviour:
       voiceTaiwanese: []
       voiceVolume: 1
       voiceNormalizedTime: 0
-      vfx: []
+      vfx:
+      - prefab: {fileID: 8662500761505484649, guid: 50125936195a4ab4daa5280a0fbecfa1, type: 3}
+        boneName: 
+        positionOffset: {x: 0.5, y: 0, z: 0}
+        rotationOffset: {x: 15, y: 0, z: 270}
+        normalizedTime: 0.603
+        followBone: 0
+        lifetime: 0
     n4:
       clip: {fileID: 7400000, guid: 2a1f393ab4db3cd4383dc8080786e721, type: 2}
       speed: 1
@@ -423,7 +444,14 @@ MonoBehaviour:
       voiceTaiwanese: []
       voiceVolume: 1
       voiceNormalizedTime: 0
-      vfx: []
+      vfx:
+      - prefab: {fileID: 8662500761505484649, guid: e212bae2cc0582b4f8b5ac88ab9bce6d, type: 3}
+        boneName: 
+        positionOffset: {x: 0, y: 0.7, z: 0}
+        rotationOffset: {x: 0, y: 225, z: 90}
+        normalizedTime: 0.32
+        followBone: 0
+        lifetime: 0
     c1:
       clip: {fileID: 7400000, guid: 196554a877914044d8c83b4fdee883cd, type: 2}
       speed: 1

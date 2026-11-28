@@ -73,7 +73,14 @@ MonoBehaviour:
     voiceTaiwanese: []
     voiceVolume: 1
     voiceNormalizedTime: 0
-    vfx: []
+    vfx:
+    - prefab: {fileID: 2045826760702146929, guid: 0c342af056532a9479ec7cc65934ac3e, type: 3}
+      boneName: 
+      positionOffset: {x: 0, y: 1.5, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 0}
+      normalizedTime: 0
+      followBone: 0
+      lifetime: 0
     cameraShake: 0
     cameraShakeNormalizedTime: 0
     damage: 0
@@ -94,7 +101,14 @@ MonoBehaviour:
     voiceTaiwanese: []
     voiceVolume: 1
     voiceNormalizedTime: 0
-    vfx: []
+    vfx:
+    - prefab: {fileID: 2045826760702146929, guid: 7ce64f4e68ed8be46b816dcd05daac3d, type: 3}
+      boneName: 
+      positionOffset: {x: 0, y: 1.5, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 0}
+      normalizedTime: 0
+      followBone: 0
+      lifetime: 0
     cameraShake: 0
     cameraShakeNormalizedTime: 0
     damage: 0

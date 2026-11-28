@@ -362,7 +362,7 @@ namespace PilgrimOfSin.StateMachine
 
         [Min(0.01f)]
         [Tooltip("鏡頭視線追 Boss 的平滑時間（秒）。越大越慢半拍、越看得到 Boss 飛過的上方場景。")]
-        public float kickCamLookSmooth = 0.4f;
+        public float kickCamLookSmooth = 0.2f;
 
         [Tooltip("鏡頭看向 Boss 腳底往上多高（m）。")]
         public float kickCamLookHeight = 2f;
@@ -374,8 +374,12 @@ namespace PilgrimOfSin.StateMachine
         [Min(0f)] [Tooltip("切進演出鏡頭的過渡秒數。")]
         public float kickCamBlendIn = 0.6f;
 
-        [Min(0f)] [Tooltip("踢翻結束後淡回操作視角的秒數。")]
-        public float kickCamBlendOut = 0.8f;
+        [Range(0f, 1f)]
+        [Tooltip("踢翻動畫播到這個比例就把鏡頭交回玩家（開始淡回操作視角）。越小越早，讓玩家有時間看清楚俯衝。\n1 = 踢翻動畫播完才交回。")]
+        public float kickCamReleaseRatio = 0.4f;
+
+        [Min(0f)] [Tooltip("淡回操作視角的秒數。")]
+        public float kickCamBlendOut = 0.4f;
 
         [Header("踢翻 (Kick)")]
         [Tooltip("踢翻：例如踢擊聲、喊聲（時間點可對到下面的踢中幀）。")]
