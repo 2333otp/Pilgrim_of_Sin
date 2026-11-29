@@ -7589,6 +7589,8 @@ MonoBehaviour:
   _scale: {fileID: 41600402}
   _scaleHitbox: {fileID: 1434837447}
   _spawner: {fileID: 942762640}
+  _cameraController: {fileID: 0}
+  _kickCameraAnchor: {fileID: 0}
   _balanceWindowDuration: 12
   _playerDamageBoostMultiplier: 3
   _bossAttackBoostMultiplier: 1.5
@@ -7598,7 +7600,6 @@ MonoBehaviour:
   _scaleKickHitboxDelay: 0.35
   _scaleKickHitboxDuration: 0.7
   _introDuration: 0.9
-  _runAnimReferenceSpeed: 4.5
   _hpGateCount: 0
 --- !u!54 &942762638
 Rigidbody:
@@ -8104,6 +8105,8 @@ MonoBehaviour:
   _scale: {fileID: 41600402}
   _scaleHitbox: {fileID: 1434837447}
   _spawner: {fileID: 0}
+  _cameraController: {fileID: 0}
+  _kickCameraAnchor: {fileID: 0}
   _balanceWindowDuration: 12
   _playerDamageBoostMultiplier: 3
   _bossAttackBoostMultiplier: 1.5
@@ -8113,7 +8116,6 @@ MonoBehaviour:
   _scaleKickHitboxDelay: 0.35
   _scaleKickHitboxDuration: 0.7
   _introDuration: 0.9
-  _runAnimReferenceSpeed: 4.5
   _hpGateCount: 0
 --- !u!54 &1046915400
 Rigidbody:
