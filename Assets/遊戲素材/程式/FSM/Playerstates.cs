@@ -994,9 +994,12 @@ namespace PilgrimOfSin.StateMachine
 
             if (progress >= 1f)
             {
-                // 可以接停頓連打：播完後再留一小段寬限，讓「停半拍」再按的 ⬜ 還接得到
+                // 可以接停頓連打：播完後再留一小段寬限，讓「停半拍」再按的 ⬜ 還接得到。
+                // 寬限中動畫不能停在最後一格（會被看成「動作播完卡住」）：播完就開始淡回待機，
+                // 狀態留在攻擊裡繼續收 ⬜；真的出停頓連打時 AttackClipPlayer.Play 會從目前的淡出權重接回來。
                 if (pauseEligible)
                 {
+                    if (_graceTimer <= 0f) Player.ClipPlayer.Stop(0.15f);
                     _graceTimer += dt;
                     if (_graceTimer <= _set.pauseGraceSeconds) return;
                 }

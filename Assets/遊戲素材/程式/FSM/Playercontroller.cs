@@ -520,6 +520,7 @@ namespace PilgrimOfSin.StateMachine
         public void RequestWeaponSwitch(int index)
         {
             if (!_enableWeaponSwitch) return;
+            if (WeaponLock.IsLocked(index)) return;         // 這階段鎖住的武器（見 WeaponLock）
             if (_weaponSwitchCdTimer > 0f) return;          // CD 未到
             if (Combat != null && Combat.CurrentWeaponIndex == index) return; // 已是當前武器
             PendingWeaponIndex = index;
@@ -532,6 +533,7 @@ namespace PilgrimOfSin.StateMachine
         /// </summary>
         public void BufferWeaponSwitch(int index)
         {
+            if (WeaponLock.IsLocked(index)) return;
             if (Combat != null && Combat.CurrentWeaponIndex == index) return;
             PendingWeaponIndex = index;
         }

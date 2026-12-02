@@ -235,8 +235,36 @@ MonoBehaviour:
       cancelRatio: 0.8
       damage: 0
       hitWindows:
-      - start: 0
-        end: 0.821
+      - start: 0.057
+        end: 0.229
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.314
+        end: 0.457
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.543
+        end: 0.8
         damage: 0
         weight: 1
         customHitbox: 0
@@ -274,8 +302,8 @@ MonoBehaviour:
       cancelRatio: 0.87
       damage: 0
       hitWindows:
-      - start: 0.323
-        end: 0.516
+      - start: 0.333
+        end: 0.436
         damage: 0
         weight: 1
         customHitbox: 0
@@ -288,22 +316,8 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.677
-        end: 0.806
-        damage: 0
-        weight: 1
-        customHitbox: 0
-        hitbox:
-          shape: 0
-          anchor: 0
-          offset: {x: 0, y: 0.83, z: 0.7}
-          rotation: {x: 0, y: 0, z: 0}
-          size: {x: 1.8, y: 1.8, z: 1.8}
-          motion: 0
-          projectileDistance: 6
-        impact: 0
-      - start: 0.871
-        end: 1
+      - start: 0.667
+        end: 0.821
         damage: 0
         weight: 1
         customHitbox: 0
@@ -341,8 +355,8 @@ MonoBehaviour:
       cancelRatio: 0.8
       damage: 0
       hitWindows:
-      - start: 0.125
-        end: 0.292
+      - start: 0.083
+        end: 0.217
         damage: 0
         weight: 1
         customHitbox: 0
@@ -356,7 +370,7 @@ MonoBehaviour:
           projectileDistance: 6
         impact: 0
       - start: 0.583
-        end: 0.729
+        end: 0.7
         damage: 0
         weight: 1
         customHitbox: 0
@@ -394,8 +408,8 @@ MonoBehaviour:
       cancelRatio: 0.9
       damage: 0
       hitWindows:
-      - start: 0.595
-        end: 1
+      - start: 0.674
+        end: 0.804
         damage: 0
         weight: 1
         customHitbox: 0
@@ -433,8 +447,8 @@ MonoBehaviour:
       cancelRatio: 0.8
       damage: 0
       hitWindows:
-      - start: 0
-        end: 0.133
+      - start: 0.237
+        end: 0.395
         damage: 0
         weight: 1
         customHitbox: 0
@@ -447,36 +461,8 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.2
-        end: 0.433
-        damage: 0
-        weight: 1
-        customHitbox: 0
-        hitbox:
-          shape: 0
-          anchor: 0
-          offset: {x: 0, y: 0.83, z: 0.7}
-          rotation: {x: 0, y: 0, z: 0}
-          size: {x: 1.8, y: 1.8, z: 1.8}
-          motion: 0
-          projectileDistance: 6
-        impact: 0
-      - start: 0.6
-        end: 0.733
-        damage: 0
-        weight: 1
-        customHitbox: 0
-        hitbox:
-          shape: 0
-          anchor: 0
-          offset: {x: 0, y: 0.83, z: 0.7}
-          rotation: {x: 0, y: 0, z: 0}
-          size: {x: 1.8, y: 1.8, z: 1.8}
-          motion: 0
-          projectileDistance: 6
-        impact: 0
-      - start: 0.9
-        end: 1
+      - start: 0.816
+        end: 0.947
         damage: 0
         weight: 1
         customHitbox: 0
@@ -514,35 +500,7 @@ MonoBehaviour:
       cancelRatio: 0.8
       damage: 0
       hitWindows:
-      - start: 0.045
-        end: 0.227
-        damage: 0
-        weight: 1
-        customHitbox: 0
-        hitbox:
-          shape: 0
-          anchor: 0
-          offset: {x: 0, y: 0.83, z: 0.7}
-          rotation: {x: 0, y: 0, z: 0}
-          size: {x: 1.8, y: 1.8, z: 1.8}
-          motion: 0
-          projectileDistance: 6
-        impact: 0
-      - start: 0.273
-        end: 0.545
-        damage: 0
-        weight: 1
-        customHitbox: 0
-        hitbox:
-          shape: 0
-          anchor: 0
-          offset: {x: 0, y: 0.83, z: 0.7}
-          rotation: {x: 0, y: 0, z: 0}
-          size: {x: 1.8, y: 1.8, z: 1.8}
-          motion: 0
-          projectileDistance: 6
-        impact: 0
-      - start: 0.818
+      - start: 0.571
         end: 1
         damage: 0
         weight: 1
@@ -581,8 +539,8 @@ MonoBehaviour:
       cancelRatio: 0.85
       damage: 0
       hitWindows:
-      - start: 0.103
-        end: 0.221
+      - start: 0.106
+        end: 0.188
         damage: 0
         weight: 1
         customHitbox: 0
@@ -595,8 +553,8 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.235
-        end: 0.324
+      - start: 0.247
+        end: 0.365
         damage: 0
         weight: 1
         customHitbox: 0
@@ -609,8 +567,8 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.691
-        end: 0.765
+      - start: 0.518
+        end: 0.576
         damage: 0
         weight: 1
         customHitbox: 0
@@ -649,7 +607,7 @@ MonoBehaviour:
       damage: 0
       hitWindows:
       - start: 0
-        end: 0.159
+        end: 0.127
         damage: 0
         weight: 1
         customHitbox: 0
@@ -662,8 +620,8 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.386
-        end: 0.591
+      - start: 0.4
+        end: 0.6
         damage: 0
         weight: 1
         customHitbox: 0
@@ -676,8 +634,8 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.636
-        end: 0.864
+      - start: 0.618
+        end: 0.818
         damage: 0
         weight: 1
         customHitbox: 0
@@ -762,8 +720,8 @@ MonoBehaviour:
       vfx: []
     chargeHoldSeconds: 0.25
     specialHitWindows:
-    - start: 0
-      end: 0.038
+    - start: 0.73
+      end: 0.79
       damage: 0
       weight: 1
       customHitbox: 0
@@ -776,36 +734,8 @@ MonoBehaviour:
         motion: 0
         projectileDistance: 6
       impact: 0
-    - start: 0.488
-      end: 0.55
-      damage: 0
-      weight: 1
-      customHitbox: 0
-      hitbox:
-        shape: 0
-        anchor: 0
-        offset: {x: 0, y: 0.83, z: 0.7}
-        rotation: {x: 0, y: 0, z: 0}
-        size: {x: 1.8, y: 1.8, z: 1.8}
-        motion: 0
-        projectileDistance: 6
-      impact: 0
-    - start: 0.725
-      end: 0.812
-      damage: 0
-      weight: 1
-      customHitbox: 0
-      hitbox:
-        shape: 0
-        anchor: 0
-        offset: {x: 0, y: 0.83, z: 0.7}
-        rotation: {x: 0, y: 0, z: 0}
-        size: {x: 1.8, y: 1.8, z: 1.8}
-        motion: 0
-        projectileDistance: 6
-      impact: 0
-    - start: 0.825
-      end: 0.888
+    - start: 0.83
+      end: 0.88
       damage: 0
       weight: 1
       customHitbox: 0

@@ -19,10 +19,17 @@ namespace PilgrimOfSin
         [Header("選擇狀態 Sprites（已選中）")]
         [SerializeField] private Sprite[] _selectedSprites = new Sprite[4];
 
+        private static readonly Color LockedTint = new Color(0.35f, 0.35f, 0.35f, 0.6f);
+
         private StateMachine.PlayerController _player;
+        private Color[] _baseColors;   // 場景裡原本設定的圖示顏色，鎖住時在這個基礎上調暗
 
         private void Start()
         {
+            _baseColors = new Color[_weaponImages.Length];
+            for (int i = 0; i < _weaponImages.Length; i++)
+                _baseColors[i] = _weaponImages[i] != null ? _weaponImages[i].color : Color.white;
+
             _player = FindFirstObjectByType<StateMachine.PlayerController>();
             if (_player == null) return;
 
@@ -43,6 +50,8 @@ namespace PilgrimOfSin
                 if (_weaponImages[i] == null) continue;
                 bool isSelected = (i + 1 == weaponIndex);
                 _weaponImages[i].sprite = isSelected ? _selectedSprites[i] : _normalSprites[i];
+                // 這階段鎖住的武器（見 WeaponLock）：圖示變暗，讓玩家知道現在切不過去
+                _weaponImages[i].color = StateMachine.WeaponLock.IsLocked(i + 1) ? _baseColors[i] * LockedTint : _baseColors[i];
             }
         }
     }
