@@ -10,7 +10,7 @@ namespace PilgrimOfSin.Lighting
     /// <summary>
     /// 貪場景打光版本切換（給團隊比較用）。
     /// - Inspector 改「目前版本」會立即套用（編輯模式也可以）。
-    /// - Play Mode：F6 / F7 / F8 切換版本（只在編輯器與 Development Build 有效）。
+    /// - Play Mode：F6 / F7 / F8 / F9 切換版本（只在編輯器與 Development Build 有效）。
     /// 每個版本控制：各燈顏色強度、環境光、霧、後製 Profile、彩繪玻璃與光柱材質。
     /// 定案後保留此元件即可（Start 時會套用目前版本），或把選定數值寫死後移除。
     /// </summary>
@@ -34,6 +34,15 @@ namespace PilgrimOfSin.Lighting
             public LightSetting rim = new LightSetting();
             public LightSetting scaleFrontFill = new LightSetting();
             public LightSetting warmAccent = new LightSetting();
+            [Tooltip("主光 Spot 角度；0 = 不更動")]
+            public float keySpotAngle;
+            [Tooltip("勾選才會改畫作聚光燈；intensity 是乘在各燈基準強度上的倍率")]
+            public bool overridePaintingSpots;
+            public LightSetting paintingSpot = new LightSetting();
+            [Tooltip("各彩窗透進來的投射燈（intensity 0 = 關）")]
+            public LightSetting windowLight = new LightSetting { intensity = 0f };
+            [Tooltip("邊角暖色補光（intensity 0 = 關）")]
+            public LightSetting cornerFill = new LightSetting { intensity = 0f };
             [Header("環境光（Trilight）")]
             public Color ambientSky = Color.gray;
             public Color ambientEquator = Color.gray;
@@ -51,6 +60,9 @@ namespace PilgrimOfSin.Lighting
             public float beamMainIntensity = 0.3f;
             public Color beamSubColor = Color.white;
             public float beamSubIntensity = 0.1f;
+            [Tooltip("背光側彩窗的光柱（0 = 不顯示）")]
+            public Color beamFarColor = Color.white;
+            public float beamFarIntensity;
             public Color dustColor = Color.white;
         }
 
@@ -60,10 +72,18 @@ namespace PilgrimOfSin.Lighting
         [SerializeField] private Light _rim;
         [SerializeField] private Light _scaleFrontFill;
         [SerializeField] private Light[] _warmAccents;
+        [SerializeField] private Light[] _paintingSpots;
+        [Tooltip("各畫作聚光燈的基準強度（與 _paintingSpots 同順序）")]
+        [SerializeField] private float[] _paintingSpotBaseIntensities = Array.Empty<float>();
+        [SerializeField] private Light[] _windowLights;
+        [Tooltip("各彩窗燈的方向權重（朝向月光的窗較亮，與 _windowLights 同順序）")]
+        [SerializeField] private float[] _windowLightWeights = Array.Empty<float>();
+        [SerializeField] private Light[] _cornerFills;
         [SerializeField] private Volume _volume;
         [SerializeField] private Material _glassMaterial;
         [SerializeField] private Material _beamMainMaterial;
         [SerializeField] private Material _beamSubMaterial;
+        [SerializeField] private Material _beamFarMaterial;
         [SerializeField] private ParticleSystem _dust;
 
         [Header("版本")]
@@ -95,6 +115,7 @@ namespace PilgrimOfSin.Lighting
             if (Keyboard.current.f6Key.wasPressedThisFrame) Apply(0);
             else if (Keyboard.current.f7Key.wasPressedThisFrame) Apply(1);
             else if (Keyboard.current.f8Key.wasPressedThisFrame) Apply(2);
+            else if (Keyboard.current.f9Key.wasPressedThisFrame) Apply(3);
         }
 #endif
 
@@ -112,6 +133,20 @@ namespace PilgrimOfSin.Lighting
             Set(_scaleFrontFill, p.scaleFrontFill);
             if (_warmAccents != null)
                 foreach (var l in _warmAccents) Set(l, p.warmAccent);
+            SetGroup(_windowLights, p.windowLight, _windowLightWeights);
+            SetGroup(_cornerFills, p.cornerFill, null);
+            if (_key != null && p.keySpotAngle > 0f) _key.spotAngle = p.keySpotAngle;
+            if (p.overridePaintingSpots && _paintingSpots != null)
+            {
+                for (int i = 0; i < _paintingSpots.Length; i++)
+                {
+                    var l = _paintingSpots[i];
+                    if (l == null) continue;
+                    float baseIntensity = i < _paintingSpotBaseIntensities.Length ? _paintingSpotBaseIntensities[i] : 1f;
+                    l.color = p.paintingSpot.color;
+                    l.intensity = baseIntensity * p.paintingSpot.intensity;
+                }
+            }
 
             RenderSettings.ambientMode = AmbientMode.Trilight;
             RenderSettings.ambientSkyColor = p.ambientSky;
@@ -139,6 +174,11 @@ namespace PilgrimOfSin.Lighting
                 _beamSubMaterial.SetColor(ColorId, p.beamSubColor);
                 _beamSubMaterial.SetFloat(IntensityId, p.beamSubIntensity);
             }
+            if (_beamFarMaterial != null)
+            {
+                _beamFarMaterial.SetColor(ColorId, p.beamFarColor);
+                _beamFarMaterial.SetFloat(IntensityId, p.beamFarIntensity);
+            }
             if (_dust != null)
             {
                 var main = _dust.main;
@@ -146,6 +186,21 @@ namespace PilgrimOfSin.Lighting
             }
 
             if (Application.isPlaying) Debug.Log($"[GreedLightingPresets] 切換到版本 {index + 1}：{p.name}");
+        }
+
+        // 強度 0 時直接關燈，省掉 Forward+ 的光源成本
+        private static void SetGroup(Light[] lights, LightSetting s, float[] weights)
+        {
+            if (lights == null || s == null) return;
+            for (int i = 0; i < lights.Length; i++)
+            {
+                var l = lights[i];
+                if (l == null) continue;
+                float w = weights != null && i < weights.Length ? weights[i] : 1f;
+                l.color = s.color;
+                l.intensity = s.intensity * w;
+                l.enabled = l.intensity > 0f;
+            }
         }
 
         private static void Set(Light light, LightSetting s)
