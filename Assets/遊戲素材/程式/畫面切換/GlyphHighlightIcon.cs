@@ -33,7 +33,7 @@ namespace PilgrimOfSin
                  "操作說明「列表」是自動排版，絕對不能開，否則整個列表順序會亂掉。")]
         [SerializeField] private bool _bringToFrontWhenPressed;
 
-        private string _lastScheme;
+        private GlyphDevice _lastDevice;
         private bool _isPressed;
         private InputAction _boundAction;
         private bool _isFront;
@@ -118,7 +118,7 @@ namespace PilgrimOfSin
             if (_playerInput == null)
                 _playerInput = FindFirstObjectByType<PlayerInput>();
 
-            _lastScheme = null;
+            _lastDevice = CurrentDevice();
             _isPressed = false;
             _eventPressed = false;
             _polledPressed = false;
@@ -162,10 +162,10 @@ namespace PilgrimOfSin
                 s_pendingRestore.Remove(transform.parent);
             }
 
-            string scheme = _playerInput != null ? _playerInput.currentControlScheme : null;
-            if (scheme != _lastScheme)
+            var device = CurrentDevice();
+            if (device != _lastDevice)
             {
-                _lastScheme = scheme;
+                _lastDevice = device;
                 Refresh();
             }
 
@@ -223,11 +223,20 @@ namespace PilgrimOfSin
             ApplyPressed();
         }
 
+        /// <summary>
+        /// 要顯示哪一套圖。有指定 _forcedScheme 的（手把示意圖）固定用 PS：
+        /// 示意圖本身畫的是 PS 手把外觀，換成 Xbox 字母會對不上。
+        /// </summary>
+        private GlyphDevice CurrentDevice()
+        {
+            if (string.IsNullOrEmpty(_forcedScheme)) return InputDeviceStyle.Current;
+            return _forcedScheme == "Gamepad" ? GlyphDevice.PlayStation : GlyphDevice.KeyboardMouse;
+        }
+
         private void Refresh()
         {
-            string scheme = !string.IsNullOrEmpty(_forcedScheme)
-                ? _forcedScheme
-                : InputBindingUtility.GetCurrentScheme(_playerInput);
+            var device = CurrentDevice();
+            string scheme = device == GlyphDevice.KeyboardMouse ? "Keyboard&Mouse" : "Gamepad";
             RebuildPollPaths(scheme);
             if (_image == null || _boundAction == null || _glyphDatabase == null) return;
             string path = InputBindingUtility.FindBindingPath(_boundAction, scheme);
@@ -237,7 +246,7 @@ namespace PilgrimOfSin
                 return;
             }
 
-            Sprite sprite = _isPressed ? _glyphDatabase.GetPressedSprite(path) : _glyphDatabase.GetSprite(path);
+            Sprite sprite = _glyphDatabase.GetSprite(path, device, _isPressed);
             _image.sprite = sprite;
             _image.enabled = sprite != null;
         }

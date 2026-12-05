@@ -43,6 +43,8 @@ namespace PilgrimOfSin.Lighting
             public LightSetting windowLight = new LightSetting { intensity = 0f };
             [Tooltip("邊角暖色補光（intensity 0 = 關）")]
             public LightSetting cornerFill = new LightSetting { intensity = 0f };
+            [Tooltip("只照角色的輪廓補光（Rendering Layer: Character；intensity 0 = 關）")]
+            public LightSetting characterLight = new LightSetting { intensity = 0f };
             [Header("環境光（Trilight）")]
             public Color ambientSky = Color.gray;
             public Color ambientEquator = Color.gray;
@@ -79,6 +81,9 @@ namespace PilgrimOfSin.Lighting
         [Tooltip("各彩窗燈的方向權重（朝向月光的窗較亮，與 _windowLights 同順序）")]
         [SerializeField] private float[] _windowLightWeights = Array.Empty<float>();
         [SerializeField] private Light[] _cornerFills;
+        [SerializeField] private Light[] _characterLights;
+        [Tooltip("角色補光各燈權重（例：輪廓光 1、地板反光 0.4）")]
+        [SerializeField] private float[] _characterLightWeights = Array.Empty<float>();
         [SerializeField] private Volume _volume;
         [SerializeField] private Material _glassMaterial;
         [SerializeField] private Material _beamMainMaterial;
@@ -135,6 +140,7 @@ namespace PilgrimOfSin.Lighting
                 foreach (var l in _warmAccents) Set(l, p.warmAccent);
             SetGroup(_windowLights, p.windowLight, _windowLightWeights);
             SetGroup(_cornerFills, p.cornerFill, null);
+            SetGroup(_characterLights, p.characterLight, _characterLightWeights);
             if (_key != null && p.keySpotAngle > 0f) _key.spotAngle = p.keySpotAngle;
             if (p.overridePaintingSpots && _paintingSpots != null)
             {

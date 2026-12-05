@@ -38,6 +38,8 @@ namespace PilgrimOfSin
         {
             public string name;
             [TextArea(1, 3)] public string desc;
+            [Tooltip("玩家用鍵盤滑鼠時改顯示這段（例：「推動左搖桿」→「按 W A S D」）；留空 = 跟手把同一段")]
+            [TextArea(1, 3)] public string descKeyboard;
             [Tooltip("第三行小字（可留空）")]
             public string extra;
             [Tooltip("第三行改用「圖示＋文字」排列（例：十字鍵四個方向對應的武器）。有填就不顯示 extra 文字。")]
@@ -176,6 +178,19 @@ namespace PilgrimOfSin
         [Header("頁面資料")]
         [SerializeField] private Page[] _pages;
 
+        [Header("按鍵圖示（依玩家目前的裝置切換）")]
+        [Tooltip("PS 手把沿用每一列自己設定的 glyph；Xbox / Switch / 鍵鼠改從這份資料庫查。" +
+                 "Xbox / Switch 資料庫沒填的鍵（十字鍵、搖桿）照樣用每一列的 PS 圖。")]
+        [SerializeField] private InputGlyphDatabase _glyphDatabase;
+        [Tooltip("非 PS 圖示的高度（1920 基準）；寬度依圖片比例")]
+        [SerializeField] private float _glyphHeight = 60f;
+        [Tooltip("非 PS 圖示的最大寬度（例如 Space 鍵很寬，超過就整體縮小）")]
+        [SerializeField] private float _glyphMaxWidth = 130f;
+
+        private GlyphDevice _device;
+        private bool _mouseWasMoving;
+        private const float MouseTryPixels = 15f; // 滑鼠一幀移動超過這麼多才算「試按鏡頭旋轉」
+
         private int _page;
         private int _sel;
         private float _openedAt;
@@ -222,6 +237,7 @@ namespace PilgrimOfSin
             _hold = 0f;
             _holdArmed = false;
             _openedAt = Time.unscaledTime;
+            _device = InputDeviceStyle.Current;
             IsOpen = true;
             Time.timeScale = 0f;
             if (_content != null) _content.SetActive(true);
@@ -254,10 +270,18 @@ namespace PilgrimOfSin
             if (_contentGroup != null && _contentGroup.alpha < 1f)
                 _contentGroup.alpha = Mathf.Clamp01((Time.unscaledTime - _openedAt) / Mathf.Max(0.01f, _fadeInSeconds));
 
+            // 玩家換了裝置（PS / Xbox / Switch / 鍵鼠）→ 按鍵圖示跟著換
+            if (InputDeviceStyle.Current != _device)
+            {
+                _device = InputDeviceStyle.Current;
+                Refresh();
+            }
+
             if (Time.unscaledTime - _openedAt < _inputDelay)
             {
-                // 延遲期間也要記住搖桿狀態，避免一結束就把「一直推著」誤判成剛推下去
+                // 延遲期間也要記住搖桿／滑鼠狀態，避免一結束就把「一直推著」誤判成剛推下去
                 ReadSticks(out _, out _);
+                ReadMouseMove();
                 return;
             }
 
@@ -362,6 +386,31 @@ namespace PilgrimOfSin
             if (AnyPressed(g => g.buttonNorth)) Press(GuideKey.HeavyAttack);
             if (AnyPressed(g => g.rightShoulder)) Press(GuideKey.Special);
             if (AnyPressed(g => g.dpad.up) || AnyPressed(g => g.dpad.down)) Press(GuideKey.WeaponSwitch);
+
+            // 鍵盤／滑鼠（對應 PlayerInputActions 的 Keyboard&Mouse 綁定；方向鍵留給翻頁與上下選擇）
+            var kb = Keyboard.current;
+            var ms = Mouse.current;
+            bool K(Key k) => kb != null && kb[k].wasPressedThisFrame;
+            if (K(Key.W) || K(Key.A) || K(Key.S) || K(Key.D)) Press(GuideKey.Move);
+            if (ReadMouseMove()) Press(GuideKey.Camera);
+            if (K(Key.R)) Press(GuideKey.ResetCamera);
+            if (K(Key.Q)) Press(GuideKey.LockOn);
+            if (K(Key.Space)) Press(GuideKey.Jump);
+            if (K(Key.LeftShift)) Press(GuideKey.Roll);
+            if (K(Key.J) || (ms != null && ms.leftButton.wasPressedThisFrame)) Press(GuideKey.LightAttack);
+            if (K(Key.I) || (ms != null && ms.rightButton.wasPressedThisFrame)) Press(GuideKey.HeavyAttack);
+            if (K(Key.O) || (ms != null && ms.middleButton.wasPressedThisFrame)) Press(GuideKey.Special);
+            if (K(Key.Digit1) || K(Key.Digit2) || K(Key.Digit3) || K(Key.Digit4)) Press(GuideKey.WeaponSwitch);
+        }
+
+        /// <summary>滑鼠「剛開始移動」的那一幀。</summary>
+        private bool ReadMouseMove()
+        {
+            var ms = Mouse.current;
+            bool moving = ms != null && ms.delta.ReadValue().sqrMagnitude > MouseTryPixels * MouseTryPixels;
+            bool started = moving && !_mouseWasMoving;
+            _mouseWasMoving = moving;
+            return started;
         }
 
         /// <summary>搖桿「剛推下去」的那一幀（推過一半才算）。</summary>
@@ -451,7 +500,7 @@ namespace PilgrimOfSin
                         {
                             bool has = line.keys != null && k < line.keys.Length && line.keys[k] != null;
                             c.keys[k].gameObject.SetActive(has);
-                            if (has) c.keys[k].sprite = line.keys[k];
+                            if (has) c.keys[k].sprite = ComboKeySprite(line.keys[k], rows);
                         }
                         if (c.text != null) c.text.text = line.text;
                     }
@@ -478,11 +527,13 @@ namespace PilgrimOfSin
             if (ui.bar != null) ui.bar.enabled = on;
             if (ui.glyph != null)
             {
-                ui.glyph.sprite = on && row.glyphLit != null ? row.glyphLit : row.glyph;
-                ui.glyph.rectTransform.sizeDelta = row.glyphSize;
+                ResolveGlyph(row, on, out var sprite, out var size);
+                ui.glyph.sprite = sprite;
+                ui.glyph.rectTransform.sizeDelta = size;
             }
             if (ui.nameText != null) { ui.nameText.text = row.name; ui.nameText.color = on ? _nameOn : _nameOff; }
-            if (ui.descText != null) ui.descText.text = row.desc;
+            if (ui.descText != null)
+                ui.descText.text = _device == GlyphDevice.KeyboardMouse && !string.IsNullOrEmpty(row.descKeyboard) ? row.descKeyboard : row.desc;
 
             bool icons = row.extraIcons != null && row.extraIcons.Length > 0;
             if (ui.extraText != null)
@@ -500,16 +551,79 @@ namespace PilgrimOfSin
                     ui.iconLineIcons[k].gameObject.SetActive(has);
                     ui.iconLineLabels[k].gameObject.SetActive(has);
                     if (!has) continue;
-                    ui.iconLineIcons[k].sprite = row.extraIcons[k].icon;
+                    // 鍵鼠：切換武器是數字鍵 1~4（順序同列表：上=1 左=2 下=3 右=4，見 WeaponSwitch1~4 的綁定），不疊十字鍵
+                    Sprite kbIcon = _device == GlyphDevice.KeyboardMouse && row.key == GuideKey.WeaponSwitch && _glyphDatabase != null
+                        ? _glyphDatabase.GetSprite("<Keyboard>/" + (k + 1), GlyphDevice.KeyboardMouse, false)
+                        : null;
+                    ui.iconLineIcons[k].sprite = kbIcon != null ? kbIcon : row.extraIcons[k].icon;
                     ui.iconLineLabels[k].text = row.extraIcons[k].label;
                     if (ui.iconLineOverlays != null && k < ui.iconLineOverlays.Length && ui.iconLineOverlays[k] != null)
                     {
-                        var ov = row.extraIcons[k].overlay;
+                        var ov = kbIcon != null ? null : row.extraIcons[k].overlay;
                         ui.iconLineOverlays[k].sprite = ov;
                         ui.iconLineOverlays[k].enabled = ov != null;
                     }
                 }
             }
+        }
+
+        // ── 按鍵圖示（依裝置）──────────────────────────────────────
+        // 每個引導項目在手把 / 鍵鼠各要查哪個 Control Path（同 PlayerInputActions 的綁定）。
+        // <Keyboard>/wasd、<Gamepad>/dpad 是資料庫裡自訂的組合圖名稱；<Mouse>/delta = 滑鼠移動（鏡頭）。
+        private static string GlyphPath(GuideKey key, bool keyboard)
+        {
+            switch (key)
+            {
+                case GuideKey.Move:         return keyboard ? "<Keyboard>/wasd" : "<Gamepad>/leftStick";
+                case GuideKey.Camera:       return keyboard ? "<Mouse>/delta" : "<Gamepad>/rightStick";
+                case GuideKey.ResetCamera:  return keyboard ? "<Keyboard>/r" : "<Gamepad>/leftTrigger";
+                case GuideKey.Jump:         return keyboard ? "<Keyboard>/space" : "<Gamepad>/buttonSouth";
+                case GuideKey.Roll:         return keyboard ? "<Keyboard>/leftShift" : "<Gamepad>/buttonEast";
+                case GuideKey.LockOn:       return keyboard ? "<Keyboard>/q" : "<Gamepad>/leftShoulder";
+                case GuideKey.LightAttack:  return keyboard ? "<Mouse>/leftButton" : "<Gamepad>/buttonWest";
+                case GuideKey.HeavyAttack:  return keyboard ? "<Mouse>/rightButton" : "<Gamepad>/buttonNorth";
+                case GuideKey.Special:      return keyboard ? "<Mouse>/middleButton" : "<Gamepad>/rightShoulder";
+                case GuideKey.WeaponSwitch: return keyboard ? "<Keyboard>/1" : "<Gamepad>/dpad";
+                case GuideKey.Pause:        return keyboard ? "<Keyboard>/escape" : "<Gamepad>/start";
+                default: return null;
+            }
+        }
+
+        /// <summary>
+        /// PS：用這一列自己設定的圖與大小（原本調好的樣子不變）。
+        /// Xbox / Switch / 鍵鼠：從資料庫查；Xbox / Switch 沒填的鍵（十字鍵、搖桿）照樣用 PS 圖。
+        /// </summary>
+        private void ResolveGlyph(Row row, bool on, out Sprite sprite, out Vector2 size)
+        {
+            sprite = on && row.glyphLit != null ? row.glyphLit : row.glyph;
+            size = row.glyphSize;
+            if (_device == GlyphDevice.PlayStation || _glyphDatabase == null) return;
+
+            var found = _glyphDatabase.GetSprite(GlyphPath(row.key, _device == GlyphDevice.KeyboardMouse), _device, on, fallbackToPlayStation: false);
+            if (found == null) return;
+            sprite = found;
+            size = FitGlyph(found, _glyphHeight, _glyphMaxWidth);
+        }
+
+        private static Vector2 FitGlyph(Sprite s, float height, float maxWidth)
+        {
+            float aspect = s.rect.height > 0f ? s.rect.width / s.rect.height : 1f;
+            float w = height * aspect, h = height;
+            if (w > maxWidth) { w = maxWidth; h = w / aspect; }
+            return new Vector2(w, h);
+        }
+
+        /// <summary>連段範例的按鍵圖：找出本頁哪一列用的是這張 PS 圖，換成該列在目前裝置的圖。</summary>
+        private Sprite ComboKeySprite(Sprite psSprite, Row[] rows)
+        {
+            if (_device == GlyphDevice.PlayStation) return psSprite;
+            foreach (var r in rows)
+            {
+                if (r.glyph != psSprite) continue;
+                ResolveGlyph(r, false, out var s, out _);
+                return s;
+            }
+            return psSprite;
         }
 
         private static void SetMockPos(RectTransform rt, float mx, float my)

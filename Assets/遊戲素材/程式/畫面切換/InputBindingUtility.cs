@@ -10,23 +10,15 @@ namespace PilgrimOfSin
     public static class InputBindingUtility
     {
         /// <summary>
-        /// 取得目前使用中的 ControlScheme 名稱，偵測不到時預設回傳 "Gamepad"。
+        /// 取得目前要顯示的 ControlScheme 名稱（"Gamepad" 或 "Keyboard&Mouse"）。
         ///
-        /// 【手把插著但還沒被摸過時，優先顯示手把圖示】
-        /// 鍵盤/滑鼠在 PlayerInputReader.OnEnable() 就會主動配對，手把則刻意保持未配對
-        /// （見 PlayerInputReader.cs 註解），玩家實際按下手把前，PlayerInput.currentControlScheme
-        /// 會一路停在 "Keyboard&Mouse"——這只是配對順序的技術結果，不代表玩家真的在用鍵盤。
-        /// 鍵盤的按鍵圖示素材目前也還沒補齊，所以只要偵測到有手把裝置存在，一律優先顯示
-        /// 手把圖示，避免玩家一進場景看到的操作提示是空白的。
+        /// 不看 PlayerInput.currentControlScheme：鍵盤/滑鼠在 PlayerInputReader.OnEnable() 就會主動配對，
+        /// 手把要等玩家按下才配對，所以玩家還沒摸手把前它會一路停在 "Keyboard&Mouse"，不代表玩家真的在用鍵盤。
+        /// 改看 InputDeviceStyle（玩家最後實際操作的裝置；剛進遊戲時有接手把就先算手把）。
+        /// playerInput 參數保留給舊呼叫端，已不使用。
         /// </summary>
         public static string GetCurrentScheme(PlayerInput playerInput)
-        {
-            if (Gamepad.current != null) return "Gamepad";
-
-            return playerInput != null && !string.IsNullOrEmpty(playerInput.currentControlScheme)
-                ? playerInput.currentControlScheme
-                : "Gamepad";
-        }
+            => InputDeviceStyle.Current == GlyphDevice.KeyboardMouse ? "Keyboard&Mouse" : "Gamepad";
 
         /// <summary>在指定 Action 裡找出屬於某個 ControlScheme group 的第一條非 Composite binding path。</summary>
         public static string FindBindingPath(InputAction action, string schemeGroup)
@@ -40,11 +32,26 @@ namespace PilgrimOfSin
 
                 foreach (var group in binding.groups.Split(InputBinding.Separator))
                 {
-                    if (group == schemeGroup)
-                        return binding.effectivePath;
+                    if (group != schemeGroup) continue;
+                    // WASD 組合（移動）顯示成一張 WASD 圖，而不是只有第一個 W
+                    if (binding.isPartOfComposite && IsWasd(binding.effectivePath)) return "<Keyboard>/wasd";
+                    return binding.effectivePath;
                 }
             }
+
+            // 鏡頭旋轉的滑鼠部分由 CameraController 直接讀 Mouse.delta（沒放進 Action，否則會跟搖桿重複加），
+            // 圖示這邊補回滑鼠圖
+            if (action.name == "CameraRotate" && schemeGroup == "Keyboard&Mouse") return "<Mouse>/delta";
             return null;
+        }
+
+        private static bool IsWasd(string path)
+        {
+            switch (path.ToLowerInvariant())
+            {
+                case "<keyboard>/w": case "<keyboard>/a": case "<keyboard>/s": case "<keyboard>/d": return true;
+                default: return false;
+            }
         }
     }
 }

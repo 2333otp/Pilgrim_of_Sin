@@ -24,6 +24,7 @@ namespace PilgrimOfSin.EditorTools
         private const string HoldPromptPath = "Assets/遊戲素材/SO/Prompts/長按開始戰鬥提示.asset";
         private const string SkipPromptPath = "Assets/遊戲素材/SO/Prompts/跳過機制說明提示.asset";
         private const string PanelName = "OpeningGuide_Panel";
+        private const string GlyphDatabasePath = "Assets/遊戲素材/SO/InputGlyphDatabase.asset";
 
         private static readonly Color Gold = new Color32(0xD9, 0xB3, 0x6A, 0xFF);
         private static readonly Color Cream = new Color32(0xEF, 0xE6, 0xD2, 0xFF);
@@ -367,6 +368,8 @@ namespace PilgrimOfSin.EditorTools
             so.FindProperty("_rightArrow").objectReferenceValue = right;
             so.FindProperty("_combosRoot").objectReferenceValue = combosRoot;
             so.FindProperty("_noteText").objectReferenceValue = note;
+            // Xbox / Switch / 鍵鼠的按鍵圖從這裡查（PS 用每一列自己的 glyph）
+            so.FindProperty("_glyphDatabase").objectReferenceValue = AssetDatabase.LoadAssetAtPath<InputGlyphDatabase>(GlyphDatabasePath);
             so.FindProperty("_demoCaption").objectReferenceValue = caption;
             so.FindProperty("_demoPlaceholder").objectReferenceValue = placeholder;
             so.FindProperty("_demoVideo").objectReferenceValue = raw;
@@ -427,7 +430,7 @@ namespace PilgrimOfSin.EditorTools
 
         private class RowDef
         {
-            public string name, desc, extra; public G.GuideKey key; public K glyph;
+            public string name, desc, descKb, extra; public G.GuideKey key; public K glyph;
             public (string icon, string label)[] icons;
         }
 
@@ -436,15 +439,15 @@ namespace PilgrimOfSin.EditorTools
             var pages = new (string title, RowDef[] rows, string note, bool combos)[]
             {
                 ("移動", new[] {
-                    new RowDef { name = "移動", desc = "推動左搖桿，往那個方向移動。", key = G.GuideKey.Move, glyph = StickL },
+                    new RowDef { name = "移動", desc = "推動左搖桿，往那個方向移動。", descKb = "按 W A S D，往那個方向移動。", key = G.GuideKey.Move, glyph = StickL },
                 }, null, false),
                 ("視角", new[] {
-                    new RowDef { name = "鏡頭旋轉", desc = "推動右搖桿，轉動鏡頭觀察四周。", key = G.GuideKey.Camera, glyph = StickR },
+                    new RowDef { name = "鏡頭旋轉", desc = "推動右搖桿，轉動鏡頭觀察四周。", descKb = "移動滑鼠，轉動鏡頭觀察四周。", key = G.GuideKey.Camera, glyph = StickR },
                     new RowDef { name = "鏡頭重置", desc = "鏡頭立刻轉回角色正後方。", key = G.GuideKey.ResetCamera, glyph = L2 },
                 }, null, false),
                 ("跳躍與翻滾", new[] {
                     new RowDef { name = "跳躍", desc = "跳起來，越過地面上的攻擊。", key = G.GuideKey.Jump, glyph = Cross },
-                    new RowDef { name = "翻滾", desc = "朝搖桿方向翻滾，躲開敵人的攻擊。", key = G.GuideKey.Roll, glyph = Circle },
+                    new RowDef { name = "翻滾", desc = "朝搖桿方向翻滾，躲開敵人的攻擊。", descKb = "朝移動方向翻滾，躲開敵人的攻擊。", key = G.GuideKey.Roll, glyph = Circle },
                 }, null, false),
                 ("鎖定", new[] {
                     new RowDef { name = "鎖定", desc = "鎖定附近的敵人，鏡頭會跟著對方。", extra = "再按一次解除鎖定。", key = G.GuideKey.LockOn, glyph = L1 },
@@ -457,7 +460,7 @@ namespace PilgrimOfSin.EditorTools
                     new RowDef { name = "秘技", desc = "強力的特殊招式，用完需要冷卻。", key = G.GuideKey.Special, glyph = R1 },
                 }, null, false),
                 ("切換武器", new[] {
-                    new RowDef { name = "切換武器", desc = "十字鍵的四個方向各對應一把武器。", key = G.GuideKey.WeaponSwitch, glyph = Dpad,
+                    new RowDef { name = "切換武器", desc = "十字鍵的四個方向各對應一把武器。", descKb = "數字鍵 1 到 4 各對應一把武器。", key = G.GuideKey.WeaponSwitch, glyph = Dpad,
                         // 完整十字鍵上疊紅色的那個方向（單一方向圖縮小後只剩一小截，看不出方向）
                         icons = new[] { ("左邊方向鍵-上-紅色.png", "鉛筆　"), ("左邊方向鍵-左-紅色.png", "畫筆　"), ("左邊方向鍵-下-紅色.png", "畫刀　"), ("左邊方向鍵-右-紅色.png", "調色盤") } },
                 }, null, false),
@@ -482,6 +485,7 @@ namespace PilgrimOfSin.EditorTools
                     var e = rows.GetArrayElementAtIndex(r);
                     e.FindPropertyRelative("name").stringValue = d.name;
                     e.FindPropertyRelative("desc").stringValue = d.desc;
+                    e.FindPropertyRelative("descKeyboard").stringValue = d.descKb ?? "";
                     e.FindPropertyRelative("extra").stringValue = d.extra ?? "";
                     e.FindPropertyRelative("key").enumValueIndex = (int)d.key;
                     e.FindPropertyRelative("glyph").objectReferenceValue = Glyph(d.glyph.normal);

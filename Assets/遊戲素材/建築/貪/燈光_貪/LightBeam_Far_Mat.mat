@@ -31,12 +31,12 @@ Material:
     - _EdgePower: 2.5
     - _GradientEnd: 0.75
     - _GradientStart: 0.1
-    - _Intensity: 0.14
+    - _Intensity: 0
     - _StreakAmount: 0.5
     - _StreakSpeed: 0.15
     - _TopFade: 0.08
     m_Colors:
-    - _Color: {r: 0.68, g: 0.76, b: 0.95, a: 1}
+    - _Color: {r: 0.76, g: 0.66, b: 0.95, a: 1}
     - _ColorBottom: {r: 1, g: 0.9, b: 0.96, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

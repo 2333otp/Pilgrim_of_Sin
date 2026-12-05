@@ -25,24 +25,24 @@ namespace PilgrimOfSin
         [SerializeField] private Image _iconImage;
         [SerializeField] private PlayerInput _playerInput;
 
-        private string _lastScheme;
+        private GlyphDevice _lastDevice;
 
         private void OnEnable()
         {
             if (_playerInput == null)
                 _playerInput = FindFirstObjectByType<PlayerInput>();
 
-            _lastScheme = null; // 強制下一次 Update/Refresh 重新判斷一次
+            _lastDevice = InputDeviceStyle.Current;
             Refresh();
         }
 
         private void Update()
         {
-            // 玩家隨時可能從手把切成鍵盤（或反過來），用輪詢比訂閱事件簡單可靠
-            string scheme = _playerInput != null ? _playerInput.currentControlScheme : null;
-            if (scheme != _lastScheme)
+            // 玩家隨時可能換裝置（PS / Xbox / Switch / 鍵鼠），用輪詢比訂閱事件簡單可靠
+            var device = InputDeviceStyle.Current;
+            if (device != _lastDevice)
             {
-                _lastScheme = scheme;
+                _lastDevice = device;
                 Refresh();
             }
         }
@@ -66,6 +66,43 @@ namespace PilgrimOfSin
                 _iconImage.sprite = icon;
                 _iconImage.enabled = icon != null;
             }
+            AvoidOverlapOnKeyboard();
+        }
+
+        // 選單底部的「↑↓」「←→」提示：第一顆圖（Icon_First）不參與排版，刻意跟下一顆交錯疊放，
+        // 讓 PS 的兩個三角形卡在一起。鍵盤的方向鍵是方形鍵帽，疊放會互相蓋住，所以鍵鼠時改排在下一顆的左邊。
+        private const float KeyboardIconGap = 6f;
+        private bool _hasOriginalPos;
+        private Vector2 _originalPos;
+
+        private void AvoidOverlapOnKeyboard()
+        {
+            if (_iconImage == null || _iconImage.gameObject != gameObject) return;
+            var le = GetComponent<LayoutElement>();
+            if (le == null || !le.ignoreLayout) return;
+
+            var rt = (RectTransform)transform;
+            if (!_hasOriginalPos) { _originalPos = rt.anchoredPosition; _hasOriginalPos = true; }
+
+            RectTransform next = null;
+            var parent = rt.parent;
+            for (int i = rt.GetSiblingIndex() + 1; parent != null && i < parent.childCount; i++)
+            {
+                var c = parent.GetChild(i);
+                var cle = c.GetComponent<LayoutElement>();
+                if (c.GetComponent<Image>() != null && (cle == null || !cle.ignoreLayout)) { next = (RectTransform)c; break; }
+            }
+
+            if (next == null || InputDeviceStyle.Current != GlyphDevice.KeyboardMouse)
+            {
+                rt.anchoredPosition = _originalPos;
+                return;
+            }
+            // 排版群組可能還沒算好下一顆的位置，先強制算一次
+            if (parent is RectTransform prt) LayoutRebuilder.ForceRebuildLayoutImmediate(prt);
+            float nextLeft = next.anchoredPosition.x - next.rect.width * next.pivot.x;
+            float x = nextLeft - KeyboardIconGap - rt.rect.width * (1f - rt.pivot.x);
+            rt.anchoredPosition = new Vector2(x, _originalPos.y);
         }
 
         private Sprite ResolveIcon()

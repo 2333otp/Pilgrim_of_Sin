@@ -58,4 +58,153 @@ MonoBehaviour:
   - controlPath: <Gamepad>/start
     sprite: {fileID: 21300000, guid: 3b9b41347f721454b86741d36f4509ad, type: 3}
     pressedSprite: {fileID: 21300000, guid: f5e4b3f5e20a6454eb7b6074b15cff9f, type: 3}
-  _keyboardEntries: []
+  _xboxEntries:
+  - controlPath: <Gamepad>/buttonSouth
+    sprite: {fileID: 21300000, guid: dd7e5019f19d4a0f93fed344721aaa1f, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 367c9f429b3741dbbcf6598b63662260, type: 3}
+  - controlPath: <Gamepad>/buttonEast
+    sprite: {fileID: 21300000, guid: ca838b165b6245e690e5f1d7c79301a4, type: 3}
+    pressedSprite: {fileID: 21300000, guid: f505520ed8ef489c84355f7a0737183c, type: 3}
+  - controlPath: <Gamepad>/buttonWest
+    sprite: {fileID: 21300000, guid: 2803ed541c02480292a76337abe63bff, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 8e590d74cc114148af8b3a6cafd1f4a8, type: 3}
+  - controlPath: <Gamepad>/buttonNorth
+    sprite: {fileID: 21300000, guid: 17ff873e202b4a29ab19abdf6907cff1, type: 3}
+    pressedSprite: {fileID: 21300000, guid: a688a9da60674d378dd54df1c54a559c, type: 3}
+  - controlPath: <Gamepad>/leftShoulder
+    sprite: {fileID: 21300000, guid: 058c52a583c74ee8b89018476fa5e66d, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 64c13fbae1484074b135724e07f53c8d, type: 3}
+  - controlPath: <Gamepad>/rightShoulder
+    sprite: {fileID: 21300000, guid: 3878676a205e4b52a8c2c983ab5b3746, type: 3}
+    pressedSprite: {fileID: 21300000, guid: de66d4f328304b36930c24f5a4f5c0cc, type: 3}
+  - controlPath: <Gamepad>/leftTrigger
+    sprite: {fileID: 21300000, guid: 16f165775d64480598344922661c9ed3, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 5c51dee64a9049efa69c56c7abc281c1, type: 3}
+  - controlPath: <Gamepad>/rightTrigger
+    sprite: {fileID: 21300000, guid: 6efdc9ecfef44d4ebaa836c4fc4aa4d7, type: 3}
+    pressedSprite: {fileID: 21300000, guid: faae391db5d641b7989b126e359cb852, type: 3}
+  - controlPath: <Gamepad>/start
+    sprite: {fileID: 21300000, guid: d3db39acc17840ac8c4b250cda1c8092, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 90d86b5d1ab94efaa996e527607bef4f, type: 3}
+  - controlPath: <Gamepad>/select
+    sprite: {fileID: 21300000, guid: 675e3f8ef59243fa873c1bb9467a4b97, type: 3}
+    pressedSprite: {fileID: 21300000, guid: c452498976ed4f7bae66a9a0c4dadbc3, type: 3}
+  _switchEntries:
+  - controlPath: <Gamepad>/buttonSouth
+    sprite: {fileID: 21300000, guid: ca838b165b6245e690e5f1d7c79301a4, type: 3}
+    pressedSprite: {fileID: 21300000, guid: f505520ed8ef489c84355f7a0737183c, type: 3}
+  - controlPath: <Gamepad>/buttonEast
+    sprite: {fileID: 21300000, guid: dd7e5019f19d4a0f93fed344721aaa1f, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 367c9f429b3741dbbcf6598b63662260, type: 3}
+  - controlPath: <Gamepad>/buttonWest
+    sprite: {fileID: 21300000, guid: 17ff873e202b4a29ab19abdf6907cff1, type: 3}
+    pressedSprite: {fileID: 21300000, guid: a688a9da60674d378dd54df1c54a559c, type: 3}
+  - controlPath: <Gamepad>/buttonNorth
+    sprite: {fileID: 21300000, guid: 2803ed541c02480292a76337abe63bff, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 8e590d74cc114148af8b3a6cafd1f4a8, type: 3}
+  - controlPath: <Gamepad>/leftShoulder
+    sprite: {fileID: 21300000, guid: 115e90ff554645f0be2ab00c5084988f, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 5aaf53c359764fa3a16a6943ad260b50, type: 3}
+  - controlPath: <Gamepad>/rightShoulder
+    sprite: {fileID: 21300000, guid: cbbc05ccd3994c5ebe1dc37ec8ab9840, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 53e36dfdb668489881195b0c81cde53c, type: 3}
+  - controlPath: <Gamepad>/leftTrigger
+    sprite: {fileID: 21300000, guid: 442dab9abe1a43378a3e40f40438a59c, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 2d1380858e3749559ababe30da03d09f, type: 3}
+  - controlPath: <Gamepad>/rightTrigger
+    sprite: {fileID: 21300000, guid: 9f98df50068c436d8bc69a14c1c983ef, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 6493365a1a224c8c918d18766bb5d533, type: 3}
+  - controlPath: <Gamepad>/start
+    sprite: {fileID: 21300000, guid: fb0ff7d441ed4e98affa0f0993a0ad3a, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 01118ef55f5f4788b98aa174659c36ec, type: 3}
+  - controlPath: <Gamepad>/select
+    sprite: {fileID: 21300000, guid: 02ae193091ef4251844409a6e3df95e4, type: 3}
+    pressedSprite: {fileID: 21300000, guid: c9791110a3a54294a855b82f9f555379, type: 3}
+  _keyboardEntries:
+  - controlPath: <Keyboard>/w
+    sprite: {fileID: 21300000, guid: 37ff1e8607de4791b71958610806d8e0, type: 3}
+    pressedSprite: {fileID: 21300000, guid: d277129034c849fd99c1f72578070904, type: 3}
+  - controlPath: <Keyboard>/a
+    sprite: {fileID: 21300000, guid: 6053323620ee46c2a7e296975447bfd5, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 777f4469fec44e22ba2d21c6a5867406, type: 3}
+  - controlPath: <Keyboard>/s
+    sprite: {fileID: 21300000, guid: 6b3606819b0144f7914d171621255053, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 524540333bd04a63811f62f9a6a9796a, type: 3}
+  - controlPath: <Keyboard>/d
+    sprite: {fileID: 21300000, guid: 5f55e382dddb4175b44ed7dfc511656b, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 6fbc1c18d353433282672ace241c78a5, type: 3}
+  - controlPath: <Keyboard>/j
+    sprite: {fileID: 21300000, guid: 79b205805ab0416ba64db509c2024c9f, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 8b4feeb346d24963a40388eeda97c3b4, type: 3}
+  - controlPath: <Keyboard>/i
+    sprite: {fileID: 21300000, guid: d7e29c43552a48848726272ba096dc2f, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 195e3abce58f416fa24021dc18ce32b4, type: 3}
+  - controlPath: <Keyboard>/o
+    sprite: {fileID: 21300000, guid: e2fb8e81cf924eec8ca20a347e5e4d04, type: 3}
+    pressedSprite: {fileID: 21300000, guid: f4bae2f8f130460c9780e0d20569f2f2, type: 3}
+  - controlPath: <Keyboard>/q
+    sprite: {fileID: 21300000, guid: 1a8dc0843ba14ebda55c6e4c6dc105d8, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 812665c5716f4ad88f4bf5227cf5198c, type: 3}
+  - controlPath: <Keyboard>/p
+    sprite: {fileID: 21300000, guid: c6c7532c767146b99eb5fbf0d5ec4b5f, type: 3}
+    pressedSprite: {fileID: 21300000, guid: a7f5351d046b4da9aaddbd0995ec2b6c, type: 3}
+  - controlPath: <Keyboard>/r
+    sprite: {fileID: 21300000, guid: 8074c7df82964f0a9a13cad8eafee1bc, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 92df703634644e638efc48450734ac96, type: 3}
+  - controlPath: <Keyboard>/x
+    sprite: {fileID: 21300000, guid: e8c0677801b64d948ad0546406326bdf, type: 3}
+    pressedSprite: {fileID: 21300000, guid: b90181173c6b41f2b2f1485ed31f0685, type: 3}
+  - controlPath: <Keyboard>/0
+    sprite: {fileID: 21300000, guid: 1110d5f7bb0f4ae1ac946a490b994d80, type: 3}
+    pressedSprite: {fileID: 21300000, guid: bee5bfcf47fd4728a385a4b86728b6c3, type: 3}
+  - controlPath: <Keyboard>/1
+    sprite: {fileID: 21300000, guid: 81da81b89c4743cea2a2adce5ecebb8d, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 1a4f2908847c4de1ab0a9fd3d6c32829, type: 3}
+  - controlPath: <Keyboard>/2
+    sprite: {fileID: 21300000, guid: 4285e7e4445d422caa9d2b61f116e42e, type: 3}
+    pressedSprite: {fileID: 21300000, guid: d0e237e2b33741cda8c3dd9e3b3e3f1e, type: 3}
+  - controlPath: <Keyboard>/3
+    sprite: {fileID: 21300000, guid: a2de64823a4a4f3695743d427fbc60b9, type: 3}
+    pressedSprite: {fileID: 21300000, guid: cb328bddae8e490c8e7553c0ed2e3acf, type: 3}
+  - controlPath: <Keyboard>/4
+    sprite: {fileID: 21300000, guid: aedb4b6d77f2449ea1ff0a15d69fb9a9, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 1ae0196c17d5476d815039e28bffca05, type: 3}
+  - controlPath: <Keyboard>/space
+    sprite: {fileID: 21300000, guid: a305f9fd1a764b50b6e8d02c32770a84, type: 3}
+    pressedSprite: {fileID: 21300000, guid: aa1d6750961a460b95f271b77352ec38, type: 3}
+  - controlPath: <Keyboard>/leftShift
+    sprite: {fileID: 21300000, guid: 36717c54e50e468eb1e70d0884e221ef, type: 3}
+    pressedSprite: {fileID: 21300000, guid: a9883c0579184caa850f369599ce2921, type: 3}
+  - controlPath: <Keyboard>/escape
+    sprite: {fileID: 21300000, guid: d93d5711786244be85832069249278af, type: 3}
+    pressedSprite: {fileID: 21300000, guid: aae228dd06344bb9bc691706e37c2434, type: 3}
+  - controlPath: <Keyboard>/backspace
+    sprite: {fileID: 21300000, guid: 8c76195cbab24c7ab5a21dc9e05330e8, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 71d59d4547de4162b6df75229429f38d, type: 3}
+  - controlPath: <Keyboard>/upArrow
+    sprite: {fileID: 21300000, guid: 16628cbb332d4002b77901db1c928678, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 45963905e3bb410c94eeeff935718661, type: 3}
+  - controlPath: <Keyboard>/downArrow
+    sprite: {fileID: 21300000, guid: 6120d04f06a142e78699812da3ed1570, type: 3}
+    pressedSprite: {fileID: 21300000, guid: b190822b83a24d5182cce1fca151c05f, type: 3}
+  - controlPath: <Keyboard>/leftArrow
+    sprite: {fileID: 21300000, guid: c43d030653e244ac840eea898fc08219, type: 3}
+    pressedSprite: {fileID: 21300000, guid: fb2e098833854d8f86e3f4b0007a5b42, type: 3}
+  - controlPath: <Keyboard>/rightArrow
+    sprite: {fileID: 21300000, guid: 08761e57fb7146fa8029e546408afdd8, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 482788e8da004b5eaa8dd14487aaf654, type: 3}
+  - controlPath: <Keyboard>/wasd
+    sprite: {fileID: 21300000, guid: e1b7173e1b284ae7bdce721e974e5d35, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 7435727b5ed64f71a642b8493019adf1, type: 3}
+  - controlPath: <Mouse>/leftButton
+    sprite: {fileID: 21300000, guid: 7a462aa90ef64ced8e2c5ab9b9380180, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 97bdaaa075bb400d8e8cd3352471184d, type: 3}
+  - controlPath: <Mouse>/rightButton
+    sprite: {fileID: 21300000, guid: 49b6faaac67e4a12a2c1632b97e96dcc, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 3f3e3757d8494ea3b864e15112338189, type: 3}
+  - controlPath: <Mouse>/middleButton
+    sprite: {fileID: 21300000, guid: 29d5fb94c3084b2fb7436f2e38a60a11, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 23dfe7bde51b49df92278978f4316e23, type: 3}
+  - controlPath: <Mouse>/delta
+    sprite: {fileID: 21300000, guid: d995c442348f47339d0c1aa4414125f7, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 57e7ec66e0e0413fa0e04e41d30a5ebd, type: 3}
