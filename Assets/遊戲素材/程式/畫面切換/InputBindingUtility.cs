@@ -42,6 +42,9 @@ namespace PilgrimOfSin
             // 鏡頭旋轉的滑鼠部分由 CameraController 直接讀 Mouse.delta（沒放進 Action，否則會跟搖桿重複加），
             // 圖示這邊補回滑鼠圖
             if (action.name == "CameraRotate" && schemeGroup == "Keyboard&Mouse") return "<Mouse>/delta";
+            // 選單返回在鍵盤上是 ESC（暫停鍵）：PausedState 收到 ESC 會先呼叫 ConsumeEscIfSubPanelOpen 關掉上一層。
+            // 不把 ESC 綁進 MenuBack，否則同一下會同時觸發暫停＋返回而一次退兩層，所以只在圖示這邊補上
+            if (action.name == "MenuBack" && schemeGroup == "Keyboard&Mouse") return "<Keyboard>/escape";
             return null;
         }
 

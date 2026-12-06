@@ -208,3 +208,6 @@ MonoBehaviour:
   - controlPath: <Mouse>/delta
     sprite: {fileID: 21300000, guid: d995c442348f47339d0c1aa4414125f7, type: 3}
     pressedSprite: {fileID: 21300000, guid: 57e7ec66e0e0413fa0e04e41d30a5ebd, type: 3}
+  - controlPath: <Keyboard>/enter
+    sprite: {fileID: 21300000, guid: 56bddb74251f4045a172afedbf166794, type: 3}
+    pressedSprite: {fileID: 21300000, guid: 3fafd346aa724c89a957adfd28e637a8, type: 3}
