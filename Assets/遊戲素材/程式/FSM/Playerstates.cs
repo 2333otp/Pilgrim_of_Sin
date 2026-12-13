@@ -882,18 +882,62 @@ namespace PilgrimOfSin.StateMachine
         {
             MoveKind.Normal => "N" + (_index + 1),
             MoveKind.Strong => "C" + (_index + 1),
-            MoveKind.Pause => "停頓連打",
-            _ => "蓄力",
+            MoveKind.Pause => "D",
+            _ => "H",
         };
 
         public MoveAttackState(PlayerController p, PlayerStateMachine m) : base(p, m) { }
+
+        // ── 測試出招（F1 面板點格子用）：照順序自動出招，每招播到取消時間點就接下一招 ──
+        public struct ScriptStep
+        {
+            public MoveKind kind;
+            public int index;
+            public ScriptStep(MoveKind kind, int index) { this.kind = kind; this.index = index; }
+        }
+        private readonly System.Collections.Generic.Queue<ScriptStep> _script = new System.Collections.Generic.Queue<ScriptStep>();
+        /// <summary>測試出招還剩幾招沒出（不含正在播的這一招）。</summary>
+        public int ScriptRemaining => _script.Count;
+
+        /// <summary>排入測試出招。已經在攻擊中時由 PlayerController 呼叫 RunScriptNow() 立刻開始。</summary>
+        public void SetScript(System.Collections.Generic.IEnumerable<ScriptStep> steps)
+        {
+            _script.Clear();
+            foreach (var s in steps) _script.Enqueue(s);
+        }
+
+        /// <summary>已經在 MoveAttack 裡：直接打斷目前這一招，從測試出招的第一招開始。</summary>
+        public void RunScriptNow()
+        {
+            _set = Player.CurrentComboSet;
+            _awaitingHold = false;
+            if (!StartScriptStep() && _move == null) RequestIdleOrWalk();
+        }
+
+        /// <summary>出測試出招的下一招（沒放動畫的招跳過）；一招都出不了回傳 false。</summary>
+        private bool StartScriptStep()
+        {
+            while (_script.Count > 0)
+            {
+                var s = _script.Dequeue();
+                bool ok = s.kind switch
+                {
+                    MoveKind.Normal => StartNormal(s.index),
+                    MoveKind.Strong => StartStrong(s.index),
+                    MoveKind.Pause => StartPause(),
+                    _ => StartHold(),
+                };
+                if (ok) return true;
+            }
+            return false;
+        }
 
         public override void Enter()
         {
             _move = null;
             _awaitingHold = false;
             _set = Player.CurrentComboSet;
-            if (_set == null) return;   // 出招表剛好被關掉：Update 會直接回 Idle/Walk
+            if (_set == null) { _script.Clear(); return; }   // 出招表剛好被關掉：Update 會直接回 Idle/Walk
 
             // 見 LightAttackState.Enter() 註解：IsMoving 不關掉，Any State → Locomotion 會把底下的 Animator 拉去跑步。
             SetAnimBool("IsMoving", false);
@@ -905,7 +949,11 @@ namespace PilgrimOfSin.StateMachine
             if (Anim.HasState(0, Animator.StringToHash(idle))) Anim.CrossFadeInFixedTime(idle, 0.1f, 0);
 
             Player.ComboBuffer.Reset();
-            if (Player.PendingAttackHeavy)
+            if (_script.Count > 0)
+            {
+                StartScriptStep();   // 測試出招
+            }
+            else if (Player.PendingAttackHeavy)
             {
                 BeginHeavyTracking();
                 QueueStrong(0);   // 有蓄力動畫時會先等一下看是不是長按
@@ -942,6 +990,15 @@ namespace PilgrimOfSin.StateMachine
                 : 1f;
             Progress = progress;
             UpdateHitWindows(progress);
+
+            // 測試出招：不吃玩家輸入，播到取消時間點（沒開攻擊取消時 = 播完）就自動接下一招
+            if (_script.Count > 0)
+            {
+                bool cut = Player.EnableAttackCancel ? progress >= _move.cancelRatio : progress >= 1f;
+                if (cut && !StartScriptStep() && progress >= 1f) RequestIdleOrWalk();
+                return;
+            }
+
             bool pauseEligible = PauseEligible;
 
             // 預輸入：只有播到「接收開始」之後按的鍵才算，而且只認第一個（⬜ / 🔺 / 翻滾 都算一個指令）。
@@ -1013,6 +1070,7 @@ namespace PilgrimOfSin.StateMachine
             Player.Combat?.EndAttack();
             _move = null;
             _awaitingHold = false;
+            _script.Clear();   // 被打斷（受傷、翻滾、秘劍…）就不再接剩下的測試出招
         }
 
         // ── 🔺 長按判斷 ────────────────────────────────────────────────

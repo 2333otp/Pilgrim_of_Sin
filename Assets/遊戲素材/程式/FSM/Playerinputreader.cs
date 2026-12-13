@@ -192,14 +192,19 @@ namespace PilgrimOfSin.StateMachine
         { if (value.isPressed) RollPressed = true; }
 
         private void OnLightAttack(InputValue value)
-        { if (value.isPressed) LightAttackPressed = true; }
+        { if (value.isPressed && !IsDebugMouseClick()) LightAttackPressed = true; }
 
         // 注意：企劃書 LightAttack 打錯成 LightAttackk，Action 名稱要跟 Asset 一致
         private void OnLightAttackk(InputValue value)
-        { if (value.isPressed) LightAttackPressed = true; }
+        { if (value.isPressed && !IsDebugMouseClick()) LightAttackPressed = true; }
 
         private void OnHeavyAttack(InputValue value)
-        { if (value.isPressed) HeavyAttackPressed = true; }
+        { if (value.isPressed && !IsDebugMouseClick()) HeavyAttackPressed = true; }
+
+        // F1 面板測試模式（F2）放開了游標：滑鼠點擊是拿來點面板的，不算攻擊
+        private static bool IsDebugMouseClick()
+            => CameraController.DebugFreeCursor && UnityEngine.InputSystem.Mouse.current != null
+               && (UnityEngine.InputSystem.Mouse.current.leftButton.wasPressedThisFrame || UnityEngine.InputSystem.Mouse.current.rightButton.wasPressedThisFrame);
 
         private void OnSpecial(InputValue value)
         { if (value.isPressed) _specialBufferedUntil = Time.unscaledTime + SpecialBufferSeconds; }

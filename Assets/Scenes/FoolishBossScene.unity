@@ -276,13 +276,14 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 742857480}
   m_Father: {fileID: 750382809}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1280, y: 640}
+  m_SizeDelta: {x: 920, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &532691103
 MonoBehaviour:
@@ -304,16 +305,16 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6eadaefd52b03634094e495cc3d9267b, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 1
+  m_Sprite: {fileID: 21300000, guid: 48d3c61e6d697be41aee950dd755af91, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 3.8
 --- !u!222 &532691104
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -368,6 +369,158 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &742857479
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 742857480}
+  - component: {fileID: 742857483}
+  - component: {fileID: 742857482}
+  - component: {fileID: 742857481}
+  m_Layer: 5
+  m_Name: MessageText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &742857480
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742857479}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 532691102}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -220, y: -80}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &742857481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742857479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u904A\u73A9\u9032\u5EA6\u5DF2\u4FDD\u5B58"
+  _english: Progress Saved
+--- !u!114 &742857482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742857479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "\u904A\u73A9\u9032\u5EA6\u5DF2\u4FDD\u5B58"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: b435d9c3c7a699b4ca93f0d6f9c7d977, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 7adf5d59668fdd14d8396ba7d0907333, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 72
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 40
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 00000000
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 0
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &742857483
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742857479}
+  m_CullTransparentMesh: 1
 --- !u!1 &750382808
 GameObject:
   m_ObjectHideFlags: 0
@@ -8598,13 +8751,81 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8054966530977984920, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1575571279}
+    - targetCorrespondingSourceObject: {fileID: 5918007799401866505, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1575571278}
+    - targetCorrespondingSourceObject: {fileID: 8623798340470086945, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1575571277}
   m_SourcePrefab: {fileID: 100100000, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
 --- !u!224 &1575571273 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3422129298792754438, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
   m_PrefabInstance: {fileID: 1575571272}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1575571274 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8623798340470086945, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+  m_PrefabInstance: {fileID: 1575571272}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1575571275 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5918007799401866505, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+  m_PrefabInstance: {fileID: 1575571272}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1575571276 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8054966530977984920, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+  m_PrefabInstance: {fileID: 1575571272}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1575571277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575571274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u8FD4\u56DE\u904A\u6232"
+  _english: Cancel
+--- !u!114 &1575571278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575571275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u662F"
+  _english: Yes
+--- !u!114 &1575571279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575571276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u5C1A\u672A\u4FDD\u5B58\u9032\u5EA6\n\u78BA\u5B9A\u8FD4\u56DE\u4E3B\u9078\u55AE\uFF1F"
+  _english: 'Progress not saved.
+
+    Return to main menu?'
 --- !u!1 &1591782630
 GameObject:
   m_ObjectHideFlags: 0
@@ -9002,13 +9223,81 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8054966530977984920, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1957476165}
+    - targetCorrespondingSourceObject: {fileID: 5918007799401866505, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1957476164}
+    - targetCorrespondingSourceObject: {fileID: 8623798340470086945, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1957476163}
   m_SourcePrefab: {fileID: 100100000, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
 --- !u!224 &1957476159 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3422129298792754438, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
   m_PrefabInstance: {fileID: 1957476158}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1957476160 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8623798340470086945, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+  m_PrefabInstance: {fileID: 1957476158}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1957476161 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5918007799401866505, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+  m_PrefabInstance: {fileID: 1957476158}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1957476162 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8054966530977984920, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+  m_PrefabInstance: {fileID: 1957476158}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1957476163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1957476160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u8FD4\u56DE\u904A\u6232"
+  _english: Cancel
+--- !u!114 &1957476164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1957476161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u662F"
+  _english: Yes
+--- !u!114 &1957476165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1957476162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u5C1A\u672A\u4FDD\u5B58\u9032\u5EA6\n\u78BA\u5B9A\u8FD4\u56DE\u4E3B\u9078\u55AE\uFF1F"
+  _english: 'Progress not saved.
+
+    Return to main menu?'
 --- !u!1 &1983858042
 GameObject:
   m_ObjectHideFlags: 0

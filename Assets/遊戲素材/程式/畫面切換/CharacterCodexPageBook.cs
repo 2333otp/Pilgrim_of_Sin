@@ -29,6 +29,19 @@ namespace PilgrimOfSin
             [TextArea(2, 6)]
             [Tooltip("介紹文字。請照語意手動換行（Enter），避免系統自動斷行留下一兩個字的孤行。")]
             public string description;
+
+            [Header("英文（字幕語言選 English 時顯示，留空就顯示中文）")]
+            public string shortNameEnglish;
+            public string charNameEnglish;
+            public string subtitleEnglish;
+            [TextArea(2, 6)] public string descriptionEnglish;
+
+            public string ShortNameText => GameLanguage.Pick(shortName, shortNameEnglish);
+            public string CharNameText => GameLanguage.Pick(charName, charNameEnglish);
+            public string SubtitleText => GameLanguage.Pick(subtitle, subtitleEnglish);
+            public string DescriptionText => GameLanguage.Pick(description, descriptionEnglish);
+
+            [Space]
             [Tooltip("個別微調：立繪放大倍率（在頁面上限算完之後再乘）")]
             public float artScale = 1f;
             [Tooltip("個別微調：立繪左右位移（1920 基準，正數往右）")]
@@ -40,6 +53,9 @@ namespace PilgrimOfSin
         {
             [Tooltip("頁碼列上的名稱，例：人物")]
             public string label;
+            [Tooltip("頁碼列名稱的英文，例：Characters。留空就顯示中文。")]
+            public string labelEnglish;
+            public string LabelText => GameLanguage.Pick(label, labelEnglish);
             [Tooltip("底部提示列「選擇○○」用的提示資料")]
             public InputPromptData selectPrompt;
             [Tooltip("立繪最大高度（1920 基準）")]
@@ -161,7 +177,7 @@ namespace PilgrimOfSin
                 for (int i = 0; i < _pages.Length; i++)
                 {
                     if (i > 0) sb.Append("  <color=#7A6C52>｜</color>  ");
-                    sb.Append($"<color={(i == _page ? on : off)}>{_pages[i]?.label}</color>");
+                    sb.Append($"<color={(i == _page ? on : off)}>{_pages[i]?.LabelText}</color>");
                 }
                 sb.Append($"     <color=#B9AD94>{_page + 1} / {_pages.Length}</color>");
                 _pageIndicatorText.text = sb.ToString();
@@ -182,15 +198,15 @@ namespace PilgrimOfSin
                 if (row.marker != null) row.marker.enabled = on;
                 if (row.label != null)
                 {
-                    row.label.text = page.entries[i]?.shortName ?? string.Empty;
+                    row.label.text = page.entries[i]?.ShortNameText ?? string.Empty;
                     row.label.color = on ? _rowTextOn : _rowTextOff;
                 }
             }
 
             ApplyArt(page, entry);
-            if (_nameText != null) _nameText.text = entry?.charName ?? string.Empty;
-            if (_subtitleText != null) _subtitleText.text = entry?.subtitle ?? string.Empty;
-            if (_descriptionText != null) _descriptionText.text = entry?.description ?? string.Empty;
+            if (_nameText != null) _nameText.text = entry?.CharNameText ?? string.Empty;
+            if (_subtitleText != null) _subtitleText.text = entry?.SubtitleText ?? string.Empty;
+            if (_descriptionText != null) _descriptionText.text = entry?.DescriptionText ?? string.Empty;
         }
 
         /// <summary>依立繪比例縮放到「最大高 × 最大寬」以內，腳底中心對齊基準點。</summary>

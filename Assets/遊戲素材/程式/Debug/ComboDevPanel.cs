@@ -1,6 +1,8 @@
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
 
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace PilgrimOfSin.StateMachine
@@ -63,6 +65,12 @@ namespace PilgrimOfSin.StateMachine
         private static readonly Color Current = new Color(1f, 0.25f, 0.3f, 1f);
         private static readonly Color Buffered = new Color(1f, 0.95f, 0.2f, 1f);
 
+        // ── 測試出招（F2 開關）：點格子就出那一招；「整套」= 從 N1 一路接到點的那一招 ──
+        private bool _testMode;
+        private bool _fullRoute;
+        private string _testMsg = "";
+        private float _testMsgTime = -99f;
+
         // ════════════════════════════════════════════════════════════
         private void Awake()
         {
@@ -74,6 +82,7 @@ namespace PilgrimOfSin.StateMachine
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
             if (_gamepadCanvas) Destroy(_gamepadCanvas);
+            CameraController.DebugFreeCursor = false;
         }
 
         // 換場景（例如重新挑戰）後 PlayerInput 是新的，手把圖重建才會綁到新的輸入
@@ -87,6 +96,67 @@ namespace PilgrimOfSin.StateMachine
         {
             UpdateGamepad();
             UpdateSnapshot();
+            UpdateTestMode();
+        }
+
+        // ── 測試出招 ───────────────────────────────────────────────────
+        private void UpdateTestMode()
+        {
+            if (Visible && Keyboard.current != null && Keyboard.current.f2Key.wasPressedThisFrame)
+                _testMode = !_testMode;
+            if (!Visible || Player == null) _testMode = false;
+            CameraController.DebugFreeCursor = _testMode;
+        }
+
+        private bool Clicked(Rect r)
+        {
+            var e = Event.current;
+            if (!_testMode || e.type != EventType.MouseDown || e.button != 0 || !r.Contains(e.mousePosition)) return false;
+            e.Use();
+            return true;
+        }
+
+        private void HoverOutline(Rect r)
+        {
+            if (_testMode && r.Contains(Event.current.mousePosition))
+                Outline(r, new Color(0.4f, 0.9f, 1f, 1f), 2f * _s);
+        }
+
+        /// <summary>點了一般攻擊 N(i+1)／強攻擊 C(i+1)／停頓／蓄力：依「單個／整套」排出要出的招。</summary>
+        private void PlayTest(MoveAttackState.MoveKind kind, int index, ComboMoveSet set)
+        {
+            var steps = new List<MoveAttackState.ScriptStep>();
+            if (_fullRoute)
+            {
+                int lead = kind switch
+                {
+                    MoveAttackState.MoveKind.Normal => index,          // N1..N(i)，最後一招自己補
+                    MoveAttackState.MoveKind.Strong => index,          // C(k) 前面接 N1..N(k-1)
+                    MoveAttackState.MoveKind.Pause => set.pauseAfterNormal,
+                    _ => 0,                                            // 蓄力：從待機長按，前面沒有招
+                };
+                for (int i = 0; i < lead; i++) steps.Add(new MoveAttackState.ScriptStep(MoveAttackState.MoveKind.Normal, i));
+            }
+            steps.Add(new MoveAttackState.ScriptStep(kind, index));
+
+            var names = new List<string>();
+            foreach (var st in steps) names.Add(StepName(st, set));
+            bool ok = Player.DebugPlayMoves(steps);
+            ShowTestMsg(ok ? "測試：" + string.Join(" → ", names) : "現在不能出招（跳躍、翻滾、受傷中…）");
+        }
+
+        private static string StepName(MoveAttackState.ScriptStep st, ComboMoveSet set) => st.kind switch
+        {
+            MoveAttackState.MoveKind.Normal => Valid(set.GetNormal(st.index)) ? $"N{st.index + 1}" : $"(N{st.index + 1}空)",
+            MoveAttackState.MoveKind.Strong => Valid(set.GetCharge(st.index)) ? $"C{st.index + 1}" : $"(C{st.index + 1}空)",
+            MoveAttackState.MoveKind.Pause => "D",
+            _ => "H",
+        };
+
+        private void ShowTestMsg(string msg)
+        {
+            _testMsg = msg;
+            _testMsgTime = Time.unscaledTime;
         }
 
         // ── 手把圖 ─────────────────────────────────────────────────────
@@ -206,14 +276,15 @@ namespace PilgrimOfSin.StateMachine
             float cell = 30f * _s;
             float gap = 16f * _s;          // 格子之間放箭頭的空間
             float labelW = 50f * _s;
-            float rowGap = 18f * _s;       // 上下排之間（斜線箭頭、時間文字）
+            float rowGap = 30f * _s;       // 上下排之間（斜線箭頭、時間文字、幀數）
             float pad = 8f * _s;
 
             float chartW = labelW + 4 * cell + 3 * gap;
             float panelW = chartW + pad * 2;
             float infoH = 36f * _s;
             float chartH = 4 * cell + 3 * rowGap + 10f * _s;
-            float panelH = infoH + chartH + pad * 2;
+            float testH = _testMode ? 40f * _s : 0f;   // 測試模式：底下多一列「單個／整套」與訊息
+            float panelH = infoH + chartH + testH + pad * 2;
 
             float x0 = Screen.width - panelW - 10f * _s;
             float y0 = 10f * _s;
@@ -221,7 +292,8 @@ namespace PilgrimOfSin.StateMachine
             var set = Player.CurrentComboSet;
             int weapon = Player.Combat != null ? Player.Combat.CurrentWeaponIndex : 1;
 
-            GUI.Box(new Rect(x0, y0, panelW, 22f * _s), $"連段進度  [{WeaponName(weapon)}]   F1 切換", _title);
+            GUI.Box(new Rect(x0, y0, panelW, 22f * _s),
+                    _testMode ? $"連段進度  [{WeaponName(weapon)}]   測試中（F2 結束）" : $"連段進度  [{WeaponName(weapon)}]   F1 切換 · F2 測試", _title);
             y0 += 24f * _s;
             GUI.Box(new Rect(x0, y0, panelW, panelH), "", _box);
 
@@ -294,26 +366,47 @@ namespace PilgrimOfSin.StateMachine
                 var n = set.GetNormal(i);
                 DrawCell(CellRect(i, 0), $"N{i + 1}", n, _squareIdle, _squareLit, "⬜",
                          lit: i <= litNormals && i != currentN, current: i == currentN, buffered: i == bufN);
+                if (Valid(n)) { HoverOutline(CellRect(i, 0)); if (Clicked(CellRect(i, 0))) PlayTest(MoveAttackState.MoveKind.Normal, i, set); }
 
                 var c = set.GetCharge(i);
                 DrawCell(CellRect(i, 1), $"C{i + 1}", c, _triangleIdle, _triangleLit, "△",
                          lit: false, current: i == currentC, buffered: i == bufC);
+                if (Valid(c)) { HoverOutline(CellRect(i, 1)); if (Clicked(CellRect(i, 1))) PlayTest(MoveAttackState.MoveKind.Strong, i, set); }
             }
 
             // 惡魔獵人分支：停頓連打、蓄力
             var pauseCell = CellRect(0, 2);
             var holdCell = CellRect(1, 2);
-            DrawCell(pauseCell, "停頓", set.pauseCombo, _squareIdle, _squareLit, "⬜",
+            DrawCell(pauseCell, "D", set.pauseCombo, _squareIdle, _squareLit, "⬜",
                      lit: false, current: currentPause, buffered: bufPause);
-            DrawCell(holdCell, "蓄力", set.chargeHold, _triangleIdle, _triangleLit, "△",
+            DrawCell(holdCell, "H", set.chargeHold, _triangleIdle, _triangleLit, "△",
                      lit: false, current: currentHold, buffered: bufHold);
-            string branchHint = Valid(set.pauseCombo) ? $"停頓 = {new string('⬜', set.pauseAfterNormal)}（停）⬜" : "停頓：沒放動畫";
-            branchHint += Valid(set.chargeHold) ? $"\n蓄力 = △ 按住 {set.chargeHoldSeconds:F2}s" : "\n蓄力：沒放動畫";
+            if (Valid(set.pauseCombo)) { HoverOutline(pauseCell); if (Clicked(pauseCell)) PlayTest(MoveAttackState.MoveKind.Pause, 0, set); }
+            if (Valid(set.chargeHold)) { HoverOutline(holdCell); if (Clicked(holdCell)) PlayTest(MoveAttackState.MoveKind.Hold, 0, set); }
+            string branchHint = Valid(set.pauseCombo) ? $"D 停頓連打 = {new string('⬜', set.pauseAfterNormal)}（停）⬜" : "D 停頓連打：沒放動畫";
+            branchHint += Valid(set.chargeHold) ? $"\nH 蓄力 = △ 按住 {set.chargeHoldSeconds:F2}s" : "\nH 蓄力：沒放動畫";
             GUI.Label(new Rect(holdCell.xMax + gap, holdCell.y, 2 * (cell + gap), cell), branchHint, _small);
 
             // 秘劍
             var sp = CellRect(0, 3);
             DrawCell(sp, "SP", null, _r1Idle, _r1Lit, "R1", lit: false, current: _snap.special, buffered: false, alwaysValid: true);
+            HoverOutline(sp);
+            if (Clicked(sp)) ShowTestMsg(Player.DebugPlaySpecial() ? "測試：秘劍" : "秘劍現在不能放（冷卻中，或跳躍、受傷中…）");
+
+            // 測試模式：單個／整套 切換 + 訊息
+            if (_testMode)
+            {
+                float ty = sp.yMax + 12f * _s;
+                float bw = 54f * _s, bh = 18f * _s;
+                var single = new Rect(x, ty, bw, bh);
+                var full = new Rect(x + bw + 4f * _s, ty, bw, bh);
+                ToggleButton(single, "單個", !_fullRoute, () => _fullRoute = false);
+                ToggleButton(full, "整套", _fullRoute, () => _fullRoute = true);
+                string hint = _fullRoute ? "從 N1 接到點的招" : "只出點的那招";
+                GUI.Label(new Rect(full.xMax + 8f * _s, ty, chartW - 2 * bw - 12f * _s, bh), hint, _small);
+                if (Time.unscaledTime - _testMsgTime < 4f)
+                    GUI.Label(new Rect(x, ty + bh + 2f * _s, chartW, 16f * _s), _testMsg, _small);
+            }
             GUI.Label(new Rect(sp.xMax + 8f * _s, sp.y, 3 * (cell + gap), cell),
                       Player.CanUseSpecial ? "特殊招式（可用）" : "特殊招式（冷卻中）", _label);
         }
@@ -327,14 +420,14 @@ namespace PilgrimOfSin.StateMachine
                 string hit = sp.ActiveHitWindow >= 0 ? $"命中 第{sp.ActiveHitWindow + 1}/{sp.HitCount}下" : $"命中 {sp.HitCount} 下";
                 return $"秘劍（特殊招式）施放中　{sp.Progress * 100f:F0}%　{hit}　霸體";
             }
-            if (_snap.awaitingHold && !_snap.active) return $"△ 判斷中：放開 = C{_snap.pendingStrong + 1}，按住 = 蓄力";
+            if (_snap.awaitingHold && !_snap.active) return $"△ 判斷中：放開 = C{_snap.pendingStrong + 1}，按住 = H 蓄力";
             if (!_snap.active) return "待機中：按 ⬜ / △ 出招";
             string slot = _snap.kind switch
             {
                 MoveAttackState.MoveKind.Normal => "N" + (_snap.index + 1),
                 MoveAttackState.MoveKind.Strong => "C" + (_snap.index + 1),
-                MoveAttackState.MoveKind.Pause => "停頓連打",
-                _ => "蓄力",
+                MoveAttackState.MoveKind.Pause => "D 停頓連打",
+                _ => "H 蓄力",
             };
             return $"{slot}  {_snap.clipName}";
         }
@@ -343,12 +436,12 @@ namespace PilgrimOfSin.StateMachine
         {
             if (!_snap.active) return "";
             float t = _snap.progress * _snap.duration;
-            string buf = _snap.awaitingHold ? $"△ 判斷中（放開 C{_snap.pendingStrong + 1}／按住 蓄力）"
-                       : _snap.bufRoll ? "翻滾" : _snap.bufPause ? "停頓連打" : _snap.bufHeavy ? "△" : _snap.bufLight ? "⬜" : "—";
+            string buf = _snap.awaitingHold ? $"△ 判斷中（放開 C{_snap.pendingStrong + 1}／按住 H）"
+                       : _snap.bufRoll ? "翻滾" : _snap.bufPause ? "D" : _snap.bufHeavy ? "△" : _snap.bufLight ? "⬜" : "—";
             string phase = _snap.progress < _snap.inputStart ? "未開放"
                          : _snap.progress < _snap.cancelRatio ? "接收中"
-                         : _snap.progress >= 1f && _snap.pauseEligible ? "停頓寬限：⬜ = 停頓連打"
-                         : _snap.pauseEligible ? "可接招：⬜ = 停頓連打"
+                         : _snap.progress >= 1f && _snap.pauseEligible ? "停頓寬限：⬜ = D"
+                         : _snap.pauseEligible ? "可接招：⬜ = D"
                          : "可接招";
             int hitCount = _snap.windows != null ? _snap.windows.Count : 0;
             string hit = hitCount == 0 ? "整招一下"
@@ -358,6 +451,21 @@ namespace PilgrimOfSin.StateMachine
         }
 
         private static bool Valid(ComboMoveEntry m) => m != null && m.IsValid;
+
+        private void ToggleButton(Rect r, string text, bool on, System.Action onClick)
+        {
+            FillRect(r, on ? new Color(0.25f, 0.6f, 0.9f, 0.9f) : new Color(0f, 0f, 0f, 0.6f));
+            Outline(r, new Color(1f, 1f, 1f, on ? 0.9f : 0.4f), 1f * _s);
+            GUI.Label(r, text, _center);
+            if (Clicked(r)) onClick();
+        }
+
+        /// <summary>動畫本身的幀數（以動畫的取樣率算）；速度不是 1 時附上倍率，例如「24f ×1.2」。</summary>
+        private static string FrameText(ComboMoveEntry m)
+        {
+            int frames = Mathf.RoundToInt(m.clip.length * m.clip.frameRate);
+            return Mathf.Approximately(m.speed, 1f) ? $"{frames}f" : $"{frames}f ×{m.speed:0.##}";
+        }
 
         private void DrawCell(Rect r, string slot, ComboMoveEntry move, Texture2D idle, Texture2D litTex, string fallback,
                               bool lit, bool current, bool buffered, bool alwaysValid = false)
@@ -380,10 +488,14 @@ namespace PilgrimOfSin.StateMachine
             else GUI.Label(inner, fallback, _center);
             GUI.color = prev;
 
-            // 格子下方：編號 + 長度（例：N1 0.79s）
+            // 格子下方：編號 + 長度（例：N1 0.79s），第二行 = 動畫幀數（例：24f；有調速度時附上倍率）
             if (move != null)
+            {
                 GUI.Label(new Rect(r.x - 8f * _s, r.yMax, r.width + 16f * _s, 12f * _s),
                           valid ? $"{slot} {move.Duration:F2}s" : $"{slot} 空", _center);
+                if (valid)
+                    GUI.Label(new Rect(r.x - 8f * _s, r.yMax + 11f * _s, r.width + 16f * _s, 12f * _s), FrameText(move), _center);
+            }
 
             // 正在播：進度條 + 取消時間點刻度
             if (current && _snap.active)

@@ -149,6 +149,9 @@ namespace PilgrimOfSin.StateMachine
 
         private readonly List<Transform> _switchHistory = new List<Transform>();
 
+        /// <summary>開發者面板測試模式：放開游標、滑鼠不轉鏡頭（只有 F1 面板會設定）。</summary>
+        public static bool DebugFreeCursor { get; set; }
+
         // ── Unity 生命周期 ────────────────────────────────────────────
 
         private void Start()
@@ -191,8 +194,10 @@ namespace PilgrimOfSin.StateMachine
             if (Time.timeScale == 0f) return;
 
             // 遊戲執行中每幀強制維持游標鎖定（ESC 選單開啟時 timeScale=0 故不執行此段）
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible   = false;
+            // 例外：F1 開發者面板的測試模式（F2）要用滑鼠點格子，放開游標
+            bool freeCursor = DebugFreeCursor;
+            Cursor.lockState = freeCursor ? CursorLockMode.None : CursorLockMode.Locked;
+            Cursor.visible   = freeCursor;
 
             if (_lockOnCooldown > 0f) _lockOnCooldown -= Time.deltaTime;
             if (_switchCooldown > 0f) _switchCooldown -= Time.deltaTime;
@@ -225,6 +230,8 @@ namespace PilgrimOfSin.StateMachine
 
             // 演出鏡頭期間不吃轉鏡頭輸入：結束時回到演出前的操作視角
             if (_cineActive) { mouseDelta = Vector2.zero; stickDelta = Vector2.zero; }
+            // 開發者測試模式：滑鼠拿去點面板，不轉鏡頭（搖桿照常）
+            if (DebugFreeCursor) mouseDelta = Vector2.zero;
 
             _yaw   += mouseDelta.x * _mouseSensitivityX
                     + stickDelta.x * _stickSensitivityX * Time.deltaTime;

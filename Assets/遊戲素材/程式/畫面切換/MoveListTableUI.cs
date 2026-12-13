@@ -128,10 +128,10 @@ namespace PilgrimOfSin
             int spRow = hasVariant ? 3 : 2;
 
             // 列標題
-            MakeLabel("一般攻擊", RowY(0));
-            MakeLabel("強攻擊", RowY(1));
-            if (hasVariant) MakeLabel("變招", RowY(2));
-            MakeLabel("秘技", RowY(spRow));
+            MakeLabel(GameLanguage.Pick("一般攻擊", "Normal"), RowY(0));
+            MakeLabel(GameLanguage.Pick("強攻擊", "Strong"), RowY(1));
+            if (hasVariant) MakeLabel(GameLanguage.Pick("變招", "Variant"), RowY(2));
+            MakeLabel(GameLanguage.Pick("秘技", "Special"), RowY(spRow));
 
             // 箭頭（先產生，格子蓋在上面）
             BuildArrows(RowY(0), RowY(1));
@@ -147,7 +147,7 @@ namespace PilgrimOfSin
             if (hasVariant) BuildVariantNotes(set, RowY(2));
 
             // 秘技說明
-            var sp = MakeText("特殊招式（用完需冷卻）", _noteFontSize + 4f, _noteColor, TextAlignmentOptions.MidlineLeft);
+            var sp = MakeText(GameLanguage.Pick("特殊招式（用完需冷卻）", "Special move (has cooldown)"), _noteFontSize + 4f, _noteColor, TextAlignmentOptions.MidlineLeft);
             Place(sp.rectTransform, _gridX + _cell + 30f, RowY(spRow), 500f, _cell);
 
             SetTrialView(new TrialView { litNormals = -1, bufferedNormal = -1, bufferedStrong = -1 });
@@ -246,6 +246,10 @@ namespace PilgrimOfSin
         {
             var t = MakeText(text, _labelFontSize, _labelColor, TextAlignmentOptions.MidlineLeft);
             t.characterSpacing = 6f;
+            // 英文字比較長，放不下就自動縮小（中文本來就放得下，不受影響）
+            t.enableAutoSizing = true;
+            t.fontSizeMax = _labelFontSize;
+            t.fontSizeMin = _labelFontSize * 0.5f;
             Place(t.rectTransform, _labelX, rowY, 170f, _cell);
         }
 
@@ -342,14 +346,14 @@ namespace PilgrimOfSin
             var c = set.combo;
             if (c.pauseCombo != null && c.pauseCombo.IsValid)
             {
-                var items = new List<object> { "停頓連打" };
+                var items = new List<object> { GameLanguage.Pick("停頓連打", "Delay") };
                 for (int i = 0; i < c.pauseAfterNormal; i++) items.Add(_square);
-                items.Add("停一拍");
+                items.Add(GameLanguage.Pick("停一拍", "pause"));
                 items.Add(_square);
                 MakeNoteLine(items, x, rowY - 3f);
             }
             if (c.chargeHold != null && c.chargeHold.IsValid)
-                MakeNoteLine(new List<object> { "蓄力", _triangle, "按住不放" }, x, rowY + _cell * 0.5f + 3f);
+                MakeNoteLine(new List<object> { GameLanguage.Pick("蓄力", "Charge"), _triangle, GameLanguage.Pick("按住不放", "hold") }, x, rowY + _cell * 0.5f + 3f);
         }
 
         /// <summary>一行說明：第一個字串是金色名稱（固定寬度），之後是按鍵圖與說明文字。手動排位置，不用 LayoutGroup。</summary>

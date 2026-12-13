@@ -27,6 +27,28 @@ namespace PilgrimOfSin.EditorTools
             Menu.SetChecked(Root + "英文", GameLanguage.Current == VoiceLanguage.English);
             return true;
         }
+
+        private const string SubRoot = "PilgrimOfSin/字幕語言/";
+
+        [MenuItem(SubRoot + "繁體中文")]
+        private static void SetSubZh() => GameLanguage.Subtitle = SubtitleLanguage.TraditionalChinese;
+
+        [MenuItem(SubRoot + "繁體中文", true)]
+        private static bool ValidateSubZh()
+        {
+            Menu.SetChecked(SubRoot + "繁體中文", GameLanguage.Subtitle == SubtitleLanguage.TraditionalChinese);
+            return true;
+        }
+
+        [MenuItem(SubRoot + "English")]
+        private static void SetSubEn() => GameLanguage.Subtitle = SubtitleLanguage.English;
+
+        [MenuItem(SubRoot + "English", true)]
+        private static bool ValidateSubEn()
+        {
+            Menu.SetChecked(SubRoot + "English", GameLanguage.Subtitle == SubtitleLanguage.English);
+            return true;
+        }
     }
 }
 #endif

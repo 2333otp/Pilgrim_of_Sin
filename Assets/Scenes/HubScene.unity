@@ -1432,6 +1432,7 @@ GameObject:
   - component: {fileID: 388470965}
   - component: {fileID: 388470967}
   - component: {fileID: 388470966}
+  - component: {fileID: 388470968}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -1558,6 +1559,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 388470964}
   m_CullTransparentMesh: 1
+--- !u!114 &388470968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 388470964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u5207\u63DB\u95DC\u5361"
+  _english: Switch Stage
 --- !u!1 &445732289
 GameObject:
   m_ObjectHideFlags: 0
@@ -2643,7 +2658,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 228, y: -60}
-  m_SizeDelta: {x: 300, y: 120}
+  m_SizeDelta: {x: 450, y: 120}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &529218873
 MonoBehaviour:
@@ -2695,9 +2710,9 @@ MonoBehaviour:
   m_fontSize: 90
   m_fontSizeBase: 90
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 45
+  m_fontSizeMax: 90
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -2709,7 +2724,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -8081,19 +8096,28 @@ MonoBehaviour:
   _entries:
   - label: "\u8CAA"
     description: "\uFF08\u8AAA\u660E\u6587\u5B57\u9810\u7559\uFF09"
+    labelEnglish: Greed
+    descriptionEnglish: (Description coming soon)
     bossType: 1
     focusPoint: {fileID: 1555411234}
     introImage: {fileID: 21300000, guid: efb0032550fc9944daea88ae91397205, type: 3}
+    introImageEnglish: {fileID: 21300000, guid: 853a9754070c4e0428cbc4fd5b4ffb76, type: 3}
   - label: "\u7661"
     description: "\uFF08\u8AAA\u660E\u6587\u5B57\u9810\u7559\uFF09"
+    labelEnglish: Delusion
+    descriptionEnglish: (Description coming soon)
     bossType: 3
     focusPoint: {fileID: 445732290}
     introImage: {fileID: 0}
+    introImageEnglish: {fileID: 0}
   - label: "\u55D4"
     description: "\uFF08\u8AAA\u660E\u6587\u5B57\u9810\u7559\uFF09"
+    labelEnglish: Wrath
+    descriptionEnglish: (Description coming soon)
     bossType: 2
     focusPoint: {fileID: 1435375279}
     introImage: {fileID: 0}
+    introImageEnglish: {fileID: 0}
   _blendDuration: 0.7
   _openingHoldDuration: 0.4
   _blendEase:

@@ -76,17 +76,17 @@ namespace PilgrimOfSin
 
         private static string GetClearText(SceneTransitionManager.BossType bossType) => bossType switch
         {
-            SceneTransitionManager.BossType.Greed => "貪 • 心魔克服",
-            SceneTransitionManager.BossType.Wrath => "嗔 • 心魔克服",
-            SceneTransitionManager.BossType.Foolish => "癡 • 心魔克服",
+            SceneTransitionManager.BossType.Greed => GameLanguage.Pick("貪 • 心魔克服", "Greed • Overcome"),
+            SceneTransitionManager.BossType.Wrath => GameLanguage.Pick("嗔 • 心魔克服", "Wrath • Overcome"),
+            SceneTransitionManager.BossType.Foolish => GameLanguage.Pick("癡 • 心魔克服", "Delusion • Overcome"),
             _ => string.Empty,
         };
 
         private static string GetFailureText(SceneTransitionManager.BossType bossType) => bossType switch
         {
-            SceneTransitionManager.BossType.Greed => "貪 • 心魔未克服",
-            SceneTransitionManager.BossType.Wrath => "嗔 • 心魔未克服",
-            SceneTransitionManager.BossType.Foolish => "癡 • 心魔未克服",
+            SceneTransitionManager.BossType.Greed => GameLanguage.Pick("貪 • 心魔未克服", "Greed • Not Overcome"),
+            SceneTransitionManager.BossType.Wrath => GameLanguage.Pick("嗔 • 心魔未克服", "Wrath • Not Overcome"),
+            SceneTransitionManager.BossType.Foolish => GameLanguage.Pick("癡 • 心魔未克服", "Delusion • Not Overcome"),
             _ => string.Empty,
         };
 

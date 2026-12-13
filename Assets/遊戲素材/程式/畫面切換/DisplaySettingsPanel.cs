@@ -181,7 +181,9 @@ namespace PilgrimOfSin
             if (_shakeValueText != null)
                 _shakeValueText.text = $"{Mathf.RoundToInt(HitFeedbackPrefs.ShakeIntensity * 100f)}%";
             if (_rumbleValueText != null)
-                _rumbleValueText.text = HitFeedbackPrefs.RumbleEnabled ? "＜  開啟  ＞" : "＜  關閉  ＞";
+                _rumbleValueText.text = HitFeedbackPrefs.RumbleEnabled
+                    ? GameLanguage.Pick("＜  開啟  ＞", "＜  On  ＞")
+                    : GameLanguage.Pick("＜  關閉  ＞", "＜  Off  ＞");
         }
 
         // ── 反白 ──────────────────────────────────────────────────────

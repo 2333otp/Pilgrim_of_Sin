@@ -18,6 +18,7 @@ namespace PilgrimOfSin
         [SerializeField] private Image _playerHpFill;          // Image.type = Filled (Horizontal)
         [SerializeField] private TMP_Text _playerNameText;
         [SerializeField] private string _playerName = "繆爾";
+        [SerializeField] private string _playerNameEnglish = "Muir";
 
         [Header("Boss 血條")]
         [SerializeField] private Image _bossHpFill;            // Image.type = Filled (Horizontal)
@@ -39,12 +40,24 @@ namespace PilgrimOfSin
             _player = FindFirstObjectByType<StateMachine.PlayerController>();
             if (_boss == null) _boss = FindBoss();
 
-            if (_playerNameText != null) _playerNameText.text = _playerName;
-            if (_bossNameText != null && _boss != null) _bossNameText.text = _boss.DisplayName;
+            RefreshNames();
+            GameLanguage.SubtitleChanged += OnSubtitleChanged;
 
             if (_playerHpFill != null) _playerHpFill.fillAmount = 1f;
             if (_bossHpFill != null) _bossHpFill.fillAmount = 1f;
             SetBossShielded(false);
+        }
+
+        private void OnDestroy() => GameLanguage.SubtitleChanged -= OnSubtitleChanged;
+
+        // 戰鬥中從 ESC 選單切換字幕語言時，血條旁的名字跟著換
+        private void OnSubtitleChanged(SubtitleLanguage _) => RefreshNames();
+
+        private void RefreshNames()
+        {
+            if (_playerNameText != null) _playerNameText.text = GameLanguage.Pick(_playerName, _playerNameEnglish);
+            // 找不到 Boss 時留空，避免顯示 prefab 預設的「心魔-貪」
+            if (_bossNameText != null) _bossNameText.text = _boss != null ? _boss.DisplayName : string.Empty;
         }
 
         private StateMachine.IBossHealth FindBoss()

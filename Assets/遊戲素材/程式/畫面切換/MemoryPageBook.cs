@@ -15,6 +15,10 @@ namespace PilgrimOfSin
         {
             public Sprite cgImage;
             [TextArea(2, 5)] public string captionText;
+            [Tooltip("英文字幕（字幕語言選 English 時顯示）。留空就顯示中文。")]
+            [TextArea(2, 5)] public string captionTextEnglish;
+
+            public string CaptionText => GameLanguage.Pick(captionText, captionTextEnglish);
         }
 
         [Header("翻頁按鈕")]
@@ -85,7 +89,7 @@ namespace PilgrimOfSin
             }
 
             if (_captionText != null)
-                _captionText.text = page?.captionText ?? string.Empty;
+                _captionText.text = page?.CaptionText ?? string.Empty;
 
             if (_pageIndicatorText != null)
                 _pageIndicatorText.text = $"{_currentPage + 1} / {_pages.Length}";

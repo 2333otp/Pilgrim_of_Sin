@@ -15,6 +15,10 @@ namespace PilgrimOfSin
         public class CreditsPage
         {
             [TextArea(3, 12)] public string text;
+            [Tooltip("英文版（字幕語言選 English 時顯示）。留空就顯示中文。")]
+            [TextArea(3, 12)] public string textEnglish;
+
+            public string Text => GameLanguage.Pick(text, textEnglish);
         }
 
         [Tooltip("依序：第1頁～第4頁，跟現有 ESC 選單製作團隊分頁順序一致")]
@@ -23,6 +27,9 @@ namespace PilgrimOfSin
         [Header("借物表")]
         [Tooltip("借物表標題，ESC 選單每一頁頂端都會顯示；結局跑馬燈只顯示一次")]
         [SerializeField] private string _borrowedAssetsTitle = "借物表";
+        [SerializeField] private string _borrowedAssetsTitleEnglish = "Third-Party Assets";
+
+        private string BorrowedTitle => GameLanguage.Pick(_borrowedAssetsTitle, _borrowedAssetsTitleEnglish);
 
         [Tooltip("借物表內容（不含標題）。ESC 選單接在製作團隊頁之後、一個元素一頁；" +
                  "結局跑馬燈接在製作團隊名單下方連續捲動。可用 TMP Rich Text（例如 <color>）")]
@@ -37,12 +44,12 @@ namespace PilgrimOfSin
         public string GetPage(int index)
         {
             if (index < 0) return string.Empty;
-            if (index < TeamPageCount) return _pages[index]?.text ?? string.Empty;
+            if (index < TeamPageCount) return _pages[index]?.Text ?? string.Empty;
 
             int b = index - TeamPageCount;
             if (b >= BorrowedPageCount) return string.Empty;
-            string body = _borrowedAssetsPages[b]?.text ?? string.Empty;
-            return string.IsNullOrEmpty(_borrowedAssetsTitle) ? body : _borrowedAssetsTitle + "\n\n" + body;
+            string body = _borrowedAssetsPages[b]?.Text ?? string.Empty;
+            return string.IsNullOrEmpty(BorrowedTitle) ? body : BorrowedTitle + "\n\n" + body;
         }
 
         /// <summary>
@@ -55,30 +62,30 @@ namespace PilgrimOfSin
 
             for (int i = 0; i < TeamPageCount; i++)
             {
-                if (_pages[i] == null || string.IsNullOrEmpty(_pages[i].text)) continue;
+                if (_pages[i] == null || string.IsNullOrEmpty(_pages[i].Text)) continue;
                 if (sb.Length > 0) sb.Append("\n\n\n\n");
-                sb.Append(_pages[i].text);
+                sb.Append(_pages[i].Text);
             }
 
             bool titleWritten = false;
             for (int i = 0; i < BorrowedPageCount; i++)
             {
                 var page = _borrowedAssetsPages[i];
-                if (page == null || string.IsNullOrEmpty(page.text)) continue;
+                if (page == null || string.IsNullOrEmpty(page.Text)) continue;
 
                 if (!titleWritten)
                 {
                     // 名單與借物表之間留比頁間距更大的空白，視覺上區隔成兩個段落
                     if (sb.Length > 0) sb.Append("\n\n\n\n\n\n\n");
-                    if (!string.IsNullOrEmpty(_borrowedAssetsTitle))
-                        sb.Append(_borrowedAssetsTitle).Append("\n\n");
+                    if (!string.IsNullOrEmpty(BorrowedTitle))
+                        sb.Append(BorrowedTitle).Append("\n\n");
                     titleWritten = true;
                 }
                 else
                 {
                     sb.Append("\n\n");
                 }
-                sb.Append(page.text);
+                sb.Append(page.Text);
             }
 
             return sb.ToString();

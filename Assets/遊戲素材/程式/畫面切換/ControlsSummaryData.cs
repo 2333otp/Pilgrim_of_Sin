@@ -18,6 +18,11 @@ namespace PilgrimOfSin
             [Tooltip("說明文字，例如「鏡頭重置」「輕攻擊」")]
             public string label;
 
+            [Tooltip("英文說明文字（字幕語言選 English 時顯示）。留空就顯示中文。")]
+            public string labelEnglish;
+
+            public string LabelText => GameLanguage.Pick(label, labelEnglish);
+
             [Tooltip("對應 PlayerInputActions 裡的 Action")]
             public InputActionReference action;
 

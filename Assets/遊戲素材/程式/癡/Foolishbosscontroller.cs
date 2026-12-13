@@ -40,7 +40,7 @@ namespace PilgrimOfSin.StateMachine
         public float CurrentHp { get; private set; }
         public float MaxHp => _profile.maxHp;
         public bool IsDead => CurrentHp <= 0f;
-        public string DisplayName => _profile.displayName;
+        public string DisplayName => _profile.LocalizedDisplayName;
         public float IdleDuration => _profile.idleDuration;
         public float Attack1Range => _profile.attack1.attackRange;
         public float Attack2Range => _profile.attack2.attackRange;

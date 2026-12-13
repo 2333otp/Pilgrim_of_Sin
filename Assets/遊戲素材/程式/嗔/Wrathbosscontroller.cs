@@ -13,7 +13,7 @@ namespace PilgrimOfSin.StateMachine
     ///   - 持有所有 Inspector 可調數值
     /// </summary>
     [RequireComponent(typeof(Animator))]
-    public class WrathBossController : MonoBehaviour, IDamageable
+    public class WrathBossController : MonoBehaviour, IDamageable, IBossHealth
     {
         // ── References ───────────────────────────────────────────────
         [Header("References")]
@@ -31,6 +31,10 @@ namespace PilgrimOfSin.StateMachine
 
         // ── Boss 基本數值 ─────────────────────────────────────────────
         [Header("Boss Stats")]
+        [Tooltip("血條旁顯示的名字。")]
+        [SerializeField] private string _displayName = "心魔-嗔";
+        [Tooltip("英文名字（字幕語言選 English 時顯示）。留空就顯示中文。")]
+        [SerializeField] private string _displayNameEnglish = "Demon of Wrath";
         [SerializeField] private float _maxHp = 13000f;
         [SerializeField] private float _idleDuration = 0.8f;
 
@@ -77,6 +81,8 @@ namespace PilgrimOfSin.StateMachine
         public float CurrentHp { get; private set; }
         public float MaxHp => _maxHp;
         public bool IsDead => CurrentHp <= 0f;
+        /// <summary>IBossHealth：通用戰鬥 HUD（CombatHUD）血條旁的名字，依字幕語言。</summary>
+        public string DisplayName => GameLanguage.Pick(_displayName, _displayNameEnglish);
         public float IdleDuration => _idleDuration;
 
         /// <summary>是否有下一個可衝刺的五芒星節點。</summary>

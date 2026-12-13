@@ -59,6 +59,8 @@ namespace PilgrimOfSin
         [SerializeField] private GameObject _creditsSubPanel;
         [Tooltip("畫面與震動（鏡頭晃動強度／手把震動）。這一頁自己處理輸入（DisplaySettingsPanel），這裡只負責開關。")]
         [SerializeField] private GameObject _displaySubPanel;
+        [Tooltip("語言設置（語音語言／字幕語言）。這一頁自己處理輸入（LanguageSettingsPanel），這裡只負責開關。")]
+        [SerializeField] private GameObject _languageSubPanel;
 
         // ── 音量子面板元件 ─────────────────────────────────────────────
         [Header("音量子面板")]
@@ -74,6 +76,7 @@ namespace PilgrimOfSin
         [SerializeField] private Button _btnSettingsControls;
         [SerializeField] private Button _btnSettingsCredits;
         [SerializeField] private Button _btnSettingsDisplay;
+        [SerializeField] private Button _btnSettingsLanguage;
 
         // ── 玩家狀態面板 ───────────────────────────────────────────────
         [Header("玩家狀態面板")]
@@ -235,6 +238,7 @@ namespace PilgrimOfSin
                 {
                     TryClick(_btnSettingsVolume,   pos, () => OpenSubPanel(_volumeSubPanel,   _settingsSubPanel));
                     TryClick(_btnSettingsDisplay,  pos, () => OpenSubPanel(_displaySubPanel,  _settingsSubPanel));
+                    TryClick(_btnSettingsLanguage, pos, () => OpenSubPanel(_languageSubPanel, _settingsSubPanel));
                     TryClick(_btnSettingsControls, pos, () => OpenSubPanel(_controlsSubPanel, _settingsSubPanel));
                     TryClick(_btnSettingsCredits,  pos, () => OpenSubPanel(_creditsSubPanel,  _settingsSubPanel));
                 }
@@ -327,6 +331,9 @@ namespace PilgrimOfSin
 
             // ── 畫面與震動：整頁由 DisplaySettingsPanel 自己處理 ──────
             if (_displaySubPanel != null && _currentSubPanel == _displaySubPanel) return;
+
+            // ── 語言設置：整頁由 LanguageSettingsPanel 自己處理 ───────
+            if (_languageSubPanel != null && _currentSubPanel == _languageSubPanel) return;
 
             // ── 音量子面板：上下切換滑桿、左右調整目前選到的那條 ──────
             if (_currentSubPanel == _volumeSubPanel)
@@ -439,7 +446,7 @@ namespace PilgrimOfSin
 
             if (_currentSubPanel != null && _currentSubPanel.activeSelf)
             {
-                if      (_currentSubPanel == _settingsSubPanel)          _navButtons = new Button[] { _btnSettingsVolume, _btnSettingsDisplay, _btnSettingsControls, _btnSettingsCredits };
+                if      (_currentSubPanel == _settingsSubPanel)          _navButtons = new Button[] { _btnSettingsVolume, _btnSettingsDisplay, _btnSettingsLanguage, _btnSettingsControls, _btnSettingsCredits };
                 else if (_currentSubPanel == _volumeSubPanel)            _navButtons = new Button[0];
                 else if (_currentSubPanel == _controlsSubPanel)          _navButtons = new Button[0];
                 else if (_currentSubPanel == _creditsSubPanel)           _navButtons = new Button[0];
@@ -466,6 +473,7 @@ namespace PilgrimOfSin
             else if (btn == _btnMainMenu)         OnReturnMainMenuClicked();
             else if (btn == _btnSettingsVolume)   OpenSubPanel(_volumeSubPanel,   _settingsSubPanel);
             else if (btn == _btnSettingsDisplay)  OpenSubPanel(_displaySubPanel,  _settingsSubPanel);
+            else if (btn == _btnSettingsLanguage) OpenSubPanel(_languageSubPanel, _settingsSubPanel);
             else if (btn == _btnSettingsControls) OpenSubPanel(_controlsSubPanel, _settingsSubPanel);
             else if (btn == _btnSettingsCredits)  OpenSubPanel(_creditsSubPanel,  _settingsSubPanel);
             else if (btn == _btnConfirmHub)        ExecuteReturnHub();
@@ -519,6 +527,7 @@ namespace PilgrimOfSin
                 {
                     if (IsOver(_btnSettingsVolume,   pos)) return _btnSettingsVolume;
                     if (IsOver(_btnSettingsDisplay,  pos)) return _btnSettingsDisplay;
+                    if (IsOver(_btnSettingsLanguage, pos)) return _btnSettingsLanguage;
                     if (IsOver(_btnSettingsControls, pos)) return _btnSettingsControls;
                     if (IsOver(_btnSettingsCredits,  pos)) return _btnSettingsCredits;
                     return null;
@@ -766,6 +775,7 @@ namespace PilgrimOfSin
             if (_controlsSubPanel != null) _controlsSubPanel.SetActive(false);
             if (_creditsSubPanel  != null) _creditsSubPanel.SetActive(false);
             if (_displaySubPanel  != null) _displaySubPanel.SetActive(false);
+            if (_languageSubPanel != null) _languageSubPanel.SetActive(false);
             _currentSubPanel  = null;
             _previousSubPanel = null;
         }

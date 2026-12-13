@@ -229,7 +229,6 @@ namespace PilgrimOfSin.StateMachine
         private static bool IsBossDead(IDamageable target) => target switch
         {
             IBossHealth boss => boss.IsDead,
-            WrathBossController wrath => wrath.IsDead,   // 嗔還沒實作 IBossHealth
             _ => false,
         };
     }

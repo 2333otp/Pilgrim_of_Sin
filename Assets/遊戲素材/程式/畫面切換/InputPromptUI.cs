@@ -33,8 +33,14 @@ namespace PilgrimOfSin
                 _playerInput = FindFirstObjectByType<PlayerInput>();
 
             _lastDevice = InputDeviceStyle.Current;
+            GameLanguage.SubtitleChanged += OnSubtitleChanged;
             Refresh();
         }
+
+        private void OnDisable() => GameLanguage.SubtitleChanged -= OnSubtitleChanged;
+
+        // 字幕語言切換時，提示文字跟著換（例如「返回」→「Back」）
+        private void OnSubtitleChanged(SubtitleLanguage _) => Refresh();
 
         private void Update()
         {

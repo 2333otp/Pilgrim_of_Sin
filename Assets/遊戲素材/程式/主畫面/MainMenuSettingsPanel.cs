@@ -28,12 +28,15 @@ namespace PilgrimOfSin
         [SerializeField] private GameObject _creditsSubPanel;
         [Tooltip("畫面與震動（鏡頭晃動強度／手把震動）。這一頁自己處理輸入（DisplaySettingsPanel），這裡只負責開關。")]
         [SerializeField] private GameObject _displaySubPanel;
+        [Tooltip("語言設置（語音語言／字幕語言）。這一頁自己處理輸入（LanguageSettingsPanel），這裡只負責開關。")]
+        [SerializeField] private GameObject _languageSubPanel;
 
         [Header("設置選單 - 入口按鈕")]
         [SerializeField] private Button _btnSettingsVolume;
         [SerializeField] private Button _btnSettingsControls;
         [SerializeField] private Button _btnSettingsCredits;
         [SerializeField] private Button _btnSettingsDisplay;
+        [SerializeField] private Button _btnSettingsLanguage;
 
         [Header("音量滑桿")]
         [SerializeField] private Slider _masterSlider;
@@ -72,6 +75,7 @@ namespace PilgrimOfSin
             _btnSettingsControls.onClick.AddListener(() => Show(_controlsSubPanel));
             _btnSettingsCredits.onClick.AddListener(() => Show(_creditsSubPanel));
             _btnSettingsDisplay?.onClick.AddListener(() => Show(_displaySubPanel));
+            _btnSettingsLanguage?.onClick.AddListener(() => Show(_languageSubPanel));
 
             BindSliders();
             HideAll();
@@ -82,7 +86,7 @@ namespace PilgrimOfSin
         private void Update()
         {
             if (!_settingsSubPanel.activeSelf && !_volumeSubPanel.activeSelf &&
-                !_controlsSubPanel.activeSelf && !_creditsSubPanel.activeSelf && !IsActive(_displaySubPanel))
+                !_controlsSubPanel.activeSelf && !_creditsSubPanel.activeSelf && !IsActive(_displaySubPanel) && !IsActive(_languageSubPanel))
                 return;
 
             if (_navCooldown > 0f) _navCooldown -= Time.unscaledDeltaTime;
@@ -98,7 +102,7 @@ namespace PilgrimOfSin
             if (!keyboardBack && !gamepadBack)
                 return;
 
-            if (_volumeSubPanel.activeSelf || _controlsSubPanel.activeSelf || _creditsSubPanel.activeSelf || IsActive(_displaySubPanel))
+            if (_volumeSubPanel.activeSelf || _controlsSubPanel.activeSelf || _creditsSubPanel.activeSelf || IsActive(_displaySubPanel) || IsActive(_languageSubPanel))
             {
                 Show(_settingsSubPanel);
             }
@@ -279,6 +283,7 @@ namespace PilgrimOfSin
             _controlsSubPanel.SetActive(panel == _controlsSubPanel);
             _creditsSubPanel.SetActive(panel == _creditsSubPanel);
             if (_displaySubPanel != null) _displaySubPanel.SetActive(panel == _displaySubPanel);
+            if (_languageSubPanel != null) _languageSubPanel.SetActive(panel == _languageSubPanel);
 
             // 切面板前把目前反白的按鈕/滑桿實際復原，避免視覺卡住
             SetHovered(null);
@@ -288,7 +293,7 @@ namespace PilgrimOfSin
             _lastMousePos        = null;
 
             if (panel == _settingsSubPanel)
-                _navButtons = new[] { _btnSettingsVolume, _btnSettingsDisplay, _btnSettingsControls, _btnSettingsCredits };
+                _navButtons = new[] { _btnSettingsVolume, _btnSettingsDisplay, _btnSettingsLanguage, _btnSettingsControls, _btnSettingsCredits };
 
             if (panel == _volumeSubPanel)
                 SyncSliderValues();
@@ -301,6 +306,7 @@ namespace PilgrimOfSin
             _controlsSubPanel.SetActive(false);
             _creditsSubPanel.SetActive(false);
             if (_displaySubPanel != null) _displaySubPanel.SetActive(false);
+            if (_languageSubPanel != null) _languageSubPanel.SetActive(false);
         }
 
         private static bool IsActive(GameObject go) => go != null && go.activeSelf;

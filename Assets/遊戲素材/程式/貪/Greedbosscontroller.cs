@@ -59,7 +59,7 @@ namespace PilgrimOfSin.StateMachine
         public float CurrentHp { get; private set; }
         public float MaxHp => _profile.maxHp;
         public bool IsDead => CurrentHp <= 0f;
-        public string DisplayName => _profile.displayName;   // IBossHealth
+        public string DisplayName => _profile.LocalizedDisplayName;   // IBossHealth
         public float IdleDuration => _profile.idleDuration;
         public float StaggerDuration => _profile.StaggerTime;
         public GreedBossProfile Profile => _profile;

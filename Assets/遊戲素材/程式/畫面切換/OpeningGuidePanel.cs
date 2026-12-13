@@ -31,6 +31,9 @@ namespace PilgrimOfSin
             [Tooltip("疊在 icon 上的圖（例：完整十字鍵上疊紅色的那一個方向）；可留空")]
             public Sprite overlay;
             public string label;
+            [Tooltip("英文（留空就顯示中文）")]
+            public string labelEnglish;
+            public string LabelText => GameLanguage.Pick(label, labelEnglish);
         }
 
         [System.Serializable]
@@ -42,6 +45,25 @@ namespace PilgrimOfSin
             [TextArea(1, 3)] public string descKeyboard;
             [Tooltip("第三行小字（可留空）")]
             public string extra;
+
+            [Header("英文（字幕語言選 English 時顯示，留空就顯示中文）")]
+            public string nameEnglish;
+            [TextArea(1, 3)] public string descEnglish;
+            [Tooltip("鍵盤滑鼠版的英文說明；留空 = 跟手把同一段英文")]
+            [TextArea(1, 3)] public string descKeyboardEnglish;
+            public string extraEnglish;
+
+            public string NameText => GameLanguage.Pick(name, nameEnglish);
+            public string ExtraText => GameLanguage.Pick(extra, extraEnglish);
+            /// <summary>依裝置（手把／鍵盤）和字幕語言選說明文字。</summary>
+            public string DescText(bool keyboard)
+            {
+                string zh = keyboard && !string.IsNullOrEmpty(descKeyboard) ? descKeyboard : desc;
+                string en = keyboard && !string.IsNullOrEmpty(descKeyboardEnglish) ? descKeyboardEnglish : descEnglish;
+                return GameLanguage.Pick(zh, en);
+            }
+
+            [Space]
             [Tooltip("第三行改用「圖示＋文字」排列（例：十字鍵四個方向對應的武器）。有填就不顯示 extra 文字。")]
             public IconLabel[] extraIcons;
             public GuideKey key;
@@ -59,6 +81,9 @@ namespace PilgrimOfSin
         {
             public Sprite[] keys;
             public string text;
+            [Tooltip("英文（留空就顯示中文）")]
+            public string textEnglish;
+            public string Text => GameLanguage.Pick(text, textEnglish);
         }
 
         [System.Serializable]
@@ -70,6 +95,13 @@ namespace PilgrimOfSin
             public ComboLine[] combos;
             [Tooltip("天地線框內最下方的提示（可留空）")]
             public string note;
+
+            [Header("英文（留空就顯示中文）")]
+            public string titleEnglish;
+            public string noteEnglish;
+
+            public string TitleText => GameLanguage.Pick(title, titleEnglish);
+            public string NoteText => GameLanguage.Pick(note, noteEnglish);
         }
 
         [System.Serializable]
@@ -451,7 +483,7 @@ namespace PilgrimOfSin
             _sel = Mathf.Clamp(_sel, 0, Mathf.Max(0, rows.Length - 1));
 
             if (_titleText != null)
-                _titleText.text = $"<b>操作引導</b>   <size=60%><color=#CFC4AD><cspace=0.3em>{page.title}</cspace></color></size>";
+                _titleText.text = $"<b>{GameLanguage.Pick("操作引導", "Guide")}</b>   <size=60%><color=#CFC4AD><cspace=0.3em>{page.TitleText}</cspace></color></size>";
 
             if (_pageIndicator != null)
             {
@@ -502,7 +534,7 @@ namespace PilgrimOfSin
                             c.keys[k].gameObject.SetActive(has);
                             if (has) c.keys[k].sprite = ComboKeySprite(line.keys[k], rows);
                         }
-                        if (c.text != null) c.text.text = line.text;
+                        if (c.text != null) c.text.text = line.Text;
                     }
                 }
             }
@@ -510,11 +542,11 @@ namespace PilgrimOfSin
             if (_noteText != null)
             {
                 _noteText.gameObject.SetActive(hasNote);
-                _noteText.text = page.note;
+                _noteText.text = page.NoteText;
             }
 
             var cur = n > 0 ? rows[_sel] : null;
-            if (_demoCaption != null) _demoCaption.text = cur != null ? "示範：" + cur.name : string.Empty;
+            if (_demoCaption != null) _demoCaption.text = cur != null ? GameLanguage.Pick("示範：", "Demo: ") + cur.NameText : string.Empty;
             PlayDemo(cur != null ? cur.demoClip : null);
         }
 
@@ -531,16 +563,16 @@ namespace PilgrimOfSin
                 ui.glyph.sprite = sprite;
                 ui.glyph.rectTransform.sizeDelta = size;
             }
-            if (ui.nameText != null) { ui.nameText.text = row.name; ui.nameText.color = on ? _nameOn : _nameOff; }
+            if (ui.nameText != null) { ui.nameText.text = row.NameText; ui.nameText.color = on ? _nameOn : _nameOff; }
             if (ui.descText != null)
-                ui.descText.text = _device == GlyphDevice.KeyboardMouse && !string.IsNullOrEmpty(row.descKeyboard) ? row.descKeyboard : row.desc;
+                ui.descText.text = row.DescText(_device == GlyphDevice.KeyboardMouse);
 
             bool icons = row.extraIcons != null && row.extraIcons.Length > 0;
             if (ui.extraText != null)
             {
                 bool hasExtra = !icons && !string.IsNullOrEmpty(row.extra);
                 ui.extraText.gameObject.SetActive(hasExtra);
-                ui.extraText.text = row.extra;
+                ui.extraText.text = row.ExtraText;
             }
             if (ui.iconLine != null)
             {
@@ -556,7 +588,7 @@ namespace PilgrimOfSin
                         ? _glyphDatabase.GetSprite("<Keyboard>/" + (k + 1), GlyphDevice.KeyboardMouse, false)
                         : null;
                     ui.iconLineIcons[k].sprite = kbIcon != null ? kbIcon : row.extraIcons[k].icon;
-                    ui.iconLineLabels[k].text = row.extraIcons[k].label;
+                    ui.iconLineLabels[k].text = row.extraIcons[k].LabelText;
                     if (ui.iconLineOverlays != null && k < ui.iconLineOverlays.Length && ui.iconLineOverlays[k] != null)
                     {
                         var ov = kbIcon != null ? null : row.extraIcons[k].overlay;

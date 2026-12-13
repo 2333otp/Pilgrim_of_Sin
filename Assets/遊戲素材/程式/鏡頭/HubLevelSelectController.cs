@@ -19,10 +19,20 @@ namespace PilgrimOfSin.StateMachine
         {
             public string label;
             [TextArea] public string description;
+            [Tooltip("英文名稱（字幕語言選 English 時顯示）。留空就顯示中文。")]
+            public string labelEnglish;
+            [Tooltip("英文說明。留空就顯示中文。")]
+            [TextArea] public string descriptionEnglish;
             public SceneTransitionManager.BossType bossType;
             public Transform focusPoint;
             [Tooltip("進關前顯示的機制說明圖。留空 = 不顯示，確認後直接進關。")]
             public Sprite introImage;
+            [Tooltip("英文版機制說明圖（字幕語言選 English 時顯示）。留空就顯示中文圖。")]
+            public Sprite introImageEnglish;
+
+            public Sprite IntroImageLocalized =>
+                GameLanguage.Subtitle == SubtitleLanguage.English && introImageEnglish != null
+                    ? introImageEnglish : introImage;
         }
 
         [Header("References")]
@@ -219,7 +229,7 @@ namespace PilgrimOfSin.StateMachine
                 // 先看機制說明圖，玩家按跳過鍵（Options/ESC）才真正進關。
                 // 玩家看圖的時間拿來預載場景，按下跳過後才不用乾等載入。
                 // 預載一開始會讓主執行緒凍結一陣子，所以要等說明圖完整顯示出來之後才開始（見 PreloadAfterIntroShown）。
-                _introPanel.Show(entry.introImage, () => SceneTransitionManager.Instance?.LoadBossScene(entry.bossType));
+                _introPanel.Show(entry.IntroImageLocalized, () => SceneTransitionManager.Instance?.LoadBossScene(entry.bossType));
                 StartCoroutine(PreloadAfterIntroShown(entry.bossType));
                 return;
             }
@@ -263,8 +273,9 @@ namespace PilgrimOfSin.StateMachine
 
         private void UpdateBossInfoText()
         {
-            if (_bossNameText != null) _bossNameText.text = _entries[_currentIndex].label;
-            if (_bossDescriptionText != null) _bossDescriptionText.text = _entries[_currentIndex].description;
+            var entry = _entries[_currentIndex];
+            if (_bossNameText != null) _bossNameText.text = GameLanguage.Pick(entry.label, entry.labelEnglish);
+            if (_bossDescriptionText != null) _bossDescriptionText.text = GameLanguage.Pick(entry.description, entry.descriptionEnglish);
         }
     }
 }

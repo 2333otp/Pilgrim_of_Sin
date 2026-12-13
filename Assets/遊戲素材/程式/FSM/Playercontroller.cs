@@ -213,6 +213,37 @@ namespace PilgrimOfSin.StateMachine
         /// <summary>秘劍狀態（唯讀，給 F1 開發者面板顯示命中第幾下）。</summary>
         public SpecialSkillState SpecialSkillDebug { get; private set; }
 
+        /// <summary>
+        /// 測試出招（F1 面板點格子）：照順序自動出招。待機／走路／跑步／攻擊中才會接受，
+        /// 攻擊中會直接打斷目前這一招重新開始。回傳 false = 現在的狀態不能出招（跳躍、受傷、翻滾等）。
+        /// </summary>
+        public bool DebugPlayMoves(System.Collections.Generic.IList<MoveAttackState.ScriptStep> steps)
+        {
+            if (_stateMachine == null || MoveAttackDebug == null || steps == null || steps.Count == 0) return false;
+            if (CurrentComboSet == null) return false;
+            var state = _stateMachine.CurrentStateType;
+            MoveAttackDebug.SetScript(steps);
+            if (state == PlayerStateType.MoveAttack) { MoveAttackDebug.RunScriptNow(); return true; }
+            if (state == PlayerStateType.Idle || state == PlayerStateType.Walk || state == PlayerStateType.Sprint)
+            {
+                _stateMachine.ForceTransition(PlayerStateType.MoveAttack);
+                return true;
+            }
+            MoveAttackDebug.SetScript(System.Array.Empty<MoveAttackState.ScriptStep>());
+            return false;
+        }
+
+        /// <summary>測試用：放秘劍（不檢查輸入，只檢查冷卻）。</summary>
+        public bool DebugPlaySpecial()
+        {
+            if (_stateMachine == null || !CanUseSpecial) return false;
+            var state = _stateMachine.CurrentStateType;
+            if (state != PlayerStateType.Idle && state != PlayerStateType.Walk && state != PlayerStateType.Sprint
+                && state != PlayerStateType.MoveAttack) return false;
+            _stateMachine.ForceTransition(PlayerStateType.SpecialSkill);
+            return true;
+        }
+
         private void OnDestroy() => _clipPlayer?.Dispose();
 
         public void ForceExitPause()

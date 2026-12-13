@@ -64,6 +64,11 @@ namespace PilgrimOfSin
             _lastPhase = _boss != null ? _boss.CurrentPhase : StateMachine.ScalePhase.StatueHeavy;
         }
 
+        // 左側橫幅文字（依字幕語言）
+        private static string BannerTooHeavy => GameLanguage.Pick("天秤過重了！攻擊天秤讓它恢復平衡！", "The scale is too heavy! Attack it to restore balance!");
+        private static string BannerTilted   => GameLanguage.Pick("天秤傾斜了！收集錢袋使天秤平衡！", "The scale is tilting! Collect money bags to balance it!");
+        private static string BannerBalanced => GameLanguage.Pick("趁現在！攻擊心魔的最佳時刻！", "Now! Strike the demon while it's vulnerable!");
+
         private void Update()
         {
             if (_boss == null) return;
@@ -76,20 +81,20 @@ namespace PilgrimOfSin
             {
                 _seenFirstPhase = true;
                 if (phase == StateMachine.ScalePhase.MoneyBagHeavy)
-                    ShowLeftBanner("天秤過重了！攻擊天秤讓它恢復平衡！");
+                    ShowLeftBanner(BannerTooHeavy);
                 else if (phase == StateMachine.ScalePhase.StatueHeavy)
-                    ShowLeftBanner("天秤傾斜了！收集錢袋使天秤平衡！");
+                    ShowLeftBanner(BannerTilted);
             }
             else if (phase != _lastPhase)
             {
                 if (phase == StateMachine.ScalePhase.Balanced)
-                    ShowLeftBanner("趁現在！攻擊心魔的最佳時刻！");
+                    ShowLeftBanner(BannerBalanced);
                 // 過重（錢袋側太重）：繼續收集錢袋只會更重，正確做法是攻擊天秤讓它恢復平衡，
                 // 跟「雕像重、要收集錢袋」是相反的建議，文字不能共用。
                 else if (phase == StateMachine.ScalePhase.MoneyBagHeavy)
-                    ShowLeftBanner("天秤過重了！攻擊天秤讓它恢復平衡！");
+                    ShowLeftBanner(BannerTooHeavy);
                 else if (phase == StateMachine.ScalePhase.StatueHeavy && _lastPhase == StateMachine.ScalePhase.Balanced)
-                    ShowLeftBanner("天秤傾斜了！收集錢袋使天秤平衡！");
+                    ShowLeftBanner(BannerTilted);
             }
             _lastPhase = phase;
 

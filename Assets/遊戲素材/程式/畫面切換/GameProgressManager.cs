@@ -57,23 +57,25 @@ namespace PilgrimOfSin
             IsBossDefeated(SceneTransitionManager.BossType.Wrath) &&
             IsBossDefeated(SceneTransitionManager.BossType.Foolish);
 
-        /// <summary>回傳「已成功克服Ｘ、Ｙ之心魔」格式的文字，供玩家狀態頁顯示。</summary>
+        /// <summary>回傳「已成功克服Ｘ、Ｙ之心魔」格式的文字（依字幕語言），供玩家狀態頁顯示。</summary>
         public string GetDefeatedBossesText()
         {
             if (_data.defeatedBosses.Count == 0)
-                return "尚未克服任何心魔";
+                return GameLanguage.Pick("尚未克服任何心魔", "No inner demons overcome yet");
 
             var names = new List<string>();
             foreach (string b in _data.defeatedBosses)
             {
                 switch (b)
                 {
-                    case "Greed":   names.Add("貪"); break;
-                    case "Wrath":   names.Add("嗔"); break;
-                    case "Foolish": names.Add("癡"); break;
+                    case "Greed":   names.Add(GameLanguage.Pick("貪", "Greed")); break;
+                    case "Wrath":   names.Add(GameLanguage.Pick("嗔", "Wrath")); break;
+                    case "Foolish": names.Add(GameLanguage.Pick("癡", "Delusion")); break;
                 }
             }
-            return $"已成功克服{string.Join("、", names)}之心魔";
+            return GameLanguage.Subtitle == SubtitleLanguage.English
+                ? $"Inner demons overcome: {string.Join(", ", names)}"
+                : $"已成功克服{string.Join("、", names)}之心魔";
         }
 
         // ── 音量存取 ─────────────────────────────────────────────────

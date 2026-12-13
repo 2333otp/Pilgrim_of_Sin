@@ -525,6 +525,7 @@ GameObject:
   - component: {fileID: 449796893}
   - component: {fileID: 449796895}
   - component: {fileID: 449796896}
+  - component: {fileID: 449796897}
   m_Layer: 0
   m_Name: Text (Legacy)
   m_TagString: Untagged
@@ -651,6 +652,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &449796897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 449796892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u7D50\u675F\u904A\u6232"
+  _english: Quit Game
 --- !u!1 &524327132
 GameObject:
   m_ObjectHideFlags: 0
@@ -1037,10 +1052,12 @@ MonoBehaviour:
   _controlsSubPanel: {fileID: 1984688050}
   _creditsSubPanel: {fileID: 1984688049}
   _displaySubPanel: {fileID: 1082012357}
+  _languageSubPanel: {fileID: 1467043665}
   _btnSettingsVolume: {fileID: 1984688048}
   _btnSettingsControls: {fileID: 1984688047}
   _btnSettingsCredits: {fileID: 1984688046}
   _btnSettingsDisplay: {fileID: 1082012356}
+  _btnSettingsLanguage: {fileID: 1467043664}
   _masterSlider: {fileID: 1984688045}
   _musicSlider: {fileID: 1984688044}
   _sfxSlider: {fileID: 1984688042}
@@ -1208,6 +1225,7 @@ GameObject:
   - component: {fileID: 671060274}
   - component: {fileID: 671060276}
   - component: {fileID: 671060277}
+  - component: {fileID: 671060278}
   m_Layer: 0
   m_Name: Text (Legacy)
   m_TagString: Untagged
@@ -1334,6 +1352,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &671060278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 671060273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u958B\u555F\u65B0\u904A\u6232"
+  _english: New Game
 --- !u!1 &677519553
 GameObject:
   m_ObjectHideFlags: 0
@@ -1851,6 +1883,7 @@ GameObject:
   - component: {fileID: 1088732802}
   - component: {fileID: 1088732804}
   - component: {fileID: 1088732805}
+  - component: {fileID: 1088732806}
   m_Layer: 0
   m_Name: Text (Legacy)
   m_TagString: Untagged
@@ -1977,6 +2010,36 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1088732806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088732801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u7E7C\u7E8C\u9032\u5EA6"
+  _english: Continue
+--- !u!114 &1467043664 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3051428047292128161, guid: cb728d5b1a91f5d428e73969e9be54da, type: 3}
+  m_PrefabInstance: {fileID: 1984688041}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!1 &1467043665 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5211786330676893473, guid: cb728d5b1a91f5d428e73969e9be54da, type: 3}
+  m_PrefabInstance: {fileID: 1984688041}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1517210557
 GameObject:
   m_ObjectHideFlags: 0
@@ -1988,6 +2051,7 @@ GameObject:
   - component: {fileID: 1517210558}
   - component: {fileID: 1517210560}
   - component: {fileID: 1517210561}
+  - component: {fileID: 1517210562}
   m_Layer: 0
   m_Name: Text (Legacy)
   m_TagString: Untagged
@@ -2114,6 +2178,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1517210562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1517210557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u8A2D\u7F6E\u9078\u55AE"
+  _english: Settings
 --- !u!1 &1564660135
 GameObject:
   m_ObjectHideFlags: 0

@@ -26,6 +26,17 @@ namespace PilgrimOfSin
             [TextArea(2, 5)]
             [Tooltip("介紹文字。請照語意手動換行（Enter），避免系統自動斷行留下一兩個字的孤行。")]
             public string description;
+
+            [Header("英文（字幕語言選 English 時顯示，留空就顯示中文）")]
+            public string weaponNameEnglish;
+            public string shortNameEnglish;
+            [TextArea(2, 5)] public string descriptionEnglish;
+
+            public string WeaponNameText => GameLanguage.Pick(weaponName, weaponNameEnglish);
+            public string ShortNameText => GameLanguage.Pick(shortName, shortNameEnglish);
+            public string DescriptionText => GameLanguage.Pick(description, descriptionEnglish);
+
+            [Space]
             [Tooltip("勾選：原畫以兩把交叉呈現（比照武器欄的調色刀圖示）。取消：單張。")]
             public bool crossed = true;
             [Tooltip("非交叉時單張原畫的旋轉角度（度），比照武器欄圖示的斜放")]
@@ -157,8 +168,8 @@ namespace PilgrimOfSin
             {
                 const string on = "#D9B36A", off = "#8A7F6A";
                 _pageIndicatorText.text =
-                    $"<color={(_page == 0 ? on : off)}>武器一覽</color>  <color=#7A6C52>｜</color>  " +
-                    $"<color={(_page == 1 ? on : off)}>出招表</color>     <color=#B9AD94>{_page + 1} / 2</color>";
+                    $"<color={(_page == 0 ? on : off)}>{GameLanguage.Pick("武器一覽", "Weapons")}</color>  <color=#7A6C52>｜</color>  " +
+                    $"<color={(_page == 1 ? on : off)}>{GameLanguage.Pick("出招表", "Move List")}</color>     <color=#B9AD94>{_page + 1} / 2</color>";
             }
 
             if (_selectHint != null) _selectHint.SetActive(_page == 0);
@@ -180,14 +191,14 @@ namespace PilgrimOfSin
                 if (row.marker != null) row.marker.enabled = on;
                 if (row.label != null)
                 {
-                    row.label.text = i < _pages.Length ? _pages[i]?.shortName : string.Empty;
+                    row.label.text = i < _pages.Length ? _pages[i]?.ShortNameText : string.Empty;
                     row.label.color = on ? _rowTextOn : _rowTextOff;
                 }
             }
 
             ApplyArt(page);
-            if (_nameText != null) _nameText.text = page?.weaponName ?? string.Empty;
-            if (_descriptionText != null) _descriptionText.text = page?.description ?? string.Empty;
+            if (_nameText != null) _nameText.text = page?.WeaponNameText ?? string.Empty;
+            if (_descriptionText != null) _descriptionText.text = page?.DescriptionText ?? string.Empty;
         }
 
         private void ApplyArt(WeaponPage page)
@@ -226,7 +237,7 @@ namespace PilgrimOfSin
         private void RefreshMovePage(WeaponPage page)
         {
             if (_movePageTitleText != null)
-                _movePageTitleText.text = $"<b>{page?.weaponName}</b>   <size=60%><color=#CFC4AD><cspace=0.3em>出招表</cspace></color></size>";
+                _movePageTitleText.text = $"<b>{page?.WeaponNameText}</b>   <size=60%><color=#CFC4AD><cspace=0.3em>{GameLanguage.Pick("出招表", "Move List")}</cspace></color></size>";
 
             if (_moveTable != null) _moveTable.Build(page?.actionSet);
             _trial?.Begin(page?.actionSet, _weapon + 1);

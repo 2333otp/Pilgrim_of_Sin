@@ -15,6 +15,11 @@ namespace PilgrimOfSin.StateMachine
         [Header("基本資料")]
         [Tooltip("血條旁顯示的名字。")]
         public string displayName = "心魔";
+        [Tooltip("英文名字（字幕語言選 English 時顯示）。留空就顯示中文。")]
+        public string displayNameEnglish = "";
+
+        /// <summary>依目前字幕語言回傳血條旁的名字。</summary>
+        public string LocalizedDisplayName => PilgrimOfSin.GameLanguage.Pick(displayName, displayNameEnglish);
         [Min(1f)] public float maxHp = 10000f;
         [Min(0f)] [Tooltip("移動（追主角）速度，m/s。")]
         public float moveSpeed = 3.5f;

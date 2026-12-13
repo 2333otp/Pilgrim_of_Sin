@@ -2221,6 +2221,7 @@ GameObject:
   - component: {fileID: 4860616665572587131}
   - component: {fileID: 2304184877086910547}
   - component: {fileID: 7425139505530267774}
+  - component: {fileID: 8116449433406287198}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -2305,9 +2306,9 @@ MonoBehaviour:
   m_fontSize: 48
   m_fontSizeBase: 48
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 24
+  m_fontSizeMax: 48
   m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -2347,6 +2348,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8116449433406287198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 985102786357693849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u89D2\u8272\u8CC7\u6599\u3001\u5FC3\u9B54\u5716\u9451"
+  _english: Characters & Demons
 --- !u!1 &988542052694537776
 GameObject:
   m_ObjectHideFlags: 0
@@ -3721,6 +3736,7 @@ GameObject:
   - component: {fileID: 234261159900011456}
   - component: {fileID: 4066215912698626775}
   - component: {fileID: 4142726010469227088}
+  - component: {fileID: 8010436307691539017}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -3805,9 +3821,9 @@ MonoBehaviour:
   m_fontSize: 50
   m_fontSizeBase: 50
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25
+  m_fontSizeMax: 50
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -3847,6 +3863,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8010436307691539017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279504027956896581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u89D2\u8272\u8CC7\u6599\u3001\u5FC3\u9B54\u5716\u9451"
+  _english: Characters & Demons
 --- !u!1 &1302289261904561685
 GameObject:
   m_ObjectHideFlags: 0
@@ -6805,6 +6835,10 @@ MonoBehaviour:
       desc: "\u63A8\u52D5\u5DE6\u6416\u687F\uFF0C\u5F80\u90A3\u500B\u65B9\u5411\u79FB\u52D5\u3002"
       descKeyboard: "\u6309 W A S D\uFF0C\u5F80\u90A3\u500B\u65B9\u5411\u79FB\u52D5\u3002"
       extra: 
+      nameEnglish: Move
+      descEnglish: Push the left stick to move in that direction.
+      descKeyboardEnglish: Press W A S D to move in that direction.
+      extraEnglish: 
       extraIcons: []
       key: 0
       glyph: {fileID: 21300000, guid: f153452201e30174e8309ab7e41912f2, type: 3}
@@ -6813,12 +6847,18 @@ MonoBehaviour:
       demoClip: {fileID: 0}
     combos: []
     note: 
+    titleEnglish: Movement
+    noteEnglish: 
   - title: "\u8996\u89D2"
     rows:
     - name: "\u93E1\u982D\u65CB\u8F49"
       desc: "\u63A8\u52D5\u53F3\u6416\u687F\uFF0C\u8F49\u52D5\u93E1\u982D\u89C0\u5BDF\u56DB\u5468\u3002"
       descKeyboard: "\u79FB\u52D5\u6ED1\u9F20\uFF0C\u8F49\u52D5\u93E1\u982D\u89C0\u5BDF\u56DB\u5468\u3002"
       extra: 
+      nameEnglish: Rotate Camera
+      descEnglish: Push the right stick to look around.
+      descKeyboardEnglish: Move the mouse to look around.
+      extraEnglish: 
       extraIcons: []
       key: 1
       glyph: {fileID: 21300000, guid: b46a2dff625c61849ba7f89aa3f70174, type: 3}
@@ -6829,6 +6869,10 @@ MonoBehaviour:
       desc: "\u93E1\u982D\u7ACB\u523B\u8F49\u56DE\u89D2\u8272\u6B63\u5F8C\u65B9\u3002"
       descKeyboard: 
       extra: 
+      nameEnglish: Reset Camera
+      descEnglish: Snap the camera back behind you.
+      descKeyboardEnglish: 
+      extraEnglish: 
       extraIcons: []
       key: 2
       glyph: {fileID: 21300000, guid: 15192968c59ae2b479b30da668ce22bb, type: 3}
@@ -6837,12 +6881,18 @@ MonoBehaviour:
       demoClip: {fileID: 0}
     combos: []
     note: 
+    titleEnglish: Camera
+    noteEnglish: 
   - title: "\u8DF3\u8E8D\u8207\u7FFB\u6EFE"
     rows:
     - name: "\u8DF3\u8E8D"
       desc: "\u8DF3\u8D77\u4F86\uFF0C\u8D8A\u904E\u5730\u9762\u4E0A\u7684\u653B\u64CA\u3002"
       descKeyboard: 
       extra: 
+      nameEnglish: Jump
+      descEnglish: Jump over attacks along the ground.
+      descKeyboardEnglish: 
+      extraEnglish: 
       extraIcons: []
       key: 3
       glyph: {fileID: 21300000, guid: 5623dad896c31af479119a6ad6312263, type: 3}
@@ -6853,6 +6903,10 @@ MonoBehaviour:
       desc: "\u671D\u6416\u687F\u65B9\u5411\u7FFB\u6EFE\uFF0C\u8EB2\u958B\u6575\u4EBA\u7684\u653B\u64CA\u3002"
       descKeyboard: "\u671D\u79FB\u52D5\u65B9\u5411\u7FFB\u6EFE\uFF0C\u8EB2\u958B\u6575\u4EBA\u7684\u653B\u64CA\u3002"
       extra: 
+      nameEnglish: Roll
+      descEnglish: Roll toward the stick to dodge attacks.
+      descKeyboardEnglish: Roll where you're moving to dodge attacks.
+      extraEnglish: 
       extraIcons: []
       key: 4
       glyph: {fileID: 21300000, guid: d11cbbce2f3dcfb48a85ae7c825b9d6b, type: 3}
@@ -6861,12 +6915,18 @@ MonoBehaviour:
       demoClip: {fileID: 0}
     combos: []
     note: 
+    titleEnglish: Jump & Roll
+    noteEnglish: 
   - title: "\u9396\u5B9A"
     rows:
     - name: "\u9396\u5B9A"
       desc: "\u9396\u5B9A\u9644\u8FD1\u7684\u6575\u4EBA\uFF0C\u93E1\u982D\u6703\u8DDF\u8457\u5C0D\u65B9\u3002"
       descKeyboard: 
       extra: "\u518D\u6309\u4E00\u6B21\u89E3\u9664\u9396\u5B9A\u3002"
+      nameEnglish: Lock On
+      descEnglish: Lock the camera onto a nearby enemy.
+      descKeyboardEnglish: 
+      extraEnglish: Press again to release.
       extraIcons: []
       key: 5
       glyph: {fileID: 21300000, guid: b1f984e49e0835c4e85e77680b33f7a2, type: 3}
@@ -6875,12 +6935,18 @@ MonoBehaviour:
       demoClip: {fileID: 0}
     combos: []
     note: 
+    titleEnglish: Lock-On
+    noteEnglish: 
   - title: "\u653B\u64CA\u9023\u6BB5"
     rows:
     - name: "\u4E00\u822C\u653B\u64CA"
       desc: "\u9023\u6309\u53EF\u4EE5\u6253\u51FA\u9023\u6BB5\u3002"
       descKeyboard: 
       extra: 
+      nameEnglish: Normal Attack
+      descEnglish: Press repeatedly to chain a combo.
+      descKeyboardEnglish: 
+      extraEnglish: 
       extraIcons: []
       key: 6
       glyph: {fileID: 21300000, guid: fc0a3df5f0698f34eb6fe30302c8e3dc, type: 3}
@@ -6891,6 +6957,10 @@ MonoBehaviour:
       desc: "\u5A01\u529B\u8F03\u5927\uFF0C\u63A5\u5728\u4E00\u822C\u653B\u64CA\u5F8C\u6703\u8B8A\u6210\u4E0D\u540C\u62DB\u5F0F\u3002"
       descKeyboard: 
       extra: 
+      nameEnglish: Strong Attack
+      descEnglish: Stronger. Changes after normal attacks.
+      descKeyboardEnglish: 
+      extraEnglish: 
       extraIcons: []
       key: 7
       glyph: {fileID: 21300000, guid: 747cb9381c9ac2341b4b7f445cf5dbb2, type: 3}
@@ -6903,19 +6973,27 @@ MonoBehaviour:
       - {fileID: 21300000, guid: fc0a3df5f0698f34eb6fe30302c8e3dc, type: 3}
       - {fileID: 21300000, guid: 747cb9381c9ac2341b4b7f445cf5dbb2, type: 3}
       text: "\u4E00\u822C\u653B\u64CA\u5169\u4E0B\u5F8C\u63A5\u5F37\u653B\u64CA"
+      textEnglish: Two normal attacks, then a strong attack
     - keys:
       - {fileID: 21300000, guid: fc0a3df5f0698f34eb6fe30302c8e3dc, type: 3}
       - {fileID: 21300000, guid: fc0a3df5f0698f34eb6fe30302c8e3dc, type: 3}
       - {fileID: 21300000, guid: fc0a3df5f0698f34eb6fe30302c8e3dc, type: 3}
       - {fileID: 21300000, guid: fc0a3df5f0698f34eb6fe30302c8e3dc, type: 3}
       text: "\u9023\u6309\u4E00\u822C\u653B\u64CA\uFF0C\u6253\u51FA\u4E00\u6574\u5957\u9023\u6BB5"
+      textEnglish: Keep pressing normal attack for a full combo
     note: "\u6BCF\u628A\u6B66\u5668\u7684\u5B8C\u6574\u9023\u6BB5\uFF0C\u53EF\u4EE5\u66AB\u505C\u5F8C\u5230\u300C\u73A9\u5BB6\u72C0\u614B\uFF5C\u6B66\u5668\u4ECB\u7D39\u300D\u67E5\u770B\u8207\u8A66\u62DB\u3002"
+    titleEnglish: Combos
+    noteEnglish: 'Full combo lists: Pause > Player Status > Weapons.'
   - title: "\u7279\u6B8A\u6280"
     rows:
     - name: "\u79D8\u6280"
       desc: "\u5F37\u529B\u7684\u7279\u6B8A\u62DB\u5F0F\uFF0C\u7528\u5B8C\u9700\u8981\u51B7\u537B\u3002"
       descKeyboard: 
       extra: 
+      nameEnglish: Special
+      descEnglish: A powerful special move with a cooldown.
+      descKeyboardEnglish: 
+      extraEnglish: 
       extraIcons: []
       key: 8
       glyph: {fileID: 21300000, guid: ad20d9a2e54ff264186ef4ccbf7edcae, type: 3}
@@ -6924,25 +7002,35 @@ MonoBehaviour:
       demoClip: {fileID: 0}
     combos: []
     note: 
+    titleEnglish: Special
+    noteEnglish: 
   - title: "\u5207\u63DB\u6B66\u5668"
     rows:
     - name: "\u5207\u63DB\u6B66\u5668"
       desc: "\u5341\u5B57\u9375\u7684\u56DB\u500B\u65B9\u5411\u5404\u5C0D\u61C9\u4E00\u628A\u6B66\u5668\u3002"
       descKeyboard: "\u6578\u5B57\u9375 1 \u5230 4 \u5404\u5C0D\u61C9\u4E00\u628A\u6B66\u5668\u3002"
       extra: 
+      nameEnglish: Switch Weapon
+      descEnglish: Each D-pad direction selects a weapon.
+      descKeyboardEnglish: Number keys 1 to 4 each select a weapon.
+      extraEnglish: 
       extraIcons:
       - icon: {fileID: 21300000, guid: 2732fbe6449c9274d86f229419d9d7a6, type: 3}
         overlay: {fileID: 21300000, guid: 4ea996f7b97cf484a8c074a83e56bb16, type: 3}
         label: "\u925B\u7B46\u3000"
+        labelEnglish: Pencil
       - icon: {fileID: 21300000, guid: 2732fbe6449c9274d86f229419d9d7a6, type: 3}
         overlay: {fileID: 21300000, guid: d6bf2dd20f7406748aa7d30515d2364e, type: 3}
         label: "\u756B\u7B46\u3000"
+        labelEnglish: Brush
       - icon: {fileID: 21300000, guid: 2732fbe6449c9274d86f229419d9d7a6, type: 3}
         overlay: {fileID: 21300000, guid: 28ff20bd13245334587a65e329866d71, type: 3}
         label: "\u756B\u5200\u3000"
+        labelEnglish: Knife
       - icon: {fileID: 21300000, guid: 2732fbe6449c9274d86f229419d9d7a6, type: 3}
         overlay: {fileID: 21300000, guid: 6ed8f5188ba66d34abe21263f7e259f0, type: 3}
         label: "\u8ABF\u8272\u76E4"
+        labelEnglish: Palette
       key: 9
       glyph: {fileID: 21300000, guid: 2732fbe6449c9274d86f229419d9d7a6, type: 3}
       glyphLit: {fileID: 21300000, guid: aa4ede021734f4f4da68ecee89c8c9b8, type: 3}
@@ -6950,12 +7038,18 @@ MonoBehaviour:
       demoClip: {fileID: 0}
     combos: []
     note: 
+    titleEnglish: Switch Weapons
+    noteEnglish: 
   - title: "\u66AB\u505C"
     rows:
     - name: "\u66AB\u505C\u9078\u55AE"
       desc: "\u66AB\u505C\u904A\u6232\uFF0C\u67E5\u770B\u64CD\u4F5C\u8AAA\u660E\u3001\u6B66\u5668\u4ECB\u7D39\u8207\u8A2D\u5B9A\u3002"
       descKeyboard: 
       extra: "\u5FD8\u8A18\u64CD\u4F5C\u6642\uFF0C\u53EF\u4EE5\u5728\u9019\u88E1\u91CD\u770B\u9019\u4EFD\u5F15\u5C0E\u3002"
+      nameEnglish: Pause Menu
+      descEnglish: View controls, weapons and settings.
+      descKeyboardEnglish: 
+      extraEnglish: Revisit this guide here anytime.
       extraIcons: []
       key: 10
       glyph: {fileID: 21300000, guid: 65cd0dd415a2a4e459cfc6ee5f0976aa, type: 3}
@@ -6964,6 +7058,8 @@ MonoBehaviour:
       demoClip: {fileID: 0}
     combos: []
     note: 
+    titleEnglish: Pause
+    noteEnglish: 
   _glyphDatabase: {fileID: 11400000, guid: 12aca2c7efb04724596b54dd10ba77b2, type: 2}
   _glyphHeight: 60
   _glyphMaxWidth: 130
@@ -7629,6 +7725,7 @@ GameObject:
   - component: {fileID: 8855934507665364094}
   - component: {fileID: 7515523411424902740}
   - component: {fileID: 682398378719977344}
+  - component: {fileID: 1458041282989359825}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -7755,6 +7852,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1458041282989359825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2781998624133635192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u8A66\u62DB"
+  _english: Try Moves
 --- !u!1 &2789256572117711481
 GameObject:
   m_ObjectHideFlags: 0
@@ -7766,6 +7877,7 @@ GameObject:
   - component: {fileID: 2815962685473502715}
   - component: {fileID: 2102921622347090428}
   - component: {fileID: 7427728778164809228}
+  - component: {fileID: 7133969456899732704}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -7850,9 +7962,9 @@ MonoBehaviour:
   m_fontSize: 40
   m_fontSizeBase: 40
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 20
+  m_fontSizeMax: 40
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -7892,6 +8004,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7133969456899732704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2789256572117711481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u88FD\u4F5C\u4E2D"
+  _english: Coming Soon
 --- !u!1 &2837225756803963819
 GameObject:
   m_ObjectHideFlags: 0
@@ -7903,6 +8029,7 @@ GameObject:
   - component: {fileID: 3105701136530776142}
   - component: {fileID: 4916140420892612165}
   - component: {fileID: 6730352940130919043}
+  - component: {fileID: 1405956667427831949}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -7987,9 +8114,9 @@ MonoBehaviour:
   m_fontSize: 51
   m_fontSizeBase: 51
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25.5
+  m_fontSizeMax: 51
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -8029,6 +8156,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1405956667427831949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2837225756803963819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u56DE\u4E3B\u9078\u55AE"
+  _english: Main Menu
 --- !u!1 &2936555974818904218
 GameObject:
   m_ObjectHideFlags: 0
@@ -8368,13 +8509,14 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4907811040830484239}
   m_Father: {fileID: 628836453003691684}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1280, y: 640}
+  m_SizeDelta: {x: 920, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2579105074204352033
 CanvasRenderer:
@@ -8404,16 +8546,16 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6eadaefd52b03634094e495cc3d9267b, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 1
+  m_Sprite: {fileID: 21300000, guid: 48d3c61e6d697be41aee950dd755af91, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 3.8
 --- !u!1 &3103620059167106641
 GameObject:
   m_ObjectHideFlags: 0
@@ -10785,6 +10927,7 @@ MonoBehaviour:
   _controlsSubPanel: {fileID: 6597181536288930330}
   _creditsSubPanel: {fileID: 780748275344934637}
   _displaySubPanel: {fileID: 3843847588791619876}
+  _languageSubPanel: {fileID: 4261790125015706646}
   _masterSlider: {fileID: 7895817807655974005}
   _musicSlider: {fileID: 4593483797637449517}
   _sfxSlider: {fileID: 5185940253563341325}
@@ -10794,6 +10937,7 @@ MonoBehaviour:
   _btnSettingsControls: {fileID: 7053047824062661683}
   _btnSettingsCredits: {fileID: 3308318609077786172}
   _btnSettingsDisplay: {fileID: 8995520576716449424}
+  _btnSettingsLanguage: {fileID: 6426581831347167382}
   _playerStatusUI: {fileID: 8348836584903179895}
   _btnReturnFromStatus: {fileID: 4551360905382417649}
   _statusButtonGroup: {fileID: 815470121775457125}
@@ -11250,6 +11394,7 @@ GameObject:
   - component: {fileID: 4657030429524062612}
   - component: {fileID: 5016558344734774012}
   - component: {fileID: 5529496765719560885}
+  - component: {fileID: 2454472917238099351}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -11334,9 +11479,9 @@ MonoBehaviour:
   m_fontSize: 50
   m_fontSizeBase: 50
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25
+  m_fontSizeMax: 50
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -11376,6 +11521,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2454472917238099351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3941527672466479219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u8FD4\u56DEESC\u9078\u55AE"
+  _english: Back
 --- !u!1 &3988523378146482978
 GameObject:
   m_ObjectHideFlags: 0
@@ -14155,6 +14314,158 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &4873541770875688176
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4907811040830484239}
+  - component: {fileID: 4674780798302343654}
+  - component: {fileID: 1259246914099426258}
+  - component: {fileID: 5045256131335200639}
+  m_Layer: 5
+  m_Name: MessageText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4907811040830484239
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4873541770875688176}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7666012423290751292}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -220, y: -80}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &4674780798302343654
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4873541770875688176}
+  m_CullTransparentMesh: 1
+--- !u!114 &1259246914099426258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4873541770875688176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "\u904A\u73A9\u9032\u5EA6\u5DF2\u4FDD\u5B58"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: b435d9c3c7a699b4ca93f0d6f9c7d977, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 7adf5d59668fdd14d8396ba7d0907333, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 72
+  m_fontSizeBase: 72
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 40
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 00000000
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 0
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5045256131335200639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4873541770875688176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u904A\u73A9\u9032\u5EA6\u5DF2\u4FDD\u5B58"
+  _english: Progress Saved
 --- !u!1 &4896007760713431051
 GameObject:
   m_ObjectHideFlags: 0
@@ -14383,6 +14694,7 @@ GameObject:
   - component: {fileID: 8939917046695906750}
   - component: {fileID: 3094852130166710130}
   - component: {fileID: 81151015140645580}
+  - component: {fileID: 8420437512084262049}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -14509,6 +14821,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8420437512084262049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4912267087490251877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\uFF08\u6703\u653E\u793A\u610F\u7528\u5F71\u7247\uFF09"
+  _english: (Demo video coming soon)
 --- !u!1 &4932415077451077203
 GameObject:
   m_ObjectHideFlags: 0
@@ -16430,6 +16756,7 @@ GameObject:
   - component: {fileID: 2438783993448507033}
   - component: {fileID: 6261127826951201268}
   - component: {fileID: 7173975730049171110}
+  - component: {fileID: 6156210645956524120}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -16514,9 +16841,9 @@ MonoBehaviour:
   m_fontSize: 50
   m_fontSizeBase: 50
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25
+  m_fontSizeMax: 50
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -16556,6 +16883,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6156210645956524120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5557114097318817602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u904E\u5F80\u8A18\u61B6"
+  _english: Memories
 --- !u!1 &5699183547884007844
 GameObject:
   m_ObjectHideFlags: 0
@@ -17171,6 +17512,7 @@ GameObject:
   - component: {fileID: 836296220272375567}
   - component: {fileID: 2716440702896027657}
   - component: {fileID: 2213549474622978323}
+  - component: {fileID: 7113176372830101240}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -17297,6 +17639,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7113176372830101240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6023233455216997663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u9023\u6BB5\u7BC4\u4F8B"
+  _english: Combo Examples
 --- !u!1 &6056363520333934676
 GameObject:
   m_ObjectHideFlags: 0
@@ -17715,6 +18071,7 @@ GameObject:
   - component: {fileID: 7717056496484818906}
   - component: {fileID: 6402547474424992895}
   - component: {fileID: 5300392906013298960}
+  - component: {fileID: 5757704233688009667}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -17799,9 +18156,9 @@ MonoBehaviour:
   m_fontSize: 51
   m_fontSizeBase: 51
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25.5
+  m_fontSizeMax: 51
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -17841,6 +18198,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5757704233688009667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6244189833359205696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u8A2D\u7F6E\u9078\u9805"
+  _english: Settings
 --- !u!1 &6244615107378833427
 GameObject:
   m_ObjectHideFlags: 0
@@ -18960,6 +19331,7 @@ GameObject:
   - component: {fileID: 8531890251582045237}
   - component: {fileID: 6735648848608049768}
   - component: {fileID: 1721479484820213500}
+  - component: {fileID: 2521158739051805945}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -19044,9 +19416,9 @@ MonoBehaviour:
   m_fontSize: 50
   m_fontSizeBase: 50
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25
+  m_fontSizeMax: 50
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -19086,6 +19458,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2521158739051805945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6528927676547794210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u6B66\u5668\u4ECB\u7D39\u548C\u8AAA\u660E"
+  _english: Weapons
 --- !u!1 &6540464588086153814
 GameObject:
   m_ObjectHideFlags: 0
@@ -22338,6 +22724,7 @@ GameObject:
   - component: {fileID: 1651992909008394807}
   - component: {fileID: 8774993050772053683}
   - component: {fileID: 7047361491872301751}
+  - component: {fileID: 4137623970105699724}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -22422,9 +22809,9 @@ MonoBehaviour:
   m_fontSize: 51
   m_fontSizeBase: 51
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25.5
+  m_fontSizeMax: 51
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -22464,6 +22851,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4137623970105699724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7653999257695509974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u67E5\u770B\u73A9\u5BB6\u72C0\u614B"
+  _english: Player Status
 --- !u!1 &7659969325273233178
 GameObject:
   m_ObjectHideFlags: 0
@@ -22831,6 +23232,7 @@ MonoBehaviour:
   _rowTextOff: {r: 0.56078434, g: 0.5176471, b: 0.43137255, a: 1}
   _pages:
   - label: "\u4EBA\u7269"
+    labelEnglish: Characters
     selectPrompt: {fileID: 11400000, guid: 858db51796b28b849a34f54016b0e6f2, type: 2}
     artMaxHeight: 750
     artMaxWidth: 600
@@ -22841,6 +23243,22 @@ MonoBehaviour:
       charName: "\u7E46\u723E"
       subtitle: "\u756B\u5BB6"
       description: "\u6DF1\u9677\u617E\u671B\u56F9\u5704\u7684\u756B\u5BB6\n\u6700\u7D42\u81EA\u98DF\u60E1\u679C\n\u5E61\u7136\u9192\u609F\u5F8C\n\u8E0F\u4E0A\u514B\u670D\u5984\u5FF5\u7684\u9053\u8DEF"
+      shortNameEnglish: Muir
+      charNameEnglish: Muir
+      subtitleEnglish: Painter
+      descriptionEnglish: 'A painter trapped
+
+        in a prison of desire,
+
+        who
+        reaped what he sowed.
+
+        Awakened at last,
+
+        he sets out to
+        overcome
+
+        his delusions.'
       artScale: 1.06
       artOffsetX: 40
     - art: {fileID: 21300000, guid: bc0942455161fb14a944566296f35019, type: 3}
@@ -22848,6 +23266,22 @@ MonoBehaviour:
       charName: "\u840A\u6069"
       subtitle: "\u7E46\u723E\u7684\u5B78\u5F92"
       description: "\u5E2B\u627F\u7E46\u723E\n\u56E0\u624D\u83EF\u8000\u773C\u53D7\u5E2B\u5085\u5992\u5FCC\n\u6700\u7D42\u767C\u89BA\u7E46\u723E\u7684\u7F6A\u884C\n\u800C\u5FC3\u7070\u610F\u51B7"
+      shortNameEnglish: Ryan
+      charNameEnglish: Ryan
+      subtitleEnglish: Muir's Apprentice
+      descriptionEnglish: 'Trained under Muir,
+
+        his dazzling talent
+
+        drew
+        his master''s envy.
+
+        When he uncovered
+
+        Muir''s crimes,
+
+        he
+        lost all heart.'
       artScale: 1
       artOffsetX: 0
     - art: {fileID: 21300000, guid: 4bd0e99bcbff18c449f860db73063843, type: 3}
@@ -22855,9 +23289,23 @@ MonoBehaviour:
       charName: "\u51E1\u65AF"
       subtitle: "\u795E\u79D8\u8001\u8005"
       description: "\u5728\u6E56\u908A\u73FE\u8EAB\u7684\u795E\u79D8\u8001\u8005\n\u6307\u5F15\u7E46\u723E\n\u76F4\u9762\u5FC3\u4E2D\u7684\u8CAA\u55D4\u75F4"
+      shortNameEnglish: Vance
+      charNameEnglish: Vance
+      subtitleEnglish: Mysterious Elder
+      descriptionEnglish: 'A mysterious elder
+
+        who appears by the lake,
+
+        guiding
+        Muir to face
+
+        the greed, wrath and
+
+        delusion within.'
       artScale: 1.06
       artOffsetX: 0
   - label: "\u5FC3\u9B54"
+    labelEnglish: Inner Demons
     selectPrompt: {fileID: 11400000, guid: 5260655d9113a804aad62b2a48443444, type: 2}
     artMaxHeight: 870
     artMaxWidth: 600
@@ -22868,6 +23316,19 @@ MonoBehaviour:
       charName: "\u963F\u8CAA"
       subtitle: "\u5FC3\u9B54\u30FB\u8CAA"
       description: "\u81EA\u6975\u81F4\u6C72\u71DF\u7684\u617E\u671B\u4E2D\u964D\u751F\n\u559C\u611B\u8CA1\u5BF6\u8207\u6B0A\u529B\n\u8A98\u4EBA\u5C48\u5F9E\u8CAA\u5FF5\u800C\u58AE\u843D\n\u6C38\u4E0D\u995C\u8DB3"
+      shortNameEnglish: Greed
+      charNameEnglish: Greed
+      subtitleEnglish: "Inner Demon \xB7 Greed"
+      descriptionEnglish: 'Born of endless craving.
+
+        Loves treasure and power,
+
+        luring
+        people to yield
+
+        to greed and fall.
+
+        Never satisfied.'
       artScale: 1
       artOffsetX: 0
     - art: {fileID: 21300000, guid: b4d7340118441f94c9cf8b72ed6de5ea, type: 3}
@@ -22875,6 +23336,24 @@ MonoBehaviour:
       charName: "\u963F\u55D4"
       subtitle: "\u5FC3\u9B54\u30FB\u55D4"
       description: "\u56E0\u61A4\u6012\u8207\u5FCC\u5992\u800C\u751F\n\u559C\u611B\u541E\u566C\u7406\u667A\n\u4E26\u5C07\u5176\u5316\u70BA\u72C2\u66B4\u4E4B\u529B\u6467\u6BC0\u4E00\u5207\n\u4EE5\u7121\u76E1\u6012\u706B\u9A45\u4F7F\u773E\u751F\n\u6700\u7D42\u58AE\u5165\u760B\u72C2"
+      shortNameEnglish: Wrath
+      charNameEnglish: Wrath
+      subtitleEnglish: "Inner Demon \xB7 Wrath"
+      descriptionEnglish: 'Born of anger and envy,
+
+        it devours reason
+
+        and
+        turns it into a rage
+
+        that destroys all,
+
+        driving all beings
+
+        with
+        endless fury
+
+        into madness.'
       artScale: 1
       artOffsetX: 0
     - art: {fileID: 21300000, guid: 3264d14cd075af0479d1bd9044f690a8, type: 3}
@@ -22882,6 +23361,24 @@ MonoBehaviour:
       charName: "\u963F\u75F4"
       subtitle: "\u5FC3\u9B54\u30FB\u75F4"
       description: "\u81EA\u57F7\u5FF5\u7684\u6DF1\u6DF5\u800C\u751F\n\u4F7F\u4EBA\u8FF7\u5FC3\u3000\u8499\u853D\u601D\u8003\n\u56F0\u65BC\u56DA\u7C60\n\u4F7F\u773E\u751F\u6210\u70BA\u8FF7\u9014\u7F94\u7F8A\n\u4EE5\u8FF7\u60D8\u832B\u7136\u70BA\u6A02"
+      shortNameEnglish: Delusion
+      charNameEnglish: Delusion
+      subtitleEnglish: "Inner Demon \xB7 Delusion"
+      descriptionEnglish: 'Born from the abyss
+
+        of obsession,
+
+        it
+        clouds the mind
+
+        and cages all beings
+
+        like lost lambs,
+
+        delighting
+        in
+
+        their confusion.'
       artScale: 1
       artOffsetX: 0
 --- !u!1 &7783275804617452575
@@ -22895,6 +23392,7 @@ GameObject:
   - component: {fileID: 1018234925284970192}
   - component: {fileID: 8750727873728602822}
   - component: {fileID: 4822623075539339233}
+  - component: {fileID: 6385845601996362318}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -22979,9 +23477,9 @@ MonoBehaviour:
   m_fontSize: 48
   m_fontSizeBase: 48
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 24
+  m_fontSizeMax: 48
   m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -23021,6 +23519,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6385845601996362318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7783275804617452575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u6B66\u5668\u4ECB\u7D39"
+  _english: Weapons
 --- !u!1 &7803700528821721288
 GameObject:
   m_ObjectHideFlags: 0
@@ -23653,6 +24165,14 @@ MonoBehaviour:
     weaponName: "\u5B78\u5F92\u925B\u7B46"
     shortName: "\u925B\u7B46"
     description: "\u966A\u8457\u7E46\u723E\u8D70\u904E\n\u9ED8\u9ED8\u7121\u540D\u7684\u756B\u5BB6\u6642\u671F\n\u76F4\u5230\u73FE\u5728"
+    weaponNameEnglish: Apprentice's Pencil
+    shortNameEnglish: Pencil
+    descriptionEnglish: 'By Muir''s side through his years
+
+      as an unknown painter,
+
+      all
+      the way to today.'
     crossed: 0
     singleRotation: -45
     actionSet: {fileID: 11400000, guid: 5c35bfdad7656ef42bf8bde24104b9c1, type: 2}
@@ -23660,6 +24180,12 @@ MonoBehaviour:
     weaponName: "\u50BE\u6CE8\u4FE1\u5FF5\u4E4B\u7B46"
     shortName: "\u756B\u7B46"
     description: "\u5F77\u5F7F\u56DE\u61C9\u7E46\u723E\u7684\u89BA\u609F\u4E00\u822C\n\u8D81\u624B\u53C8\u597D\u7528\u7684\u756B\u7B46"
+    weaponNameEnglish: Brush of Conviction
+    shortNameEnglish: Brush
+    descriptionEnglish: 'As if answering Muir''s resolve,
+
+      a brush that fits
+      his hand perfectly.'
     crossed: 0
     singleRotation: -45
     actionSet: {fileID: 11400000, guid: 825ffe17b38f7ce468d029a75418835e, type: 2}
@@ -23667,6 +24193,14 @@ MonoBehaviour:
     weaponName: "\u738B\u5BAE\u8CDE\u8CDC\u7684\u756B\u5200"
     shortName: "\u756B\u5200"
     description: "\u92D2\u5229\u53C8\u8010\u7528\n\u966A\u8457\u7E46\u723E\u756B\u4E86\u4E00\u5F35\u53C8\u4E00\u5F35\u7981\u756B"
+    weaponNameEnglish: Palace-Gifted Knife
+    shortNameEnglish: Knife
+    descriptionEnglish: 'Sharp and durable.
+
+      It helped Muir paint
+
+      one
+      forbidden painting after another.'
     crossed: 1
     singleRotation: 0
     actionSet: {fileID: 11400000, guid: 174aaed822c785b43b738fcb00f370eb, type: 2}
@@ -23674,6 +24208,9 @@ MonoBehaviour:
     weaponName: "\u64E6\u4E86\u53C8\u6D17\u7684\u8ABF\u8272\u76E4"
     shortName: "\u8ABF\u8272\u76E4"
     description: "\u4E7E\u786C\u7684\u6CB9\u756B\u984F\u6599\n\u8DDF\u87F2\u5B50\u4E00\u6A23\u60F9\u4EBA\u53AD"
+    weaponNameEnglish: Well-Scrubbed Palette
+    shortNameEnglish: Palette
+    descriptionEnglish: "Dried oil paint\u2014\nas loathsome as bugs."
     crossed: 0
     singleRotation: 0
     actionSet: {fileID: 11400000, guid: 3df873a39a5df4440aab655dd7f31714, type: 2}
@@ -24469,6 +25006,7 @@ GameObject:
   - component: {fileID: 8011660936866467221}
   - component: {fileID: 1583164295728372367}
   - component: {fileID: 8651991177830291645}
+  - component: {fileID: 7309347956188157448}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -24553,9 +25091,9 @@ MonoBehaviour:
   m_fontSize: 51
   m_fontSizeBase: 51
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25.5
+  m_fontSizeMax: 51
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -24595,6 +25133,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7309347956188157448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8352378857443074520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u7E7C\u7E8C\u904A\u6232"
+  _english: Resume
 --- !u!1 &8361196999959605850
 GameObject:
   m_ObjectHideFlags: 0
@@ -24606,6 +25158,7 @@ GameObject:
   - component: {fileID: 5622158713822397055}
   - component: {fileID: 2556287709144433079}
   - component: {fileID: 6056005167085295406}
+  - component: {fileID: 2344749734805003316}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -24690,9 +25243,9 @@ MonoBehaviour:
   m_fontSize: 51
   m_fontSizeBase: 51
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25.5
+  m_fontSizeMax: 51
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -24732,6 +25285,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2344749734805003316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8361196999959605850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u56DE\u5C0F\u6728\u5C4B"
+  _english: Return to Cabin
 --- !u!1 &8376858219010324887
 GameObject:
   m_ObjectHideFlags: 0
@@ -26617,6 +27184,7 @@ GameObject:
   - component: {fileID: 2112278507423595972}
   - component: {fileID: 6331643416658985106}
   - component: {fileID: 4931330363137984964}
+  - component: {fileID: 4720567539610104855}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -26701,9 +27269,9 @@ MonoBehaviour:
   m_fontSize: 51
   m_fontSizeBase: 51
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25.5
+  m_fontSizeMax: 51
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -26743,6 +27311,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4720567539610104855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9217662764053620602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u4FDD\u5B58\u904A\u73A9\u9032\u5EA6"
+  _english: Save Game
 --- !u!1 &9220713840880953964
 GameObject:
   m_ObjectHideFlags: 0
@@ -26963,10 +27545,31 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5047546522646102094, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      propertyPath: m_fontSizeMax
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 5047546522646102094, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      propertyPath: m_fontSizeMin
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 5047546522646102094, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8054966530977984920, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2263099344587197107}
+    - targetCorrespondingSourceObject: {fileID: 5918007799401866505, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7598984335322899335}
+    - targetCorrespondingSourceObject: {fileID: 8623798340470086945, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3944445754675767157}
   m_SourcePrefab: {fileID: 100100000, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
 --- !u!114 &1567999454365545914 stripped
 MonoBehaviour:
@@ -26984,6 +27587,25 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3422129298792754438, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
   m_PrefabInstance: {fileID: 2089985919821838312}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5702088896303239905 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5918007799401866505, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+  m_PrefabInstance: {fileID: 2089985919821838312}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7598984335322899335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5702088896303239905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u662F"
+  _english: Yes
 --- !u!114 &5776081303969992065 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5560217422069529193, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
@@ -27000,6 +27622,46 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4624557585364732074, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
   m_PrefabInstance: {fileID: 2089985919821838312}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7686797908475046601 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8623798340470086945, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+  m_PrefabInstance: {fileID: 2089985919821838312}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3944445754675767157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7686797908475046601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u8FD4\u56DE\u904A\u6232"
+  _english: Cancel
+--- !u!1 &8271391216941532784 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8054966530977984920, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+  m_PrefabInstance: {fileID: 2089985919821838312}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2263099344587197107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8271391216941532784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u5C1A\u672A\u4FDD\u5B58\u9032\u5EA6\n\u78BA\u5B9A\u8FD4\u56DE\u4E3B\u9078\u55AE\uFF1F"
+  _english: 'Progress not saved.
+
+    Return to main menu?'
 --- !u!1001 &3354829016219817199
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27023,6 +27685,128 @@ PrefabInstance:
     - target: {fileID: 735847218080713467, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: m_Colors.m_HighlightedColor.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[0].captionTextEnglish
+      value: 'This is a kingdom where worth is measured by art.
+
+        The powerful
+        build majesty with giant statues and buy status with costly paintings.
+
+        Here,
+        fame is everything.
+
+
+        A poor painter, Muir, came here to make a living,
+        bringing his skill and an honest heart.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[1].captionTextEnglish
+      value: 'Overnight, the young painter became famous.
+
+        He grew drunk
+        on the adoring crowds, endless wealth, and rare power.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[2].captionTextEnglish
+      value: 'His brush no longer served his soul, but knocked on the gates of power.
+
+        He
+        even risked everything to paint forbidden pictures.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[3].captionTextEnglish
+      value: 'He envied his apprentice''s talent,
+
+        and feared being surpassed
+        by the next generation.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[4].captionTextEnglish
+      value: In the end, he brazenly claimed another's work as his own.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[5].captionTextEnglish
+      value: 'The tower built of desire and lies collapsed in an instant, like sinking
+        sand.
+
+        The scandal spread through the royal city like wildfire.
+
+        The
+        king took back his rewards, and the nobles turned away.
+
+        The former
+        "genius" became a sinner scorned by all.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[6].captionTextEnglish
+      value: 'Rain poured down as Muir was banished.
+
+        The gates stood as
+        they had the day he arrived: tall, majestic, solemn, and cold.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[7].captionTextEnglish
+      value: 'With a broken brush and shattered pride, he wandered to a desolate
+        lakeshore.
+
+        The wind was cold, the water still. It seemed no one
+        in the world remembered his name.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[8].captionTextEnglish
+      value: 'Full of regret, he tore up his own paintings,
+
+        venting his
+        rage at everyone, at the kingdom, at the world.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[9].captionTextEnglish
+      value: 'Stripped of his fame, Muir had nothing left but his sins.
+
+        A
+        vast despair fell over him and buried him completely.
+
+        He even forgot
+        how to pick up a brush again.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[10].captionTextEnglish
+      value: The light beyond the door was dazzling, yet inviting.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[11].captionTextEnglish
+      value: The light led him to the lake.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[12].captionTextEnglish
+      value: '"Look at the lake, Muir. What do you see?"
+
+        A mysterious elder
+        emerged from the mist, pointing at the mirror-like water.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[13].captionTextEnglish
+      value: He gazed at the water and saw his own face twist into one hideous beast
+        after another.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[14].captionTextEnglish
+      value: "\u2014 Only by facing the greed, wrath and delusion deep within can
+        you see the truth."
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[15].captionTextEnglish
+      value: Muir gripped his brush once more.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[16].captionTextEnglish
+      value: As if answering Muir, the brush burst into a brilliant light that drove
+        away the gloom.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[17].captionTextEnglish
+      value: This time, he will reclaim the truth that is his own.
       objectReference: {fileID: 0}
     - target: {fileID: 1273223491517165518, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: m_Transition
@@ -27281,6 +28065,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5057261457075677715, guid: cb728d5b1a91f5d428e73969e9be54da, type: 3}
   m_PrefabInstance: {fileID: 8320144692728544055}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4261790125015706646 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5211786330676893473, guid: cb728d5b1a91f5d428e73969e9be54da, type: 3}
+  m_PrefabInstance: {fileID: 8320144692728544055}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &4593483797637449517 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5532745436619537434, guid: cb728d5b1a91f5d428e73969e9be54da, type: 3}
@@ -27308,6 +28097,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2857387987801857070, guid: cb728d5b1a91f5d428e73969e9be54da, type: 3}
   m_PrefabInstance: {fileID: 8320144692728544055}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6426581831347167382 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3051428047292128161, guid: cb728d5b1a91f5d428e73969e9be54da, type: 3}
+  m_PrefabInstance: {fileID: 8320144692728544055}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &6597181536288930330 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2952938739924189485, guid: cb728d5b1a91f5d428e73969e9be54da, type: 3}
@@ -27462,11 +28262,91 @@ PrefabInstance:
       propertyPath: m_text
       value: "\u5C1A\u672A\u6210\u529F\u514B\u670D\u5FC3\u9B54\n\u78BA\u5B9A\u8FD4\u56DE\u5C0F\u6728\u5C4B\u55CE\uFF1F"
       objectReference: {fileID: 0}
+    - target: {fileID: 5047546522646102094, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      propertyPath: m_fontSizeMax
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 5047546522646102094, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      propertyPath: m_fontSizeMin
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 5047546522646102094, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8054966530977984920, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3068282874913543178}
+    - targetCorrespondingSourceObject: {fileID: 5918007799401866505, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8117452841367398839}
+    - targetCorrespondingSourceObject: {fileID: 8623798340470086945, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7886826038109022558}
   m_SourcePrefab: {fileID: 100100000, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+--- !u!1 &1026832235336978785 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8623798340470086945, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+  m_PrefabInstance: {fileID: 8785934205276965952}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7886826038109022558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026832235336978785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u8FD4\u56DE\u904A\u6232"
+  _english: Cancel
+--- !u!1 &1595705824073137624 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8054966530977984920, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+  m_PrefabInstance: {fileID: 8785934205276965952}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3068282874913543178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595705824073137624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u5C1A\u672A\u6210\u529F\u514B\u670D\u5FC3\u9B54\n\u78BA\u5B9A\u8FD4\u56DE\u5C0F\u6728\u5C4B\u55CE\uFF1F"
+  _english: 'Demon not overcome.
+
+    Return to the cabin?'
+--- !u!1 &3156201045960042825 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5918007799401866505, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
+  m_PrefabInstance: {fileID: 8785934205276965952}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8117452841367398839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3156201045960042825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9268e892659fa4eacb40d0d52e3819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedText
+  _traditionalChinese: "\u662F"
+  _english: Yes
 --- !u!114 &3802222075395487273 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5560217422069529193, guid: 8488ec447d5a77f48a8a22dc47eef16b, type: 3}
