@@ -41,12 +41,14 @@ namespace PilgrimOfSin.StateMachine
             public float progress;
             public float inputStart;
             public float cancelRatio;
+            public float strongCancel;  // 接 🔺 的取消時間點
             public string clipName;
             public float duration;
             public bool bufLight, bufHeavy, bufRoll, bufPause;
             public bool awaitingHold;   // △ 正在判斷短按／長按
             public int pendingStrong;   // 判斷完短按會出的 C
             public bool pauseEligible;  // 這一招之後可以接停頓連打
+            public float pauseStart;    // 播到這個比例之後按 ⬜ 算停頓連打
             public System.Collections.Generic.List<HitWindow> windows;   // 命中區間（null / 空 = 整招一下）
             public int activeWindow;    // 目前開著的命中區間
             public bool special;        // 正在放特殊技（秘劍）
@@ -232,6 +234,7 @@ namespace PilgrimOfSin.StateMachine
                     progress = Mathf.Clamp01(mas.Progress),
                     inputStart = m.inputStartRatio,
                     cancelRatio = Player.EnableAttackCancel ? m.cancelRatio : 1f,
+                    strongCancel = Player.EnableAttackCancel ? m.StrongCancelRatio : 1f,
                     clipName = m.clip.name,
                     duration = m.Duration,
                     bufLight = mas.BufferedLight,
@@ -241,6 +244,7 @@ namespace PilgrimOfSin.StateMachine
                     awaitingHold = mas.AwaitingHold,
                     pendingStrong = mas.PendingStrongIndex,
                     pauseEligible = mas.PauseEligible,
+                    pauseStart = Player.CurrentComboSet != null ? Player.CurrentComboSet.PauseStartFor(m) : 1f,
                     windows = m.hitWindows,
                     activeWindow = mas.ActiveHitWindow,
                 };
@@ -441,13 +445,13 @@ namespace PilgrimOfSin.StateMachine
             string phase = _snap.progress < _snap.inputStart ? "未開放"
                          : _snap.progress < _snap.cancelRatio ? "接收中"
                          : _snap.progress >= 1f && _snap.pauseEligible ? "停頓寬限：⬜ = D"
-                         : _snap.pauseEligible ? "可接招：⬜ = D"
+                         : _snap.pauseEligible && _snap.progress >= _snap.pauseStart ? "可接招：⬜ = D"
                          : "可接招";
             int hitCount = _snap.windows != null ? _snap.windows.Count : 0;
             string hit = hitCount == 0 ? "整招一下"
                        : _snap.activeWindow >= 0 ? $"命中 第{_snap.activeWindow + 1}/{hitCount}下"
                        : $"命中 {hitCount} 下";
-            return $"{t:F2} / {_snap.duration:F2}s   接收 {_snap.inputStart * 100f:F0}% · 取消 {_snap.cancelRatio * 100f:F0}%（{phase}）   {hit}   預輸入：{buf}";
+            return $"{t:F2} / {_snap.duration:F2}s   接收 {_snap.inputStart * 100f:F0}% · 取消 {_snap.cancelRatio * 100f:F0}%{(Mathf.Approximately(_snap.strongCancel, _snap.cancelRatio) ? "" : $"／🔺{_snap.strongCancel * 100f:F0}%")}（{phase}）   {hit}   預輸入：{buf}";
         }
 
         private static bool Valid(ComboMoveEntry m) => m != null && m.IsValid;
@@ -518,6 +522,9 @@ namespace PilgrimOfSin.StateMachine
                 // 黃色刻度 = 接收開始；白色刻度 = 取消時間點
                 FillRect(new Rect(bar.x + bar.width * _snap.inputStart - 1f * _s, bar.y - 2f * _s, 2f * _s, bar.height + 4f * _s), Buffered);
                 FillRect(new Rect(bar.x + bar.width * _snap.cancelRatio - 1f * _s, bar.y - 2f * _s, 2f * _s, bar.height + 4f * _s), Color.white);
+                // 青色刻度 = 🔺 取消時間點（有另外設才畫）
+                if (!Mathf.Approximately(_snap.strongCancel, _snap.cancelRatio))
+                    FillRect(new Rect(bar.x + bar.width * _snap.strongCancel - 1f * _s, bar.y - 2f * _s, 2f * _s, bar.height + 4f * _s), new Color(0.3f, 0.9f, 1f));
             }
         }
 

@@ -820,8 +820,8 @@ namespace PilgrimOfSin.StateMachine
     //    ⬜ 連按：N1 → N2 → N3 → N4（N4 之後再按 ⬜ 從 N1 重新開始）
     //    🔺：直接按 = C1；第 k 下一般攻擊後按 = C(k+1)；強攻擊之後再按 🔺 = C1
     //  惡魔獵人分支（有放動畫才會啟用）：
-    //    停頓連打：在第 pauseAfterNormal 下一般攻擊（預設 N2）的「取消時間點 → 播完 + 停頓寬限」之間按 ⬜。
-    //              取消時間點之前就按 ⬜ = 一般連段的下一下；寬限也過了才按 = 從 N1 重新開始。
+    //    停頓連打：在第 pauseAfterNormal 下一般攻擊（預設 N2）的「停頓判定點（預設播完）→ 播完 + 停頓寬限」之間按 ⬜。
+    //              判定點之前按 ⬜ = 一般連段的下一下；寬限也過了才按 = 從 N1 重新開始。
     //    蓄力：🔺 按住超過 chargeHoldSeconds 出蓄力；更早放開出原本該出的 C。
     //          按住的時間從按下那一刻算（預輸入時就開始計），所以在連段中提早按住不會多等。
     //    停頓連打 / 蓄力之後再按 ⬜ = N1、🔺 = C1。
@@ -994,7 +994,9 @@ namespace PilgrimOfSin.StateMachine
             // 測試出招：不吃玩家輸入，播到取消時間點（沒開攻擊取消時 = 播完）就自動接下一招
             if (_script.Count > 0)
             {
-                bool cut = Player.EnableAttackCancel ? progress >= _move.cancelRatio : progress >= 1f;
+                var nextKind = _script.Peek().kind;
+                float cutAt = nextKind == MoveKind.Strong || nextKind == MoveKind.Hold ? _move.StrongCancelRatio : _move.cancelRatio;
+                bool cut = Player.EnableAttackCancel ? progress >= cutAt : progress >= 1f;
                 if (cut && !StartScriptStep() && progress >= 1f) RequestIdleOrWalk();
                 return;
             }
@@ -1011,12 +1013,21 @@ namespace PilgrimOfSin.StateMachine
                 else if (Input.HeavyAttackPressed) { _bufferedHeavy = true; BeginHeavyTracking(); }
                 else if (Input.LightAttackPressed)
                 {
-                    if (pauseEligible && progress >= _move.cancelRatio) _bufferedPause = true;
+                    if (pauseEligible && progress >= _set.PauseStartFor(_move)) _bufferedPause = true;
                     else _bufferedLight = true;
                 }
             }
 
             bool canCancel = Player.EnableAttackCancel ? progress >= _move.cancelRatio : progress >= 1f;
+            // 🔺 可以有自己的取消時間點（例：N1 接 C2 的起手姿勢在 N1 中段，接 N2 則在最後一格）
+            bool canCancelStrong = Player.EnableAttackCancel ? progress >= _move.StrongCancelRatio : progress >= 1f;
+            if (_bufferedHeavy && canCancelStrong)
+            {
+                // 第 k 下一般攻擊後 → C(k+1)；強攻擊／分支招之後、或停頓寬限中（已經播完）→ C1
+                int target = _kind == MoveKind.Normal && progress < 1f ? _index + 1 : 0;
+                QueueStrong(target);
+                return;
+            }
             if (canCancel)
             {
                 if (_bufferedRoll)
@@ -1035,13 +1046,7 @@ namespace PilgrimOfSin.StateMachine
                     if (_kind != MoveKind.Normal || !StartNormal(_index + 1)) StartNormal(0);
                     return;
                 }
-                if (_bufferedHeavy)
-                {
-                    // 第 k 下一般攻擊後 → C(k+1)；強攻擊／分支招之後、或停頓寬限中（已經播完）→ C1
-                    int target = _kind == MoveKind.Normal && progress < 1f ? _index + 1 : 0;
-                    QueueStrong(target);
-                    return;
-                }
+                if (_bufferedHeavy) return;   // 🔺 等自己的取消時間點（上面處理）
                 if (Player.EnableAttackCancel && progress >= Player.MoveCancelRatio && Input.MoveInput.sqrMagnitude > 0.01f)
                 {
                     RequestIdleOrWalk();

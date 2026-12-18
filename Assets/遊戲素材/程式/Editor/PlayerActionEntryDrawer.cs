@@ -232,6 +232,7 @@ namespace PilgrimOfSin.StateMachine.EditorTools
                 {
                     EditorGUI.indentLevel++;
                     EditorGUILayout.PropertyField(combo.FindPropertyRelative("pauseAfterNormal"), new GUIContent("接在第幾下 ⬜ 之後"));
+                    EditorGUILayout.PropertyField(combo.FindPropertyRelative("pauseStartRatio"), new GUIContent("停頓判定點（1 = 播完之後）"));
                     EditorGUILayout.PropertyField(combo.FindPropertyRelative("pauseGraceSeconds"), new GUIContent("停頓寬限（秒）"));
                     EditorGUI.indentLevel--;
                 }
@@ -264,7 +265,12 @@ namespace PilgrimOfSin.StateMachine.EditorTools
             float input = move.FindPropertyRelative("inputStartRatio").floatValue;
             var windows = move.FindPropertyRelative("hitWindows");
             string hits = windows != null && windows.arraySize > 0 ? $"命中 {windows.arraySize} 下" : "整招一下";
-            return $"{label}　{clip.name} · {clip.length / speed:F2}s · 接收 {input * 100f:F0}% · 取消 {cancel * 100f:F0}% · {hits}";
+            var strongProp = move.FindPropertyRelative("strongCancelRatio");
+            float strong = strongProp != null ? strongProp.floatValue : 0f;
+            string cancelText = strong > 0f && !Mathf.Approximately(strong, cancel)
+                ? $"取消 ⬜{cancel * 100f:F0}% 🔺{strong * 100f:F0}%"
+                : $"取消 {cancel * 100f:F0}%";
+            return $"{label}　{clip.name} · {clip.length / speed:F2}s · 接收 {input * 100f:F0}% · {cancelText} · {hits}";
         }
     }
 }

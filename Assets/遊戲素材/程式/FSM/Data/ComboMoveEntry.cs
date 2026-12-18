@@ -27,6 +27,12 @@ namespace PilgrimOfSin.StateMachine
         [Tooltip("取消時間點：最早能出下一招的時間。已收到的指令等到這裡才出；過了這裡才按就立刻出。設 1 = 這一招播完才接。")]
         public float cancelRatio = 0.5f;
 
+        [Range(0f, 1f)]
+        [Tooltip("🔺 取消時間點：接 🔺（強攻擊／蓄力）時用的取消時間點。0 = 跟上面的取消時間點一樣。\n" +
+                 "用途：下一招 ⬜ 和 🔺 的起手姿勢對應到這一招不同的時間點時，各自在最順的地方接。\n" +
+                 "翻滾、移動收招、停頓連打仍以上面的取消時間點為準。")]
+        public float strongCancelRatio;
+
         [Min(0f)]
         [Tooltip("這一招的傷害。0 = 沿用主角 PlayerCombat 上的舊數值。\n有命中區間時，這是整招的總傷害（區間沒填傷害就平分）。")]
         public float damage;
@@ -62,6 +68,9 @@ namespace PilgrimOfSin.StateMachine
         public PlayerVfxEntry[] vfx = new PlayerVfxEntry[0];
 
         public bool IsValid => clip != null;
+
+        /// <summary>接 🔺 時實際用的取消時間點（沒另外設 = 一般取消時間點）。</summary>
+        public float StrongCancelRatio => strongCancelRatio > 0f ? strongCancelRatio : cancelRatio;
 
         /// <summary>實際動作秒數 = 動畫長度 ÷ 播放速度。</summary>
         public float Duration => clip != null ? clip.length / Mathf.Max(0.1f, speed) : 0f;
@@ -174,10 +183,20 @@ namespace PilgrimOfSin.StateMachine
         [Tooltip("停頓連打接在第幾下一般攻擊之後。2 = ⬜ ⬜（停）⬜。")]
         public int pauseAfterNormal = 2;
 
+        [Range(0f, 2f)]
+        [Tooltip("停頓判定點：那一下一般攻擊播到這個比例之後才按 ⬜，才算停頓連打；之前按都是一般連段的下一下。\n" +
+                 "1 = 播完之後；大於 1 = 播完後再等一下（例：1.3 = 再過該招長度的 30%），慢節奏連按比較不會誤出停頓連打。\n" +
+                 "比取消時間點早的值會被當成取消時間點。停頓寬限要留得比判定點晚，否則停頓連打出不來。")]
+        public float pauseStartRatio = 1f;
+
         [Min(0f)]
         [Tooltip("停頓寬限（秒）：那一下一般攻擊播完後，再等這麼久還可以按 ⬜ 出停頓連打；超過就收招。\n" +
-                 "停頓區間 = 那一下的取消時間點 → 播完 + 寬限。取消時間點之前按 ⬜ 是一般連段的下一下。")]
+                 "停頓區間 = 停頓判定點 → 播完 + 寬限。")]
         public float pauseGraceSeconds = 0.3f;
+
+        /// <summary>這一招（可接停頓連打的那下 ⬜）播到多少比例之後按 ⬜ 算停頓連打。</summary>
+        public float PauseStartFor(ComboMoveEntry move)
+            => Mathf.Max(pauseStartRatio, move != null ? move.cancelRatio : 0f);
 
         [Tooltip("蓄力：🔺 長按")]
         public ComboMoveEntry chargeHold = new ComboMoveEntry();

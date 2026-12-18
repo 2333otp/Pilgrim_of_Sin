@@ -207,22 +207,23 @@ namespace PilgrimOfSin
                 else if (light)
                 {
                     _acceptedLight = true;
-                    if (pauseEligible && progress >= _move.cancelRatio) _bufferedPause = true;
+                    if (pauseEligible && progress >= _set.PauseStartFor(_move)) _bufferedPause = true;
                     else _bufferedLight = true;
                 }
             }
 
             bool canCancel = _enableAttackCancel ? progress >= _move.cancelRatio : progress >= 1f;
+            bool canCancelStrong = _enableAttackCancel ? progress >= _move.StrongCancelRatio : progress >= 1f;   // 🔺 自己的取消時間點
+            if (_bufferedHeavy && canCancelStrong)
+            {
+                int target = _kind == Kind.Normal && progress < 1f ? _index + 1 : 0;
+                QueueStrong(target);
+                return;
+            }
             if (canCancel)
             {
                 if (_bufferedPause) { if (!StartPause()) StartNormal(0); return; }
                 if (_bufferedLight) { if (_kind != Kind.Normal || !StartNormal(_index + 1)) StartNormal(0); return; }
-                if (_bufferedHeavy)
-                {
-                    int target = _kind == Kind.Normal && progress < 1f ? _index + 1 : 0;
-                    QueueStrong(target);
-                    return;
-                }
             }
 
             if (progress >= 1f)

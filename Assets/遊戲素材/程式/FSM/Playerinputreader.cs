@@ -113,7 +113,9 @@ namespace PilgrimOfSin.StateMachine
             {
                 var asset = _playerInput != null ? _playerInput.actions : null;
                 if (asset == null) return false;
-                if (_heavyAction == null || _heavyActionAsset != asset)
+                // 快取的 Action 失效（不再屬於這份 asset 的任何 Action Map，例如重新編譯後被重建）也要重新找
+                if (_heavyAction == null || _heavyActionAsset != asset
+                    || _heavyAction.actionMap == null || _heavyAction.actionMap.asset != asset)
                 {
                     _heavyAction = asset.FindAction("HeavyAttack");
                     _heavyActionAsset = asset;
