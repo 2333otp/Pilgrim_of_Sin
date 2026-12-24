@@ -5936,6 +5936,7 @@ GameObject:
   - component: {fileID: 47562721799508014}
   - component: {fileID: 887541780736691224}
   - component: {fileID: 6216259317191791587}
+  - component: {fileID: 2041897892862566258}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -6251,17 +6252,17 @@ MonoBehaviour:
   _handAttachRightBoneName: DEF-hand_attach.R
   _pencilRotationOffset: {x: 0, y: 180, z: 0}
   _brushRotationOffset: {x: 289.59, y: 157.24, z: 148.07}
-  _paintKnifeRotationOffsetRight: {x: 323.4, y: 10.5, z: 329}
-  _paintKnifeRotationOffsetLeft: {x: 323.5, y: 349.6, z: 30.9}
-  _paletteRotationOffset: {x: 0, y: 0, z: 0}
+  _paintKnifeRotationOffsetRight: {x: 354.84, y: 52.51, z: 325.99}
+  _paintKnifeRotationOffsetLeft: {x: 354.95, y: 307.42, z: 33.9}
+  _paletteRotationOffset: {x: 27.01, y: 53.63, z: 60.95}
   _pencilGripPoint: {x: 0, y: 0, z: 0}
   _brushGripPoint: {x: -0.0468, y: 0.0072, z: 0.1295}
-  _paintKnifeGripPoint: {x: 0, y: 0.476, z: 0}
-  _paletteGripPoint: {x: 0, y: 0, z: 0}
+  _paintKnifeGripPoint: {x: 0.0272, y: 0.4519, z: -0.0255}
+  _paletteGripPoint: {x: 0.0141, y: -0.0091, z: -0.0091}
   _pencilFollowWrist: 0
   _brushFollowWrist: 1
   _paintKnifeFollowWrist: 1
-  _paletteFollowWrist: 0
+  _paletteFollowWrist: 1
 --- !u!114 &887541780736691224
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6288,6 +6289,40 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.StateMachine.HitFeedback
   _settings: {fileID: 11400000, guid: faa1eb14b339f0248a8660c83a57ec5a, type: 2}
+--- !u!114 &2041897892862566258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5310141309194871582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0aaaa3f84c7ff7429dbe927a47f0402, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.StateMachine.PaletteOrbs
+  _orbMaterial: {fileID: 2100000, guid: bd4d7d521ccef3548be06fac98549232, type: 2}
+  _beamMaterial: {fileID: 2100000, guid: 8aa8da13b14e9174aa63f2794756b91b, type: 2}
+  _orbs:
+  - color: {r: 0.9, g: 0.04, b: 0.05, a: 1}
+    position: {x: 0.47, y: 1.98, z: -0.25}
+  - color: {r: 1, g: 0.28, b: 0.02, a: 1}
+    position: {x: -0.45, y: 2.02, z: -0.25}
+  - color: {r: 1, g: 0.78, b: 0.03, a: 1}
+    position: {x: 0.22, y: 1.85, z: -0.35}
+  - color: {r: 0.05, g: 0.5, b: 0.12, a: 1}
+    position: {x: -0.33, y: 1.66, z: -0.35}
+  - color: {r: 0.06, g: 0.12, b: 0.8, a: 1}
+    position: {x: 0.48, y: 1.4, z: -0.25}
+  - color: {r: 0.38, g: 0.06, b: 0.55, a: 1}
+    position: {x: -0.62, y: 1.48, z: -0.15}
+  _orbDiameter: 0.15
+  _bobHeight: 0.04
+  _followTime: 0.12
+  _appearDelay: 0.2
+  _beamRadius: 0.13
+  _beamFadeTime: 0.16
+  _recoil: 0.22
 --- !u!1 &5310222708462966727
 GameObject:
   m_ObjectHideFlags: 0

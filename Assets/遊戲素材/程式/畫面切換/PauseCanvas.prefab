@@ -23299,7 +23299,7 @@ MonoBehaviour:
         guiding
         Muir to face
 
-        the greed, wrath and
+        the greed, anger and
 
         delusion within.'
       artScale: 1.06
@@ -23336,9 +23336,9 @@ MonoBehaviour:
       charName: "\u963F\u55D4"
       subtitle: "\u5FC3\u9B54\u30FB\u55D4"
       description: "\u56E0\u61A4\u6012\u8207\u5FCC\u5992\u800C\u751F\n\u559C\u611B\u541E\u566C\u7406\u667A\n\u4E26\u5C07\u5176\u5316\u70BA\u72C2\u66B4\u4E4B\u529B\u6467\u6BC0\u4E00\u5207\n\u4EE5\u7121\u76E1\u6012\u706B\u9A45\u4F7F\u773E\u751F\n\u6700\u7D42\u58AE\u5165\u760B\u72C2"
-      shortNameEnglish: Wrath
-      charNameEnglish: Wrath
-      subtitleEnglish: "Inner Demon \xB7 Wrath"
+      shortNameEnglish: Anger
+      charNameEnglish: Anger
+      subtitleEnglish: "Inner Demon \xB7 Anger"
       descriptionEnglish: 'Born of anger and envy,
 
         it devours reason
@@ -27687,117 +27687,135 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
+      propertyPath: _pages.Array.data[10].captionText
+      value: "\u5FFD\u5730\uFF0C\u4E00\u9663\u5149\u8292\u7051\u843D\uFF0C\u8F15\u8F15\u7684\u5305\u88F9\u8457\u7E46\u723E\u3002\n\u5B83\u6EAB\u6696\uFF0C\u8000\u773C\u800C\u523A\u76EE\uFF0C\u537B\u53C8\u5438\u5F15\u4EBA\u3002"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[0].captionTextEnglish
-      value: 'This is a kingdom where worth is measured by art.
-
-        The powerful
-        build majesty with giant statues and buy status with costly paintings.
-
-        Here,
-        fame is everything.
-
-
-        A poor painter, Muir, came here to make a living,
-        bringing his skill and an honest heart.'
+      value: "This is a kingdom... where worth is measured in art.\nThe powerful
+        build their grandeur with colossal statues.\nThe wealthy trade priceless
+        paintings... for status. For prestige.\nHere... reputation is everything.\nA
+        poor painter named Muir came to this kingdom in search of a livelihood.\nHe
+        carried with him only two things\u2014his craft... and a sincere heart."
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[1].captionTextEnglish
-      value: 'Overnight, the young painter became famous.
+      value: 'Overnight... the young painter became a sensation.
 
-        He grew drunk
-        on the adoring crowds, endless wealth, and rare power.'
+        He surrendered
+        himself to the adoration of the crowds.
+
+        To boundless wealth. To
+        the intoxicating taste of power.'
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[2].captionTextEnglish
-      value: 'His brush no longer served his soul, but knocked on the gates of power.
+      value: 'His brush was no longer guided by the soul.
 
-        He
-        even risked everything to paint forbidden pictures.'
+        It became a key...
+        a key to unlock the doors of power.
+
+        He even risked his life... painting
+        forbidden works. All for recognition.'
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[3].captionTextEnglish
-      value: 'He envied his apprentice''s talent,
+      value: 'He envied the talent of his apprentice.
 
-        and feared being surpassed
-        by the next generation.'
+        He feared the day...
+        when the student would surpass the master.'
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[4].captionTextEnglish
-      value: In the end, he brazenly claimed another's work as his own.
+      value: 'And in the end... he shamelessly stole another''s masterpiece...
+
+        and
+        claimed it as his own.'
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[5].captionTextEnglish
-      value: 'The tower built of desire and lies collapsed in an instant, like sinking
-        sand.
+      value: 'But a tower built from desire and lies... can stand only for so long.
 
-        The scandal spread through the royal city like wildfire.
+        In
+        an instant... it collapsed like sand slipping through open fingers.
 
         The
-        king took back his rewards, and the nobles turned away.
+        scandal spread through the royal city like wildfire.
 
-        The former
-        "genius" became a sinner scorned by all.'
+        The King withdrew
+        his gifts. The nobles turned their backs.
+
+        The man once hailed as
+        a "genius"... became a sinner... despised by all.'
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[6].captionTextEnglish
-      value: 'Rain poured down as Muir was banished.
+      value: 'Rain poured from the heavens. Muir was cast out.
 
-        The gates stood as
-        they had the day he arrived: tall, majestic, solemn, and cold.'
+        The kingdom''s
+        gates stood before him, just as they had on the day he arrived.
+
+        Towering.
+        Solemn. Imposing. And cold.'
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[7].captionTextEnglish
-      value: 'With a broken brush and shattered pride, he wandered to a desolate
+      value: 'With a broken paintbrush and shattered pride, Muir wandered to a desolate
         lakeshore.
 
-        The wind was cold, the water still. It seemed no one
-        in the world remembered his name.'
+        The wind was cold. The water was still.
+
+        It seemed
+        no one in this world remembered his name.'
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[8].captionTextEnglish
-      value: 'Full of regret, he tore up his own paintings,
-
-        venting his
-        rage at everyone, at the kingdom, at the world.'
+      value: "He regretted what he had done.\nHe tore apart his paintings, giving
+        himself over to anger\u2014\nat the people, the kingdom, the world."
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[9].captionTextEnglish
-      value: 'Stripped of his fame, Muir had nothing left but his sins.
+      value: 'Muir had lost his reputation. And without it... he had nothing left
+        but his sins.
 
-        A
-        vast despair fell over him and buried him completely.
+        Despair descended upon him, burying him beneath its
+        weight.
 
-        He even forgot
-        how to pick up a brush again.'
+        He had even forgotten how to hold a brush.'
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[10].captionTextEnglish
-      value: The light beyond the door was dazzling, yet inviting.
+      value: "Then\u2014a light appeared.\nWarm. Brilliant. Almost blinding... yet
+        irresistibly alluring."
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[11].captionTextEnglish
-      value: The light led him to the lake.
+      value: It led him to the edge of the lake.
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[12].captionTextEnglish
-      value: '"Look at the lake, Muir. What do you see?"
+      value: '"Look into the water, Muir. What do you see?"
 
-        A mysterious elder
-        emerged from the mist, pointing at the mirror-like water.'
+        A mysterious
+        old man emerged from the mist, pointing toward the lake, still as a mirror.'
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[13].captionTextEnglish
-      value: He gazed at the water and saw his own face twist into one hideous beast
-        after another.
+      value: 'Muir looked into the water.
+
+        And there... he saw his own face,
+        twisted into grotesque beasts.'
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[14].captionTextEnglish
-      value: "\u2014 Only by facing the greed, wrath and delusion deep within can
-        you see the truth."
+      value: 'Only by confronting the greed, anger, and delusion buried within...
+
+        can
+        one finally see what is real.'
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[15].captionTextEnglish
-      value: Muir gripped his brush once more.
+      value: Muir tightened his grip on the paintbrush.
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[16].captionTextEnglish
@@ -27806,7 +27824,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1148682473585917499, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: _pages.Array.data[17].captionTextEnglish
-      value: This time, he will reclaim the truth that is his own.
+      value: 'This time... he would find his way back...
+
+        to the truth that
+        belonged to him.'
       objectReference: {fileID: 0}
     - target: {fileID: 1273223491517165518, guid: 02bdaf0755b65eb47bd40e5a6f83d0e2, type: 3}
       propertyPath: m_Transition

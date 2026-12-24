@@ -121,6 +121,12 @@ namespace PilgrimOfSin
             if (_target != null) _target.enabled = false;
         }
 
+        /// <summary>放大招時換成大招專用的握法（目前只有鉛筆有）。</summary>
+        public void SetSpecialGrip(bool on)
+        {
+            if (_weaponVisual != null) _weaponVisual.SetSpecialGrip(on);
+        }
+
         /// <summary>播一段動畫。loop = 待機動畫一直循環；招式播完停在最後一格。</summary>
         public void Play(AnimationClip clip, float speed = 1f, bool loop = false)
         {

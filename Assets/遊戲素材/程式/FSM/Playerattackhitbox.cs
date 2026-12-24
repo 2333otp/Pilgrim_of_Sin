@@ -55,6 +55,11 @@ namespace PilgrimOfSin.StateMachine
         public HitboxShape ActiveShape { get; private set; }
         /// <summary>目前用到幾個判定槽（形狀模式）。</summary>
         public int ActiveSlotCount { get; private set; }
+        /// <summary>這一下播到哪（0~1）。往前飛的判定 = 飛到全程的幾成。</summary>
+        public float ActiveProgress => _activeDuration > 0f ? Mathf.Clamp01(_activeTime / _activeDuration) : 1f;
+        /// <summary>往前飛的判定：起點與方向（給光砲特效對齊用）。</summary>
+        public Vector3 ProjectileStart => _projectileStart[0].position;
+        public Vector3 ProjectileDirection => _projectileDir;
         public Transform PlayerRoot => _player;
         public Transform RightHand => _handR;
         public Transform LeftHand => _handL;

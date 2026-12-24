@@ -45,6 +45,7 @@ namespace PilgrimOfSin.StateMachine.EditorTools
         private Transform _wristR, _wristL;
         private readonly List<GameObject> _weaponModels = new List<GameObject>();
         private int _modelWeapon = -1;
+        private bool _modelSpecial;   // 預覽中的武器是不是用大招握法掛的
         private readonly List<Pose> _frames = new List<Pose>(2);
 
         private readonly SphereBoundsHandle _sphereHandle = new SphereBoundsHandle();
@@ -413,7 +414,7 @@ namespace PilgrimOfSin.StateMachine.EditorTools
                 RefreshPose();
                 FrameSceneView();
             }
-            if (_modelWeapon != _weapon) SpawnWeaponModels();
+            if (_modelWeapon != _weapon || _modelSpecial != (_slot == Slot.Special)) SpawnWeaponModels();
         }
 
         private static void SetHideFlags(GameObject go, HideFlags flags)
@@ -434,6 +435,7 @@ namespace PilgrimOfSin.StateMachine.EditorTools
             _weaponModels.Clear();
             _weaponR = _weaponL = null;
             _modelWeapon = _weapon;
+            _modelSpecial = _slot == Slot.Special;
             if (_preview == null) return;
             var visual = _preview.GetComponent<PlayerWeaponVisual>();
             if (visual == null) return;
@@ -445,11 +447,13 @@ namespace PilgrimOfSin.StateMachine.EditorTools
             Transform MountL(string follow) => F(follow) && _wristL != null ? _wristL : _boneL;
             switch (_weapon)
             {
+                case 0 when _modelSpecial && F("_pencilSpecialGrip"):   // 鉛筆放大招時換成專用握法，跟遊戲一樣
+                    _weaponR = Spawn(_wristR != null ? _wristR : _boneR, P("_pencilPrefab"), R("_pencilSpecialRotationOffset"), R("_pencilSpecialGripPoint")); break;
                 case 0: _weaponR = Spawn(MountR("_pencilFollowWrist"), P("_pencilPrefab"), R("_pencilRotationOffset"), R("_pencilGripPoint")); break;
                 case 1: _weaponR = Spawn(MountR("_brushFollowWrist"), P("_brushPrefab"), R("_brushRotationOffset"), R("_brushGripPoint")); break;
                 case 2:
                     _weaponR = Spawn(MountR("_paintKnifeFollowWrist"), P("_paintKnifePrefab"), R("_paintKnifeRotationOffsetRight"), R("_paintKnifeGripPoint"));
-                    _weaponL = Spawn(MountL("_paintKnifeFollowWrist"), P("_paintKnifePrefab"), R("_paintKnifeRotationOffsetLeft"), R("_paintKnifeGripPoint"));
+                    _weaponL = Spawn(MountL("_paintKnifeFollowWrist"), P("_paintKnifePrefab"), R("_paintKnifeRotationOffsetLeft"), PlayerWeaponVisual.MirrorX(R("_paintKnifeGripPoint")));
                     break;
                 case 3: _weaponL = Spawn(MountL("_paletteFollowWrist"), P("_palettePrefab"), R("_paletteRotationOffset"), R("_paletteGripPoint")); break;
             }

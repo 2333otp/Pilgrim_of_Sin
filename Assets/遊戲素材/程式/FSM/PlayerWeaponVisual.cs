@@ -46,12 +46,27 @@ namespace PilgrimOfSin.StateMachine
         [SerializeField] private bool _paintKnifeFollowWrist = true;
         [SerializeField] private bool _paletteFollowWrist;
 
+        // 鉛筆的連段（1216）是照「掛在前臂」的角度調的，大招（1221_SP）是在 Blender 用「跟著手腕」的握法做的，
+        // 兩邊差最多約 100°，不能共用一組。所以只在放大招時換成這組握法，收招再換回來。
+        [Header("鉛筆大招專用握法（只在放大招時跟著手腕轉；連段照上面的設定）")]
+        [SerializeField] private bool _pencilSpecialGrip = true;
+        [SerializeField] private Vector3 _pencilSpecialRotationOffset = new Vector3(354.66f, 189.05f, 359.57f);
+        [SerializeField] private Vector3 _pencilSpecialGripPoint = new Vector3(0.013f, -0.0052f, 0.017f);
+        private const float GripBlendSeconds = 0.1f;   // 換握法的時間，太短會看到筆跳一下
+
         private PlayerController _player;
         private Transform _handAttachL;
         private Transform _handAttachR;
         private Transform _wristAnchorL;
         private Transform _wristAnchorR;
         private readonly List<GameObject> _spawned = new List<GameObject>();
+
+        private int _equipped;
+        private bool _specialGripWanted;   // 現在該不該用大招握法
+        private bool _specialGripOn;       // 鉛筆目前掛在哪一組
+        private float _gripBlend = 1f;     // 0 = 剛開始換，1 = 換好了
+        private Vector3 _gripFromPos, _gripToPos;
+        private Quaternion _gripFromRot, _gripToRot;
 
         /// <summary>目前掛在右手／左手的武器模型（沒有就 null）。攻擊判定的「手」掛點以武器模型的方向為準。</summary>
         public Transform RightWeapon { get; private set; }
@@ -124,9 +139,49 @@ namespace PilgrimOfSin.StateMachine
         /// </summary>
         public void EquipWeapon(int weaponIndex) => Equip(weaponIndex);
 
+        /// <summary>切換鉛筆的大招握法。遊戲中會依狀態自動切；沒有 PlayerController 的展示用 Muir 由展示頁呼叫。</summary>
+        public void SetSpecialGrip(bool on) => _specialGripWanted = on;
+
+        private void LateUpdate()
+        {
+            if (_player != null) _specialGripWanted = _player.CurrentStateType == PlayerStateType.SpecialSkill;
+            if (!_pencilSpecialGrip || _equipped != 1 || RightWeapon == null) return;
+
+            if (_specialGripWanted != _specialGripOn) BeginGripChange(_specialGripWanted);
+            if (_gripBlend >= 1f) return;
+
+            // 展示頁在暫停中播動畫，要用不受暫停影響的時間
+            float dt = _player != null ? Time.deltaTime : Time.unscaledDeltaTime;
+            _gripBlend = Mathf.Clamp01(_gripBlend + dt / GripBlendSeconds);
+            float t = Mathf.SmoothStep(0f, 1f, _gripBlend);
+            RightWeapon.localPosition = Vector3.Lerp(_gripFromPos, _gripToPos, t);
+            RightWeapon.localRotation = Quaternion.Slerp(_gripFromRot, _gripToRot, t);
+        }
+
+        /// <summary>把鉛筆換掛到另一個掛點：先保持原地不動，再由 LateUpdate 慢慢轉到新握法。</summary>
+        private void BeginGripChange(bool special)
+        {
+            _specialGripOn = special;
+            var mount = special ? Mount(true, true) : Mount(true, _pencilFollowWrist);
+            if (mount == null) return;
+            var euler = special ? _pencilSpecialRotationOffset : _pencilRotationOffset;
+            var grip = special ? _pencilSpecialGripPoint : _pencilGripPoint;
+
+            RightWeapon.SetParent(mount, true);
+            _gripFromPos = RightWeapon.localPosition;
+            _gripFromRot = RightWeapon.localRotation;
+            _gripToRot = Quaternion.Euler(euler);
+            // 同 AttachModel：讓模型的握把點落在掛點上（武器的世界縮放是 1）
+            _gripToPos = mount.InverseTransformPoint(mount.position - mount.rotation * _gripToRot * grip);
+            _gripBlend = 0f;
+        }
+
         private void Equip(int weaponIndex)
         {
             ClearSpawned();
+            _equipped = weaponIndex;
+            _specialGripOn = false;
+            _gripBlend = 1f;
 
             switch (weaponIndex)
             {
@@ -139,13 +194,16 @@ namespace PilgrimOfSin.StateMachine
                 case 3:
                     // 左右手骨骼的 rest pose 不是完美鏡像（實測驗證過），兩手要各自獨立的軸向校正，不能共用同一個offset。
                     SpawnOn(Mount(true, _paintKnifeFollowWrist), true, _paintKnifePrefab, _paintKnifeRotationOffsetRight, _paintKnifeGripPoint);
-                    SpawnOn(Mount(false, _paintKnifeFollowWrist), false, _paintKnifePrefab, _paintKnifeRotationOffsetLeft, _paintKnifeGripPoint);
+                    SpawnOn(Mount(false, _paintKnifeFollowWrist), false, _paintKnifePrefab, _paintKnifeRotationOffsetLeft, MirrorX(_paintKnifeGripPoint));
                     break;
                 case 4:
                     SpawnOn(Mount(false, _paletteFollowWrist), false, _palettePrefab, _paletteRotationOffset, _paletteGripPoint);
                     break;
             }
         }
+
+        /// <summary>左手的握把位置 = 右手的左右鏡像（雙持武器兩手是鏡像握法，欄位只填右手的值）。</summary>
+        public static Vector3 MirrorX(Vector3 v) => new Vector3(-v.x, v.y, v.z);
 
         private void SpawnOn(Transform bone, bool right, GameObject prefab, Vector3 rotationOffset, Vector3 gripPoint)
         {

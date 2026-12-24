@@ -295,6 +295,7 @@ namespace PilgrimOfSin
             _afterglow = 0f;
             _bufferedLight = _bufferedHeavy = _bufferedPause = false;
             _historyFresh = false;
+            _preview?.SetSpecialGrip(false);
             _preview?.Play(move.clip, move.speed, false);
             return true;
         }
@@ -309,6 +310,7 @@ namespace PilgrimOfSin
             _afterglow = 0f;
             _bufferedLight = _bufferedHeavy = _bufferedPause = false;
             _historyFresh = false;
+            _preview?.SetSpecialGrip(true);
             _preview?.Play(_specialClip, 1f, false);
         }
 
@@ -336,6 +338,7 @@ namespace PilgrimOfSin
 
         private void PlayIdle()
         {
+            _preview?.SetSpecialGrip(false);
             if (_preview != null && _idleClip != null) _preview.Play(_idleClip, 1f, true);
         }
 

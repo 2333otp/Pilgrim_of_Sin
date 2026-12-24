@@ -16,7 +16,7 @@ MonoBehaviour:
   actions:
   - stateName: Idle_Brush
     action: 0
-    clip: {fileID: -9210632057745271313, guid: eaeedc4e0b5ac22439861df79d92680e, type: 3}
+    clip: {fileID: -9210632057745271313, guid: 7a7e478affae424d354acd346ad6aaec, type: 3}
     baseClip: {fileID: -5541688262517941442, guid: 68036c712b291d2479f95e9edcb95758, type: 3}
     endPadding: 0
     fallbackDuration: 0
@@ -153,8 +153,8 @@ MonoBehaviour:
     vfx: []
   - stateName: SpecialSkill_Brush
     action: 8
-    clip: {fileID: 7400000, guid: ea72e69903a7cf344bc50e05de174b60, type: 2}
-    baseClip: {fileID: 8537244719217602241, guid: db0c3c6e06aa9364c93c4faa1a7a269e, type: 3}
+    clip: {fileID: 2000535441164071836, guid: dc5fd0a5d13dfb5bf2f2b209777cf973, type: 3}
+    baseClip: {fileID: 2000535441164071836, guid: dc5fd0a5d13dfb5bf2f2b209777cf973, type: 3}
     endPadding: 0
     fallbackDuration: 5.4
     sfx: []
@@ -238,7 +238,7 @@ MonoBehaviour:
   combo:
     enabled: 1
     n1:
-      clip: {fileID: 423608581067618729, guid: 31ec99e44c7bb8d4fae8d22ed9a125a1, type: 3}
+      clip: {fileID: 423608581067618729, guid: bb8fd6565f88bd7d374a089a50655b0d, type: 3}
       speed: 1
       inputStartRatio: 0.3
       cancelRatio: 1
@@ -278,7 +278,7 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     n2:
-      clip: {fileID: -7427465709212236540, guid: e1f0c185cd3cfac4e92ab64328d46f9f, type: 3}
+      clip: {fileID: -7427465709212236540, guid: 922a9060786860bbcfcb56574dafeac2, type: 3}
       speed: 1
       inputStartRatio: 0.2
       cancelRatio: 0.79
@@ -318,7 +318,7 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     n3:
-      clip: {fileID: 2451469409536190109, guid: 8950b4ebd85783d4c97629115cd6bad2, type: 3}
+      clip: {fileID: 2451469409536190109, guid: 06e823af0516634fbb32a9ee2deacb77, type: 3}
       speed: 1
       inputStartRatio: 0.3
       cancelRatio: 0.75
@@ -358,7 +358,7 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     n4:
-      clip: {fileID: -7756862382283760953, guid: b80dd9d5338b0be4793a80d944a24d69, type: 3}
+      clip: {fileID: -7756862382283760953, guid: 67b9267cf28a1729ca2af76bee7bf3d3, type: 3}
       speed: 1
       inputStartRatio: 0.4
       cancelRatio: 0.7
@@ -398,7 +398,7 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     c1:
-      clip: {fileID: 931374813636414635, guid: 4dcfa38bf8d3ea54584047973f127571, type: 3}
+      clip: {fileID: 931374813636414635, guid: 716eadb30679e27a7a2de96247da64e4, type: 3}
       speed: 1
       inputStartRatio: 0.4
       cancelRatio: 0.77
@@ -438,7 +438,7 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     c2:
-      clip: {fileID: -8126523123439239319, guid: b6e555fadf658a14da05c69e074eead0, type: 3}
+      clip: {fileID: -8126523123439239319, guid: e8633ef28b5ca6039c1294fca99dd507, type: 3}
       speed: 1
       inputStartRatio: 0.4
       cancelRatio: 0.68
@@ -492,7 +492,7 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     c3:
-      clip: {fileID: 5874648897673137293, guid: 1542f8a78b2b4724bb80fa9bb95b8bb8, type: 3}
+      clip: {fileID: 5874648897673137293, guid: 7c3d5aea7c8edac3b0d91f38e3aaff3e, type: 3}
       speed: 1
       inputStartRatio: 0.4
       cancelRatio: 0.6
@@ -532,7 +532,7 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     c4:
-      clip: {fileID: 4515861937870432198, guid: 1aed3fce6f2a7594fb812002ef7c5df9, type: 3}
+      clip: {fileID: 4515861937870432198, guid: 64caf2e13da78fc5bbeca51a3c801b98, type: 3}
       speed: 1
       inputStartRatio: 0.4
       cancelRatio: 0.57
@@ -572,7 +572,7 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     pauseCombo:
-      clip: {fileID: -2817241938650207349, guid: 3442afe5c2d96de489ad10e169eb28c8, type: 3}
+      clip: {fileID: -2817241938650207349, guid: 7d4f8885590864c9f458beac7904c65b, type: 3}
       speed: 1
       inputStartRatio: 0.4
       cancelRatio: 0.67
@@ -629,7 +629,7 @@ MonoBehaviour:
     pauseStartRatio: 1
     pauseGraceSeconds: 0.3
     chargeHold:
-      clip: {fileID: -706999570065524983, guid: 0da77d6f48ba1d4408e6e412133951c0, type: 3}
+      clip: {fileID: -706999570065524983, guid: 1ab7ac5c655a22f354db6be87b036cf5, type: 3}
       speed: 1
       inputStartRatio: 0.4
       cancelRatio: 0.67
@@ -670,10 +670,10 @@ MonoBehaviour:
       vfx: []
     chargeHoldSeconds: 0.25
     specialHitWindows:
-    - start: 0.06
-      end: 0.1
+    - start: 0.165
+      end: 0.215
       damage: 0
-      weight: 1
+      weight: 110
       customHitbox: 0
       hitbox:
         shape: 0
@@ -684,10 +684,10 @@ MonoBehaviour:
         motion: 0
         projectileDistance: 6
       impact: 0
-    - start: 0.18
-      end: 0.207
+    - start: 0.33
+      end: 0.38
       damage: 0
-      weight: 1
+      weight: 200
       customHitbox: 0
       hitbox:
         shape: 0
@@ -698,10 +698,10 @@ MonoBehaviour:
         motion: 0
         projectileDistance: 6
       impact: 0
-    - start: 0.247
-      end: 0.28
+    - start: 0.52
+      end: 0.57
       damage: 0
-      weight: 1
+      weight: 90
       customHitbox: 0
       hitbox:
         shape: 0
@@ -712,10 +712,10 @@ MonoBehaviour:
         motion: 0
         projectileDistance: 6
       impact: 0
-    - start: 0.313
-      end: 0.353
+    - start: 0.72
+      end: 0.77
       damage: 0
-      weight: 1
+      weight: 250
       customHitbox: 0
       hitbox:
         shape: 0

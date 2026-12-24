@@ -34,7 +34,7 @@ namespace PilgrimOfSin.StateMachine
         [Tooltip("血條旁顯示的名字。")]
         [SerializeField] private string _displayName = "心魔-嗔";
         [Tooltip("英文名字（字幕語言選 English 時顯示）。留空就顯示中文。")]
-        [SerializeField] private string _displayNameEnglish = "Demon of Wrath";
+        [SerializeField] private string _displayNameEnglish = "Demon of Anger";
         [SerializeField] private float _maxHp = 13000f;
         [SerializeField] private float _idleDuration = 0.8f;
 

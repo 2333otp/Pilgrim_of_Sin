@@ -16,7 +16,7 @@ MonoBehaviour:
   actions:
   - stateName: Idle_PaintKnife
     action: 0
-    clip: {fileID: -8487832934833709244, guid: b5d9744f32b3305429b218d2c30204c6, type: 3}
+    clip: {fileID: 6621974436756987448, guid: e530e2a05385cd24cb0b2a472d6b8f13, type: 3}
     baseClip: {fileID: -8487832934833709244, guid: b5d9744f32b3305429b218d2c30204c6, type: 3}
     endPadding: 0
     fallbackDuration: 0
@@ -144,8 +144,8 @@ MonoBehaviour:
     vfx: []
   - stateName: SpecialSkill_PaintKnife
     action: 8
-    clip: {fileID: 3061505505740887088, guid: 96553dd66bcc7624b9a8d3fcbbc1f735, type: 3}
-    baseClip: {fileID: 2274099441720513296, guid: 9ba45c64540eaab44b04ad7f95db4f58, type: 3}
+    clip: {fileID: -3923514172355471448, guid: 074224eaebde7c1b5cdfaadc0e0f1f9e, type: 3}
+    baseClip: {fileID: -3923514172355471448, guid: 074224eaebde7c1b5cdfaadc0e0f1f9e, type: 3}
     endPadding: 0
     fallbackDuration: 5.4
     sfx: []
@@ -229,14 +229,15 @@ MonoBehaviour:
   combo:
     enabled: 1
     n1:
-      clip: {fileID: 7400000, guid: 57b745bf2e56fbe4abac308a8433669f, type: 2}
+      clip: {fileID: -2982162368969579764, guid: 01a6511145176464294543fe587672a8, type: 3}
       speed: 1
-      inputStartRatio: 0.4
-      cancelRatio: 0.8
-      damage: 0
+      inputStartRatio: 0.3
+      cancelRatio: 1
+      strongCancelRatio: 0.64
+      damage: 60
       hitWindows:
-      - start: 0.057
-        end: 0.229
+      - start: 0.23
+        end: 0.34
         damage: 0
         weight: 1
         customHitbox: 0
@@ -249,22 +250,8 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.314
-        end: 0.457
-        damage: 0
-        weight: 1
-        customHitbox: 0
-        hitbox:
-          shape: 0
-          anchor: 0
-          offset: {x: 0, y: 0.83, z: 0.7}
-          rotation: {x: 0, y: 0, z: 0}
-          size: {x: 1.8, y: 1.8, z: 1.8}
-          motion: 0
-          projectileDistance: 6
-        impact: 0
-      - start: 0.543
-        end: 0.8
+      - start: 0.48
+        end: 0.59
         damage: 0
         weight: 1
         customHitbox: 0
@@ -296,14 +283,15 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     n2:
-      clip: {fileID: 7400000, guid: 307c01e31dd54474897d4ae6f278b4e5, type: 2}
+      clip: {fileID: 3269895646766683782, guid: fc9db41d6cd86fb4aa0c25b490d6939b, type: 3}
       speed: 1
-      inputStartRatio: 0.4
-      cancelRatio: 0.87
-      damage: 0
+      inputStartRatio: 0.3
+      cancelRatio: 0.82
+      strongCancelRatio: 0
+      damage: 60
       hitWindows:
-      - start: 0.333
-        end: 0.436
+      - start: 0.25
+        end: 0.36
         damage: 0
         weight: 1
         customHitbox: 0
@@ -316,60 +304,7 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.667
-        end: 0.821
-        damage: 0
-        weight: 1
-        customHitbox: 0
-        hitbox:
-          shape: 0
-          anchor: 0
-          offset: {x: 0, y: 0.83, z: 0.7}
-          rotation: {x: 0, y: 0, z: 0}
-          size: {x: 1.8, y: 1.8, z: 1.8}
-          motion: 0
-          projectileDistance: 6
-        impact: 0
-      customHitbox: 0
-      hitbox:
-        shape: 0
-        anchor: 0
-        offset: {x: 0, y: 0.83, z: 0.7}
-        rotation: {x: 0, y: 0, z: 0}
-        size: {x: 1.8, y: 1.8, z: 1.8}
-        motion: 0
-        projectileDistance: 6
-      impact: 0
-      sfx: []
-      sfxVolume: 1
-      sfxNormalizedTime: 0
-      voiceEnglish: []
-      voiceTaiwanese: []
-      voiceVolume: 1
-      voiceNormalizedTime: 0
-      vfx: []
-    n3:
-      clip: {fileID: 7400000, guid: f7851b2bc13c4364f8625fe87cd5eae6, type: 2}
-      speed: 1
-      inputStartRatio: 0.4
-      cancelRatio: 0.8
-      damage: 0
-      hitWindows:
-      - start: 0.083
-        end: 0.217
-        damage: 0
-        weight: 1
-        customHitbox: 0
-        hitbox:
-          shape: 0
-          anchor: 0
-          offset: {x: 0, y: 0.83, z: 0.7}
-          rotation: {x: 0, y: 0, z: 0}
-          size: {x: 1.8, y: 1.8, z: 1.8}
-          motion: 0
-          projectileDistance: 6
-        impact: 0
-      - start: 0.583
+      - start: 0.61
         end: 0.7
         damage: 0
         weight: 1
@@ -401,15 +336,140 @@ MonoBehaviour:
       voiceVolume: 1
       voiceNormalizedTime: 0
       vfx: []
+    n3:
+      clip: {fileID: 6054232478040758682, guid: f6d2f9c1db3bcd140851750f4e60ac20, type: 3}
+      speed: 1
+      inputStartRatio: 0.3
+      cancelRatio: 0.79
+      strongCancelRatio: 0
+      damage: 60
+      hitWindows:
+      - start: 0.14
+        end: 0.25
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.43
+        end: 0.57
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.61
+        end: 0.68
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      customHitbox: 0
+      hitbox:
+        shape: 0
+        anchor: 0
+        offset: {x: 0, y: 0.83, z: 0.7}
+        rotation: {x: 0, y: 0, z: 0}
+        size: {x: 1.8, y: 1.8, z: 1.8}
+        motion: 0
+        projectileDistance: 6
+      impact: 0
+      sfx: []
+      sfxVolume: 1
+      sfxNormalizedTime: 0
+      voiceEnglish: []
+      voiceTaiwanese: []
+      voiceVolume: 1
+      voiceNormalizedTime: 0
+      vfx: []
     n4:
-      clip: {fileID: -7241783472766842207, guid: 13649ce082ad8fc4eb631660615becd7, type: 3}
+      clip: {fileID: -8892948106476015923, guid: b5647d54d5aa4204faca7a8720e5d440, type: 3}
       speed: 1
       inputStartRatio: 0.4
-      cancelRatio: 0.9
-      damage: 0
+      cancelRatio: 0.8
+      strongCancelRatio: 0
+      damage: 80
       hitWindows:
-      - start: 0.674
-        end: 0.804
+      - start: 0.07
+        end: 0.12
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.21
+        end: 0.25
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.34
+        end: 0.38
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.47
+        end: 0.51
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.62
+        end: 0.68
         damage: 0
         weight: 1
         customHitbox: 0
@@ -441,14 +501,15 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     c1:
-      clip: {fileID: 4720275915632916084, guid: 4d60a31b0512a6c4c88c6187eda2515d, type: 3}
+      clip: {fileID: -4843962992923555155, guid: c6cae2c752a4b9c4482a933ddf9d5b31, type: 3}
       speed: 1
       inputStartRatio: 0.4
-      cancelRatio: 0.8
-      damage: 0
+      cancelRatio: 0.7
+      strongCancelRatio: 0
+      damage: 90
       hitWindows:
-      - start: 0.237
-        end: 0.395
+      - start: 0.13
+        end: 0.18
         damage: 0
         weight: 1
         customHitbox: 0
@@ -461,8 +522,22 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.816
-        end: 0.947
+      - start: 0.22
+        end: 0.27
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.52
+        end: 0.6
         damage: 0
         weight: 1
         customHitbox: 0
@@ -494,14 +569,29 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     c2:
-      clip: {fileID: 7400000, guid: ef0dbab8d1307bb40bb1957ab1bda551, type: 2}
+      clip: {fileID: 7507744370268406661, guid: 5b10b86ea6d5d95448332fc9c496e346, type: 3}
       speed: 1
       inputStartRatio: 0.4
-      cancelRatio: 0.8
-      damage: 0
+      cancelRatio: 0.62
+      strongCancelRatio: 0
+      damage: 180
       hitWindows:
-      - start: 0.571
-        end: 1
+      - start: 0.08
+        end: 0.14
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.43
+        end: 0.49
         damage: 0
         weight: 1
         customHitbox: 0
@@ -533,14 +623,15 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     c3:
-      clip: {fileID: 7400000, guid: 7e5b32fd3209f00499d7e340b5da30fe, type: 2}
+      clip: {fileID: -543602455706180431, guid: efbe41093afb9044da27ac89baf8a86f, type: 3}
       speed: 1
       inputStartRatio: 0.4
-      cancelRatio: 0.85
-      damage: 0
+      cancelRatio: 0.7
+      strongCancelRatio: 0
+      damage: 240
       hitWindows:
-      - start: 0.106
-        end: 0.188
+      - start: 0.09
+        end: 0.16
         damage: 0
         weight: 1
         customHitbox: 0
@@ -553,8 +644,8 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.247
-        end: 0.365
+      - start: 0.24
+        end: 0.3
         damage: 0
         weight: 1
         customHitbox: 0
@@ -567,8 +658,22 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.518
-        end: 0.576
+      - start: 0.32
+        end: 0.38
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.48
+        end: 0.59
         damage: 0
         weight: 1
         customHitbox: 0
@@ -600,14 +705,15 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     c4:
-      clip: {fileID: 7400000, guid: 3e102c9905ab4fe4a9e5283878b1e8f0, type: 2}
+      clip: {fileID: 1223162556552721895, guid: 8893d9db39f37bd4aac7d29e03c03763, type: 3}
       speed: 1
       inputStartRatio: 0.4
-      cancelRatio: 0.89
-      damage: 0
+      cancelRatio: 0.8
+      strongCancelRatio: 0
+      damage: 340
       hitWindows:
-      - start: 0
-        end: 0.127
+      - start: 0.05
+        end: 0.09
         damage: 0
         weight: 1
         customHitbox: 0
@@ -620,8 +726,8 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.4
-        end: 0.6
+      - start: 0.11
+        end: 0.15
         damage: 0
         weight: 1
         customHitbox: 0
@@ -634,8 +740,64 @@ MonoBehaviour:
           motion: 0
           projectileDistance: 6
         impact: 0
-      - start: 0.618
-        end: 0.818
+      - start: 0.18
+        end: 0.22
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.24
+        end: 0.28
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.31
+        end: 0.35
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.44
+        end: 0.51
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.56
+        end: 0.67
         damage: 0
         weight: 1
         customHitbox: 0
@@ -667,12 +829,97 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     pauseCombo:
-      clip: {fileID: 0}
+      clip: {fileID: 5935361009341624342, guid: 4ace57140ace5e74db09bdab473f4aa1, type: 3}
       speed: 1
       inputStartRatio: 0.4
-      cancelRatio: 0.5
-      damage: 0
-      hitWindows: []
+      cancelRatio: 0.8
+      strongCancelRatio: 0
+      damage: 270
+      hitWindows:
+      - start: 0.24
+        end: 0.29
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.32
+        end: 0.37
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.41
+        end: 0.46
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.5
+        end: 0.55
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.6
+        end: 0.65
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.69
+        end: 0.74
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
       customHitbox: 0
       hitbox:
         shape: 0
@@ -692,14 +939,44 @@ MonoBehaviour:
       voiceNormalizedTime: 0
       vfx: []
     pauseAfterNormal: 2
+    pauseStartRatio: 1
     pauseGraceSeconds: 0.3
     chargeHold:
-      clip: {fileID: 0}
+      clip: {fileID: -3691512063175010314, guid: 98df962b76315bf46a2c41ab8f0f9748, type: 3}
       speed: 1
       inputStartRatio: 0.4
-      cancelRatio: 0.6
-      damage: 0
-      hitWindows: []
+      cancelRatio: 0.75
+      strongCancelRatio: 0
+      damage: 320
+      hitWindows:
+      - start: 0.35
+        end: 0.42
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
+      - start: 0.51
+        end: 0.58
+        damage: 0
+        weight: 1
+        customHitbox: 0
+        hitbox:
+          shape: 0
+          anchor: 0
+          offset: {x: 0, y: 0.83, z: 0.7}
+          rotation: {x: 0, y: 0, z: 0}
+          size: {x: 1.8, y: 1.8, z: 1.8}
+          motion: 0
+          projectileDistance: 6
+        impact: 0
       customHitbox: 0
       hitbox:
         shape: 0
@@ -720,10 +997,10 @@ MonoBehaviour:
       vfx: []
     chargeHoldSeconds: 0.25
     specialHitWindows:
-    - start: 0.73
-      end: 0.79
+    - start: 0.135
+      end: 0.17
       damage: 0
-      weight: 1
+      weight: 60
       customHitbox: 0
       hitbox:
         shape: 0
@@ -734,10 +1011,80 @@ MonoBehaviour:
         motion: 0
         projectileDistance: 6
       impact: 0
-    - start: 0.83
-      end: 0.88
+    - start: 0.24
+      end: 0.27
       damage: 0
-      weight: 1
+      weight: 50
+      customHitbox: 0
+      hitbox:
+        shape: 0
+        anchor: 0
+        offset: {x: 0, y: 0.83, z: 0.7}
+        rotation: {x: 0, y: 0, z: 0}
+        size: {x: 1.8, y: 1.8, z: 1.8}
+        motion: 0
+        projectileDistance: 6
+      impact: 0
+    - start: 0.29
+      end: 0.32
+      damage: 0
+      weight: 50
+      customHitbox: 0
+      hitbox:
+        shape: 0
+        anchor: 0
+        offset: {x: 0, y: 0.83, z: 0.7}
+        rotation: {x: 0, y: 0, z: 0}
+        size: {x: 1.8, y: 1.8, z: 1.8}
+        motion: 0
+        projectileDistance: 6
+      impact: 0
+    - start: 0.335
+      end: 0.365
+      damage: 0
+      weight: 50
+      customHitbox: 0
+      hitbox:
+        shape: 0
+        anchor: 0
+        offset: {x: 0, y: 0.83, z: 0.7}
+        rotation: {x: 0, y: 0, z: 0}
+        size: {x: 1.8, y: 1.8, z: 1.8}
+        motion: 0
+        projectileDistance: 6
+      impact: 0
+    - start: 0.45
+      end: 0.49
+      damage: 0
+      weight: 100
+      customHitbox: 0
+      hitbox:
+        shape: 0
+        anchor: 0
+        offset: {x: 0, y: 0.83, z: 0.7}
+        rotation: {x: 0, y: 0, z: 0}
+        size: {x: 1.8, y: 1.8, z: 1.8}
+        motion: 0
+        projectileDistance: 6
+      impact: 0
+    - start: 0.51
+      end: 0.55
+      damage: 0
+      weight: 100
+      customHitbox: 0
+      hitbox:
+        shape: 0
+        anchor: 0
+        offset: {x: 0, y: 0.83, z: 0.7}
+        rotation: {x: 0, y: 0, z: 0}
+        size: {x: 1.8, y: 1.8, z: 1.8}
+        motion: 0
+        projectileDistance: 6
+      impact: 0
+    - start: 0.725
+      end: 0.775
+      damage: 0
+      weight: 220
       customHitbox: 0
       hitbox:
         shape: 0
@@ -764,6 +1111,6 @@ MonoBehaviour:
       anchor: 3
       offset: {x: 0, y: 0.18, z: 0}
       rotation: {x: 270, y: 0, z: 0}
-      size: {x: 0.5, y: 0.5, z: 0.6}
+      size: {x: 0.7, y: 0.7, z: 0.9}
       motion: 0
       projectileDistance: 6

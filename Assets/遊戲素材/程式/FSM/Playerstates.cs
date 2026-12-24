@@ -1223,7 +1223,8 @@ namespace PilgrimOfSin.StateMachine
             SetAnimBool("IsSprinting", false);
             Input.ConsumeSpecial();
             Player.SetInvincible(true);
-            PlayAnimation("SpecialSkill");
+            // 直接切到動畫，不走 Trigger：前一個轉場還沒結束時 Trigger 會被擋住，動畫晚一拍才開始，命中區間就跟動作對不上
+            PlayAttackAnimation("SpecialSkill");
             Player.OnSpecialSkillAnimationEnd += HandleAnimEnd;
 
             int weapon = Player.Combat != null ? Player.Combat.CurrentWeaponIndex : 1;
@@ -1254,7 +1255,9 @@ namespace PilgrimOfSin.StateMachine
             if (ShouldPause()) { RequestTransition(PlayerStateType.Paused); return; }
             if (Player.IsDead) { RequestTransition(PlayerStateType.Dead); return; }
 
-            _timer += dt;
+            // 用遊戲時間，不用 dt（狀態機傳進來的是 unscaledDeltaTime）：頓幀時動畫會停，
+            // 計時要一起停，否則每打中一下，後面的命中區間就比動作早一點
+            _timer += Time.deltaTime;
             int weaponIndex = Player.Combat != null ? Player.Combat.CurrentWeaponIndex : 1;
             float duration = ResolveDuration(ref _clipLength, "SpecialSkill_" + WeaponSuffix(weaponIndex), FallbackDuration);
             Progress = duration > 0f ? _timer / duration : 1f;

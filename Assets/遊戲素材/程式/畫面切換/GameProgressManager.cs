@@ -69,7 +69,7 @@ namespace PilgrimOfSin
                 switch (b)
                 {
                     case "Greed":   names.Add(GameLanguage.Pick("貪", "Greed")); break;
-                    case "Wrath":   names.Add(GameLanguage.Pick("嗔", "Wrath")); break;
+                    case "Wrath":   names.Add(GameLanguage.Pick("嗔", "Anger")); break;
                     case "Foolish": names.Add(GameLanguage.Pick("癡", "Delusion")); break;
                 }
             }
