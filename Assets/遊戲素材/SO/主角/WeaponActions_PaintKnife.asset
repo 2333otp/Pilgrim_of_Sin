@@ -173,6 +173,34 @@ MonoBehaviour:
     voiceVolume: 1
     voiceNormalizedTime: 0
     vfx: []
+  - stateName: Stow_PaintKnife
+    action: 9
+    clip: {fileID: -2263455629803327188, guid: 637365f35e02d128a57df35b2b0f25e1, type: 3}
+    baseClip: {fileID: -2263455629803327188, guid: 637365f35e02d128a57df35b2b0f25e1, type: 3}
+    endPadding: 0
+    fallbackDuration: 0
+    sfx: []
+    sfxVolume: 1
+    sfxNormalizedTime: 0
+    voiceEnglish: []
+    voiceTaiwanese: []
+    voiceVolume: 1
+    voiceNormalizedTime: 0
+    vfx: []
+  - stateName: Draw_PaintKnife
+    action: 9
+    clip: {fileID: 3855021870937520063, guid: af4b3f2eb8dc9f74cf669ca4822141fe, type: 3}
+    baseClip: {fileID: 3855021870937520063, guid: af4b3f2eb8dc9f74cf669ca4822141fe, type: 3}
+    endPadding: 0
+    fallbackDuration: 0
+    sfx: []
+    sfxVolume: 1
+    sfxNormalizedTime: 0
+    voiceEnglish: []
+    voiceTaiwanese: []
+    voiceVolume: 1
+    voiceNormalizedTime: 0
+    vfx: []
   - stateName: Damaged_PaintKnife
     action: 10
     clip: {fileID: -2505081720294060647, guid: dea7e18c63256cd44ac08c13a99a7872, type: 3}
@@ -200,8 +228,8 @@ MonoBehaviour:
       lifetime: 0
   - stateName: Jump_PaintKnife
     action: 11
-    clip: {fileID: -5013186000938531054, guid: 5ac458e96b42e944fa1c796ccdb6708f, type: 3}
-    baseClip: {fileID: -5013186000938531054, guid: 5ac458e96b42e944fa1c796ccdb6708f, type: 3}
+    clip: {fileID: 2489211248812631832, guid: a2a1a9b8f9f49465c6f79d4f0cc2dcd3, type: 3}
+    baseClip: {fileID: 2489211248812631832, guid: a2a1a9b8f9f49465c6f79d4f0cc2dcd3, type: 3}
     endPadding: 0
     fallbackDuration: 0
     sfx: []
@@ -214,8 +242,22 @@ MonoBehaviour:
     vfx: []
   - stateName: Fall_PaintKnife
     action: 12
-    clip: {fileID: 8661732390782477863, guid: 63251a2fd6b98af419f15112ce5bbb25, type: 3}
-    baseClip: {fileID: 8661732390782477863, guid: 63251a2fd6b98af419f15112ce5bbb25, type: 3}
+    clip: {fileID: 1425230560421715801, guid: a40c51baf26f49a9d315982d897924a3, type: 3}
+    baseClip: {fileID: 1425230560421715801, guid: a40c51baf26f49a9d315982d897924a3, type: 3}
+    endPadding: 0
+    fallbackDuration: 0
+    sfx: []
+    sfxVolume: 1
+    sfxNormalizedTime: 0
+    voiceEnglish: []
+    voiceTaiwanese: []
+    voiceVolume: 1
+    voiceNormalizedTime: 0
+    vfx: []
+  - stateName: Land_PaintKnife
+    action: 15
+    clip: {fileID: -2469225500392867485, guid: cbe7d597fdbf7547a09c664fcec2a131, type: 3}
+    baseClip: {fileID: -2469225500392867485, guid: cbe7d597fdbf7547a09c664fcec2a131, type: 3}
     endPadding: 0
     fallbackDuration: 0
     sfx: []

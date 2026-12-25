@@ -182,6 +182,34 @@ MonoBehaviour:
     voiceVolume: 1
     voiceNormalizedTime: 0
     vfx: []
+  - stateName: Stow_Brush
+    action: 9
+    clip: {fileID: 2951781270775441713, guid: 036a5420c7d5d25ecb23af98b4a0a194, type: 3}
+    baseClip: {fileID: 2951781270775441713, guid: 036a5420c7d5d25ecb23af98b4a0a194, type: 3}
+    endPadding: 0
+    fallbackDuration: 0
+    sfx: []
+    sfxVolume: 1
+    sfxNormalizedTime: 0
+    voiceEnglish: []
+    voiceTaiwanese: []
+    voiceVolume: 1
+    voiceNormalizedTime: 0
+    vfx: []
+  - stateName: Draw_Brush
+    action: 9
+    clip: {fileID: -732380160745476105, guid: 42a9a965dd80bfa9441ea8a569ed93bd, type: 3}
+    baseClip: {fileID: -732380160745476105, guid: 42a9a965dd80bfa9441ea8a569ed93bd, type: 3}
+    endPadding: 0
+    fallbackDuration: 0
+    sfx: []
+    sfxVolume: 1
+    sfxNormalizedTime: 0
+    voiceEnglish: []
+    voiceTaiwanese: []
+    voiceVolume: 1
+    voiceNormalizedTime: 0
+    vfx: []
   - stateName: Damaged_Brush
     action: 10
     clip: {fileID: -5321148424175413148, guid: daa81d22c16557d4bab1d774b100c6a0, type: 3}
@@ -209,8 +237,8 @@ MonoBehaviour:
       lifetime: 0
   - stateName: Jump_Brush
     action: 11
-    clip: {fileID: -5013186000938531054, guid: e14bbe90d32d6fa46a85e3138e6e0db9, type: 3}
-    baseClip: {fileID: -5013186000938531054, guid: e14bbe90d32d6fa46a85e3138e6e0db9, type: 3}
+    clip: {fileID: -2339018571157382112, guid: f9faa5e31b6a1166a7d0d7b8ad269ad1, type: 3}
+    baseClip: {fileID: -2339018571157382112, guid: f9faa5e31b6a1166a7d0d7b8ad269ad1, type: 3}
     endPadding: 0
     fallbackDuration: 0
     sfx: []
@@ -223,8 +251,22 @@ MonoBehaviour:
     vfx: []
   - stateName: Fall_Brush
     action: 12
-    clip: {fileID: 8661732390782477863, guid: 5b55e2ebcccce4c4b8da4167ace7b605, type: 3}
-    baseClip: {fileID: 8661732390782477863, guid: 5b55e2ebcccce4c4b8da4167ace7b605, type: 3}
+    clip: {fileID: 3435549085608656453, guid: 210813ea44309e866a370f9279d85a12, type: 3}
+    baseClip: {fileID: 3435549085608656453, guid: 210813ea44309e866a370f9279d85a12, type: 3}
+    endPadding: 0
+    fallbackDuration: 0
+    sfx: []
+    sfxVolume: 1
+    sfxNormalizedTime: 0
+    voiceEnglish: []
+    voiceTaiwanese: []
+    voiceVolume: 1
+    voiceNormalizedTime: 0
+    vfx: []
+  - stateName: Land_Brush
+    action: 15
+    clip: {fileID: -1137572525593464140, guid: ce87e5ddc37f1a1416697f3466ea1d03, type: 3}
+    baseClip: {fileID: -1137572525593464140, guid: ce87e5ddc37f1a1416697f3466ea1d03, type: 3}
     endPadding: 0
     fallbackDuration: 0
     sfx: []

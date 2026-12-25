@@ -185,6 +185,34 @@ MonoBehaviour:
     voiceVolume: 1
     voiceNormalizedTime: 0
     vfx: []
+  - stateName: Stow_Pencil
+    action: 9
+    clip: {fileID: -2983065875959113430, guid: 0ed034e2bcde1ee2f1c828786204e8b1, type: 3}
+    baseClip: {fileID: -2983065875959113430, guid: 0ed034e2bcde1ee2f1c828786204e8b1, type: 3}
+    endPadding: 0
+    fallbackDuration: 0
+    sfx: []
+    sfxVolume: 1
+    sfxNormalizedTime: 0
+    voiceEnglish: []
+    voiceTaiwanese: []
+    voiceVolume: 1
+    voiceNormalizedTime: 0
+    vfx: []
+  - stateName: Draw_Pencil
+    action: 9
+    clip: {fileID: -3959521312214094334, guid: 20ff70c94f8364b38ad3a98b1bdfd3ed, type: 3}
+    baseClip: {fileID: -3959521312214094334, guid: 20ff70c94f8364b38ad3a98b1bdfd3ed, type: 3}
+    endPadding: 0
+    fallbackDuration: 0
+    sfx: []
+    sfxVolume: 1
+    sfxNormalizedTime: 0
+    voiceEnglish: []
+    voiceTaiwanese: []
+    voiceVolume: 1
+    voiceNormalizedTime: 0
+    vfx: []
   - stateName: Damaged_Pencil
     action: 10
     clip: {fileID: 8609646543237159578, guid: de394db64da64334ea205f95487c8540, type: 3}
@@ -212,8 +240,8 @@ MonoBehaviour:
       lifetime: 0
   - stateName: Jump_Pencil
     action: 11
-    clip: {fileID: -5013186000938531054, guid: 87e5ba111bc2afb4796cc15cac457823, type: 3}
-    baseClip: {fileID: -5013186000938531054, guid: 87e5ba111bc2afb4796cc15cac457823, type: 3}
+    clip: {fileID: -2638119499173061705, guid: a4101edbee1f73a465a460908288b9f8, type: 3}
+    baseClip: {fileID: -2638119499173061705, guid: a4101edbee1f73a465a460908288b9f8, type: 3}
     endPadding: 0
     fallbackDuration: 0
     sfx: []
@@ -226,8 +254,22 @@ MonoBehaviour:
     vfx: []
   - stateName: Fall_Pencil
     action: 12
-    clip: {fileID: 8661732390782477863, guid: 13d8ef86c68206c4f9e448d87831aa6c, type: 3}
-    baseClip: {fileID: 8661732390782477863, guid: 13d8ef86c68206c4f9e448d87831aa6c, type: 3}
+    clip: {fileID: 1798721533333026468, guid: fa653ad80cd82d491fd578ea833fc94e, type: 3}
+    baseClip: {fileID: 1798721533333026468, guid: fa653ad80cd82d491fd578ea833fc94e, type: 3}
+    endPadding: 0
+    fallbackDuration: 0
+    sfx: []
+    sfxVolume: 1
+    sfxNormalizedTime: 0
+    voiceEnglish: []
+    voiceTaiwanese: []
+    voiceVolume: 1
+    voiceNormalizedTime: 0
+    vfx: []
+  - stateName: Land_Pencil
+    action: 15
+    clip: {fileID: 4225445059444033484, guid: 05a5fe16f3b1a79e396b7ea323680de4, type: 3}
+    baseClip: {fileID: 4225445059444033484, guid: 05a5fe16f3b1a79e396b7ea323680de4, type: 3}
     endPadding: 0
     fallbackDuration: 0
     sfx: []

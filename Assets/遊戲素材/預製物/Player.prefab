@@ -6173,10 +6173,10 @@ MonoBehaviour:
   _aerialControl: 0.6
   _weightyJump: 1
   _jumpHeight: 1.6
-  _riseGravityScale: 1.5
-  _fallGravityScale: 1.8
+  _riseGravityScale: 3.5
+  _fallGravityScale: 4
   _maxFallSpeed: 20
-  _jumpLaunchDelay: 0.22
+  _jumpLaunchDelay: 0.14
   _maxHp: 9000
   _stunDuration: 1.2
   _specialCd: 5
@@ -6263,6 +6263,9 @@ MonoBehaviour:
   _brushFollowWrist: 1
   _paintKnifeFollowWrist: 1
   _paletteFollowWrist: 1
+  _pencilSpecialGrip: 1
+  _pencilSpecialRotationOffset: {x: 354.66, y: 189.05, z: 359.57}
+  _pencilSpecialGripPoint: {x: 0.013, y: -0.0052, z: 0.017}
 --- !u!114 &887541780736691224
 MonoBehaviour:
   m_ObjectHideFlags: 0

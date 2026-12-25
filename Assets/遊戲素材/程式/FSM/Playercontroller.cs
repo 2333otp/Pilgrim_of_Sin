@@ -45,10 +45,17 @@ namespace PilgrimOfSin.StateMachine
         [SerializeField] private float _riseGravityScale = 1.5f;    // 上升時的重力倍率
         [SerializeField] private float _fallGravityScale = 1.8f;    // 下降時的重力倍率（比上升重，落下有份量）
         [SerializeField] private float _maxFallSpeed = 20f;
-        [Tooltip("按下跳躍到物理真正起跳的延遲（秒），對齊 Jump 動畫的蓄力段。Jump 動畫 60% 才離地，"
-               + "延遲 = 0.5s / Animator 裡 Jump_* 的播放速度。0 = 立刻起跳。")]
+        [Tooltip("按下跳躍到物理真正起跳的延遲（秒），對齊 Jump 動畫的蓄力段。"
+               + "Jump（1225）第 6 格最後踩地、第 7 格離地 = 1 倍速 0.22s；Animator Jump_* 現在 1.6 倍速 → 0.14s。"
+               + "改重力倍率時，Jump_* 速度要讓動畫播完剛好在最高點、Fall_* 讓碰地時播到第 11 格，這裡再跟著換算。0 = 立刻起跳。")]
         [SerializeField] private float _jumpLaunchDelay = 0.22f;
         public float JumpLaunchDelay => _jumpLaunchDelay;
+
+        /// <summary>還沒有空中攻擊：空中按的攻擊在落地前這麼久以內，落地那一刻直接出招。</summary>
+        public const float AirAttackBufferSeconds = 0.2f;
+        /// <summary>Jump/Fall 中最後一次按攻擊的時間（Time.time），-1 = 沒有。LandState 用掉就清回 -1。</summary>
+        public float AirAttackPressedAt { get; set; } = -1f;
+        public bool AirAttackHeavy { get; set; }
 
         public float WalkSpeed => _walkSpeed;
         public float SprintSpeed => _sprintSpeed;
@@ -366,6 +373,7 @@ namespace PilgrimOfSin.StateMachine
                 { PlayerStateType.Sprint,               new SprintState(this, _stateMachine)               },
                 { PlayerStateType.Jump,                 new JumpState(this, _stateMachine)                 },
                 { PlayerStateType.Fall,                 new FallState(this, _stateMachine)                 },
+                { PlayerStateType.Land,                 new LandState(this, _stateMachine)                 },
                 { PlayerStateType.Roll,                 new RollState(this, _stateMachine)                 },
                 { PlayerStateType.LightAttack,          new LightAttackState(this, _stateMachine)          },
                 { PlayerStateType.HeavyAttack,          new HeavyAttackState(this, _stateMachine)          },
@@ -404,10 +412,49 @@ namespace PilgrimOfSin.StateMachine
             Animator.SetFloat("MoveZ", localDir.z);
         }
 
+        /// <summary>落地緩衝時停住水平速度（空中控制留下的慣性），避免蹲下時腳滑。</summary>
+        public void StopHorizontal()
+        {
+            Vector3 v = Rb.linearVelocity;
+            v.x = 0f; v.z = 0f;
+            Rb.linearVelocity = v;
+        }
+
+        /// <summary>這次跳躍的空中水平速度，JumpState.Enter 依起跳前狀態決定（跑步 = SprintSpeed，其他 = WalkSpeed）。</summary>
+        public float AirMoveSpeed { get; set; } = 4f;
+
+        /// <summary>
+        /// 空中移動：有推搖桿就直接用 AirMoveSpeed 往那個方向走（可以改方向，身體跟地面一樣轉過去），
+        /// 沒推就水平速度歸零 = 原地跳。舊版用 AddForce(walkSpeed × _aerialControl)，被 linearDamping 5 吃到
+        /// 最多 0.5 m/s，幾乎是原地跳。直接設速度時先除掉這一步會被阻力吃掉的比例，實際速度才會等於 AirMoveSpeed。
+        /// _weightyJump 關掉時維持舊版推力。
+        /// </summary>
         public void MoveAerial(Vector2 input)
         {
             Vector3 dir = GetCameraRelativeDirection(input);
-            Rb.AddForce(dir * _walkSpeed * _aerialControl, ForceMode.Force);
+            if (!_weightyJump)
+            {
+                Rb.AddForce(dir * _walkSpeed * _aerialControl, ForceMode.Force);
+                return;
+            }
+            float keep = 1f - Rb.linearDamping * Time.fixedDeltaTime;
+            Vector3 v = Rb.linearVelocity;
+            Vector3 h = dir * AirMoveSpeed / (keep > 0.01f ? keep : 1f);
+            // 前面是牆（例如場中央的天秤側面）：把撞進牆的分量拿掉，只沿著牆滑。
+            // 不拿掉的話每一步都把角色往牆裡推，摩擦力會把角色黏在牆上掉不下來，Jump/Fall 永遠等不到落地。
+            if (h != Vector3.zero
+                && Rb.SweepTest(h.normalized, out RaycastHit wall, h.magnitude * Time.fixedDeltaTime + 0.05f,
+                                QueryTriggerInteraction.Ignore)
+                && wall.normal.y < 0.5f)
+            {
+                Vector3 n = Vector3.ProjectOnPlane(wall.normal, Vector3.up).normalized;
+                float into = Vector3.Dot(h, n);
+                if (into < 0f) h -= n * into;
+            }
+            v.x = h.x; v.z = h.z;
+            Rb.linearVelocity = v;
+            if (dir != Vector3.zero)
+                Rb.MoveRotation(Quaternion.Slerp(Rb.rotation, Quaternion.LookRotation(dir), 10f * Time.fixedDeltaTime));
             ApplyWeightyGravity();
         }
 

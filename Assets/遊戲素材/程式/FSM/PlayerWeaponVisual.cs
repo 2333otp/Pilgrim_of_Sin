@@ -139,6 +139,19 @@ namespace PilgrimOfSin.StateMachine
         /// </summary>
         public void EquipWeapon(int weaponIndex) => Equip(weaponIndex);
 
+        /// <summary>
+        /// 暫時藏起／顯示手上的武器模型（只關 Renderer，物件和位置照舊，攻擊判定的錨點不受影響）。
+        /// 切換武器收進腰包、從腰包拿出來的那幾格用：武器在中性姿勢會穿進腰帶／腰包，藏起來看起來就像放進去。
+        /// </summary>
+        public void SetWeaponsVisible(bool visible)
+        {
+            foreach (var go in _spawned)
+            {
+                if (go == null) continue;
+                foreach (var r in go.GetComponentsInChildren<Renderer>(true)) r.enabled = visible;
+            }
+        }
+
         /// <summary>切換鉛筆的大招握法。遊戲中會依狀態自動切；沒有 PlayerController 的展示用 Muir 由展示頁呼叫。</summary>
         public void SetSpecialGrip(bool on) => _specialGripWanted = on;
 

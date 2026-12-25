@@ -41,6 +41,7 @@ namespace PilgrimOfSin.StateMachine
             PlayerStateType.Sprint,
             PlayerStateType.Jump,
             PlayerStateType.Fall,
+            PlayerStateType.Land,
             PlayerStateType.LightAttack,
             PlayerStateType.HeavyAttack,
             PlayerStateType.ComboAttack,
@@ -177,6 +178,7 @@ namespace PilgrimOfSin.StateMachine
                 || next == PlayerStateType.Walk
                 || next == PlayerStateType.Sprint
                 || next == PlayerStateType.Fall
+                || next == PlayerStateType.Land // Jump（優先 3）矮跳直接落地也要能進來，跟 Idle 一樣
                 || next == PlayerStateType.Dead
                 || next == PlayerStateType.SpecialSkillCooldown
                 || next == PlayerStateType.WeaponSwitch

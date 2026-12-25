@@ -52,6 +52,7 @@ namespace PilgrimOfSin.StateMachine.EditorTools
             PlayerActionId.Damaged => "受擊",
             PlayerActionId.Jump => "跳躍",
             PlayerActionId.Fall => "下落",
+            PlayerActionId.Land => "落地",
             PlayerActionId.Roll => "翻滾",
             PlayerActionId.Death => "死亡",
             _ => id.ToString(),
@@ -133,7 +134,7 @@ namespace PilgrimOfSin.StateMachine.EditorTools
     {
         private static readonly (string title, PlayerActionId[] ids)[] Groups =
         {
-            ("跳躍 / 下落", new[] { PlayerActionId.Jump, PlayerActionId.Fall }),
+            ("跳躍 / 下落 / 落地", new[] { PlayerActionId.Jump, PlayerActionId.Fall, PlayerActionId.Land }),
             ("攻擊", new[] { PlayerActionId.LightAttack, PlayerActionId.HeavyAttack }),
             ("連段", new[] { PlayerActionId.Combo1, PlayerActionId.Combo2, PlayerActionId.Combo3, PlayerActionId.Combo4 }),
             ("特殊技能", new[] { PlayerActionId.SpecialSkill }),

@@ -11,6 +11,7 @@ namespace PilgrimOfSin.StateMachine
         Combo1, Combo2, Combo3, Combo4,
         SpecialSkill, WeaponSwitch, Damaged,
         Jump, Fall, Roll, Death,
+        Land, // 加在最後，避免改動既有枚舉值（SO 存的是數字）
     }
 
     /// <summary>單一特效設定。Prefab 留空 = 整筆略過，不會報錯。</summary>

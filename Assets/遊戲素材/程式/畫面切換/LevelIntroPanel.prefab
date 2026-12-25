@@ -67,6 +67,7 @@ GameObject:
   - component: {fileID: 8732321918583682217}
   - component: {fileID: 3342435514117837374}
   - component: {fileID: 2093375713180252650}
+  - component: {fileID: 2721273266524569866}
   m_Layer: 0
   m_Name: Glyph_Attack_Warning
   m_TagString: Untagged
@@ -148,6 +149,20 @@ MonoBehaviour:
   _text: {fileID: 0}
   _iconImage: {fileID: 3342435514117837374}
   _playerInput: {fileID: 0}
+--- !u!114 &2721273266524569866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2738825011190381049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 143b3016c7f8e8544aea000d172a72fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedAnchors
+  _englishAnchorMin: {x: 0.3163, y: 0.0935}
+  _englishAnchorMax: {x: 0.3382, y: 0.1324}
 --- !u!1 &3413376031092623371
 GameObject:
   m_ObjectHideFlags: 0
@@ -465,6 +480,7 @@ GameObject:
   - component: {fileID: 1045084287174930888}
   - component: {fileID: 8040743015950682172}
   - component: {fileID: 5939154751965880179}
+  - component: {fileID: 3424597902506228157}
   m_Layer: 0
   m_Name: Glyph_Pickup_Card1
   m_TagString: Untagged
@@ -546,6 +562,20 @@ MonoBehaviour:
   _text: {fileID: 0}
   _iconImage: {fileID: 8040743015950682172}
   _playerInput: {fileID: 0}
+--- !u!114 &3424597902506228157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7877918442542453437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 143b3016c7f8e8544aea000d172a72fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedAnchors
+  _englishAnchorMin: {x: 0.2645, y: 0.3444}
+  _englishAnchorMax: {x: 0.3082, y: 0.4222}
 --- !u!1 &8402828957287390893
 GameObject:
   m_ObjectHideFlags: 0
@@ -558,6 +588,7 @@ GameObject:
   - component: {fileID: 6148595724840976717}
   - component: {fileID: 7119992089097485172}
   - component: {fileID: 2163479189591505400}
+  - component: {fileID: 2666750084958596696}
   m_Layer: 0
   m_Name: Glyph_Attack_Card2
   m_TagString: Untagged
@@ -639,6 +670,20 @@ MonoBehaviour:
   _text: {fileID: 0}
   _iconImage: {fileID: 7119992089097485172}
   _playerInput: {fileID: 0}
+--- !u!114 &2666750084958596696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8402828957287390893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 143b3016c7f8e8544aea000d172a72fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.LocalizedAnchors
+  _englishAnchorMin: {x: 0.5619, y: 0.3444}
+  _englishAnchorMax: {x: 0.6056, y: 0.4222}
 --- !u!1 &8717229686912468624
 GameObject:
   m_ObjectHideFlags: 0

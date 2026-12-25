@@ -219,6 +219,38 @@ namespace PilgrimOfSin.StateMachine
                 : PlayerStateType.Idle);
         }
 
+        /// <summary>空中按的攻擊：記下時間和輕/重，LandState 落地那一刻在 AirAttackBufferSeconds 內就直接出招。</summary>
+        protected void BufferAirAttack()
+        {
+            if (Input.HeavyAttackPressed) { Player.AirAttackPressedAt = Time.time; Player.AirAttackHeavy = true; }
+            else if (Input.LightAttackPressed) { Player.AirAttackPressedAt = Time.time; Player.AirAttackHeavy = false; }
+        }
+
+        /// <summary>Jump/Fall 用：垂直速度幾乎為 0 已經持續多久（見 SupportedInAir）。各狀態 Enter 歸零。</summary>
+        protected float _supportedTime;
+
+        /// <summary>
+        /// 在空中卻被東西撐住（垂直速度 ≈ 0 持續 0.1s）就當作落地。IsLanded 只從角色正中心往下打一條短射線，
+        /// 角色只有邊角踩在台座/台階邊緣，或貼著牆被摩擦力撐住時打不到，會永遠卡在 Jump/Fall；
+        /// 空中不能出招之後，這就是完全動不了。正常跳躍只有最高點那一瞬間速度接近 0（不到 0.01s），不會誤判。
+        /// </summary>
+        protected bool SupportedInAir(float dt)
+        {
+            _supportedTime = Mathf.Abs(Player.VerticalVelocity) < 0.05f ? _supportedTime + dt : 0f;
+            return _supportedTime >= 0.1f;
+        }
+
+        /// <summary>
+        /// Jump / Fall 碰地時用：目前武器在 Animator 裡有 Land_&lt;武器&gt; 就進 Land（落地緩衝），
+        /// 還沒做落地動畫的武器照舊直接回 Idle。
+        /// </summary>
+        protected void RequestLanding()
+        {
+            int weaponIndex = Player.Combat != null ? Player.Combat.CurrentWeaponIndex : 1;
+            bool hasLand = Anim.HasState(0, Animator.StringToHash("Land_" + WeaponSuffix(weaponIndex)));
+            RequestTransition(hasLand ? PlayerStateType.Land : PlayerStateType.Idle);
+        }
+
         /// <summary>
         /// 地面攻擊入口（Idle / Walk / Sprint 用）：目前武器有勾選出招表就走 MoveAttack，
         /// 否則維持舊的輕／重攻擊狀態。空中攻擊（Jump / Fall）不走這裡，仍用舊狀態。
@@ -262,7 +294,9 @@ namespace PilgrimOfSin.StateMachine
 
             int weaponIndex = Player.Combat != null ? Player.Combat.CurrentWeaponIndex : 1;
             if (weaponIndex >= 1 && weaponIndex < IdleStateNames.Length)
-                CrossFadeAnimation(IdleStateNames[weaponIndex]);
+                // Land 最後一格就是待機第 1 格，淡出短一點（0.1s）；其他維持 0.15s
+                CrossFadeAnimation(IdleStateNames[weaponIndex],
+                    Machine.PreviousStateType == PlayerStateType.Land ? 0.1f : 0.15f);
 
             // 從空中落地才需要跳躍冷卻，避免落地瞬間又立刻連跳
             if (Machine.PreviousStateType == PlayerStateType.Jump
@@ -410,12 +444,17 @@ namespace PilgrimOfSin.StateMachine
         public override void Enter()
         {
             _airTime = 0f;
+            _supportedTime = 0f;
             _windup = 0f;
             _launched = false;
+            // 空中水平速度跟起跳前的地面速度一樣（跑步 7、其他 4），起跳和落地前後不會頓一下；整段跳躍固定用這個速度
+            Player.AirMoveSpeed = Machine.PreviousStateType == PlayerStateType.Sprint ? Player.SprintSpeed : Player.WalkSpeed;
             // 見 RollState.Enter() 註解：IsMoving 還是 true 會讓 Any State → Locomotion 切掉跳躍動畫。
             SetAnimBool("IsMoving", false);
             SetAnimBool("IsSprinting", false);
-            PlayAnimation("Jump");
+            // 直接 CrossFade 到 Jump_<武器>，不走 Trigger + Any State：剛開始走路（Locomotion 淡入中）就跳時，
+            // Any State 轉場會被擋下，空中一直播走路動畫。見 PlayAttackAnimation 註解。
+            PlayAttackAnimation("Jump");
             // 物理起跳延到動畫蓄力（深蹲）結束的影格，見 PlayerController._jumpLaunchDelay。
             if (Player.JumpLaunchDelay <= 0f) Launch();
         }
@@ -437,22 +476,23 @@ namespace PilgrimOfSin.StateMachine
 
             if (ShouldPause()) { RequestTransition(PlayerStateType.Paused); return; }
             if (Player.IsDead) { RequestTransition(PlayerStateType.Dead); return; }
-            if (Input.SpecialPressed && Player.CanUseSpecial)
-            { RequestTransition(PlayerStateType.SpecialSkill); return; }
-            if (Input.LightAttackPressed) { RequestTransition(PlayerStateType.LightAttack); return; }
-            if (Input.HeavyAttackPressed) { RequestTransition(PlayerStateType.HeavyAttack); return; }
+            // 還沒有空中攻擊：攻擊/大招不在空中出，攻擊記下來給落地用（見 BufferAirAttack），大招靠輸入本身的 0.25s 緩衝
+            BufferAirAttack();
 
             // 還在蓄力（沒離地）或 MinAirTime 內不判斷落地，避免起跳第一幀就被拉回 Idle
             if (!_launched || _airTime < MinAirTime) return;
 
             if (Player.IsFalling) { RequestTransition(PlayerStateType.Fall); return; }
             // 還在上升不算落地（剛起跳腳底仍貼著地面）
-            if (Player.IsLanded && Player.VerticalVelocity <= 0.5f) { RequestTransition(PlayerStateType.Idle); return; } // 矮跳直接落地
+            if (Player.IsLanded && Player.VerticalVelocity <= 0.5f) { RequestLanding(); return; } // 矮跳直接落地
+            if (SupportedInAir(dt)) { RequestLanding(); return; }
         }
 
         public override void FixedUpdate(float fdt)
         {
             if (_launched) Player.MoveAerial(Input.MoveInput);
+            // 蓄力（還踩在地上）也照原本速度繼續走，跑步中起跳不會先停住；沒推搖桿就原地蹲
+            else Player.Move(Input.MoveInput, Player.AirMoveSpeed);
         }
     }
 
@@ -465,22 +505,113 @@ namespace PilgrimOfSin.StateMachine
 
         public FallState(PlayerController p, PlayerStateMachine m) : base(p, m) { }
 
-        public override void Enter() => PlayAnimation("Fall");
+        public override void Enter()
+        {
+            _supportedTime = 0f;
+            PlayAttackAnimation("Fall"); // 同 JumpState：直接 CrossFade，不怕轉場中被擋
+        }
 
         public override void Update(float dt)
         {
             if (ShouldPause()) { RequestTransition(PlayerStateType.Paused); return; }
             if (Player.IsDead) { RequestTransition(PlayerStateType.Dead); return; }
-            if (Input.SpecialPressed && Player.CanUseSpecial)
-            { RequestTransition(PlayerStateType.SpecialSkill); return; }
-            if (Input.LightAttackPressed) { RequestTransition(PlayerStateType.LightAttack); return; }
-            if (Input.HeavyAttackPressed) { RequestTransition(PlayerStateType.HeavyAttack); return; }
+            BufferAirAttack(); // 見 JumpState：空中不出招，只記下來給落地用
             // 落地
-            if (Player.IsLanded) { RequestTransition(PlayerStateType.Idle); return; }
+            if (Player.IsLanded) { RequestLanding(); return; }
+            if (SupportedInAir(dt)) { RequestLanding(); return; }
         }
 
         public override void FixedUpdate(float fdt)
             => Player.MoveAerial(Input.MoveInput);
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    //  LandState  （落地緩衝，播完 Land_<武器> 才回待機）
+    // ════════════════════════════════════════════════════════════════
+    public class LandState : PlayerState
+    {
+        public override PlayerStateType StateType => PlayerStateType.Land;
+
+        private float _elapsed;
+        private float _cachedLength;
+        private string _stateName;
+
+        /// <summary>進 Land 的淡入。落到比較高的地方時 Fall 還沒伸腿就碰地，淡入蓋掉腳跳一下。</summary>
+        private const float BlendIn = 0.05f;
+        /// <summary>這之前不能移動、再跳、換武器：緩衝蹲到最低（Land 第 5 格）之後才放手，保留重量感。
+        /// Animator Land_* 1.3 倍速：第 5 格 = 4/24/1.3 ≈ 0.13s。改 Land 速度要跟著換算。</summary>
+        public const float LockTime = 0.13f;
+        /// <summary>找不到 Clip 長度時的保險時間（= 鉛筆 Land 10 格）。</summary>
+        private const float FallbackDuration = 0.375f;
+
+        public LandState(PlayerController p, PlayerStateMachine m) : base(p, m) { }
+
+        public override void Enter()
+        {
+            _elapsed = 0f;
+            _cachedLength = -1f;
+            _speed = -1f;
+            int weaponIndex = Player.Combat != null ? Player.Combat.CurrentWeaponIndex : 1;
+            _stateName = "Land_" + WeaponSuffix(weaponIndex);
+            // 見 RollState.Enter() 註解：IsMoving 還是 true 會讓 Any State → Locomotion 切掉落地動畫。
+            SetAnimBool("IsMoving", false);
+            SetAnimBool("IsSprinting", false);
+            ClearPendingTriggers();
+            Anim.CrossFadeInFixedTime(_stateName, BlendIn, 0);
+            Player.Feedback?.NotifyState(_stateName);
+            Player.StopHorizontal();
+            Player.StartJumpCooldown(); // 原本在 IdleState 做（從 Jump/Fall 回來時），改到真正落地這一刻
+        }
+
+        public override void Update(float dt)
+        {
+            _elapsed += dt;
+
+            if (ShouldPause()) { RequestTransition(PlayerStateType.Paused); return; }
+            if (Player.IsDead) { RequestTransition(PlayerStateType.Dead); return; }
+            // 落地前 AirAttackBufferSeconds 內在空中按的攻擊：落地直接出招
+            if (Player.AirAttackPressedAt >= 0f
+                && Time.time - Player.AirAttackPressedAt <= PlayerController.AirAttackBufferSeconds)
+            {
+                Player.AirAttackPressedAt = -1f;
+                RequestGroundAttack(Player.AirAttackHeavy);
+                return;
+            }
+            // 攻擊、大招、翻滾：隨時可以打斷
+            if (Input.SpecialPressed && Player.CanUseSpecial)
+            { RequestTransition(PlayerStateType.SpecialSkill); return; }
+            if (Input.RollPressed) { RequestTransition(PlayerStateType.Roll); return; }
+            if (Input.LightAttackPressed) { RequestGroundAttack(false); return; }
+            if (Input.HeavyAttackPressed) { RequestGroundAttack(true); return; }
+
+            if (_elapsed >= LockTime)
+            {
+                if (Input.WeaponSwitchPressed)
+                {
+                    Player.RequestWeaponSwitch(Input.WeaponSwitchIndex);
+                    return;
+                }
+                if (Input.JumpPressed && Player.CanJump) { RequestTransition(PlayerStateType.Jump); return; }
+                if (Input.MoveInput.sqrMagnitude > 0.01f) { RequestTransition(PlayerStateType.Walk); return; }
+            }
+
+            // Clip 長度不含 Animator state 的播放速度（Land_* 1.3 倍），要除掉才是實際播放時間
+            if (_elapsed >= ResolveDuration(ref _cachedLength, _stateName, FallbackDuration) / StateSpeed())
+                RequestTransition(PlayerStateType.Idle);
+        }
+
+        private float _speed = -1f;
+        private float StateSpeed()
+        {
+            if (_speed > 0f) return _speed;
+            var cur = Anim.GetCurrentAnimatorStateInfo(0);
+            var next = Anim.GetNextAnimatorStateInfo(0);
+            if (cur.IsName(_stateName) && cur.speed > 0.01f) _speed = cur.speed;
+            else if (next.IsName(_stateName) && next.speed > 0.01f) _speed = next.speed;
+            return _speed > 0f ? _speed : 1f;
+        }
+
+        public override void FixedUpdate(float fdt) => Player.StopHorizontal();
     }
 
     // ════════════════════════════════════════════════════════════════
@@ -1327,27 +1458,101 @@ namespace PilgrimOfSin.StateMachine
     {
         public override PlayerStateType StateType => PlayerStateType.WeaponSwitch;
 
-        private bool _animDone;
-        private float _elapsed;
+        // 新版切換分兩段：先播「現在武器的 Stow_<武器>」收進腰包，再播「新武器的 Draw_<武器>」拿出來，
+        // 兩段的接點是 8 段共用的中性姿勢，武器模型就在接點換掉（ApplyWeaponSwitch）。
+        // 還沒有新動畫的武器照舊：沒有 Stow 就略過收的那段；沒有 Draw 就播舊的 WeaponSwitch_<武器>，
+        // 舊動畫整段播完才換武器模型（跟以前一樣）。
+        private enum Phase { Stow, Draw, Legacy }
+        private Phase _phase;
+        private bool _animDone;      // 舊動畫的 AnimEvent_WeaponSwitchEnd
+        private bool _applied;       // 武器模型 / 戰鬥武器已經換過
+        private float _elapsed;      // 這一段已經播了多久
         private float _clipLength;
-        private int _weaponIndex;
-        // ChangeWeapon_pencil 實際長度 2.10s；其他武器目前沒有切換動畫，讀不到時走這個保險時間
-        private const float FallbackDuration = 2.2f;
+        private float _speed;
+        private string _stateName;   // 這一段的 Animator state
+        private int _fromIndex;
+        // 舊的 ChangeWeapon 最長 2.21s（調色盤），讀不到長度時走這個保險時間
+        private const float FallbackDuration = 2.3f;
+        /// <summary>Stow → Draw 中間不淡入：兩段的接點姿勢完全一樣，淡入反而會糊掉換武器那一格。</summary>
+        private const float StowBlendIn = 0.1f;
+        private const float DrawBlendIn = 0f;
+        private const float NoStowBlendIn = 0.15f;
+
+        // 接點前後藏武器（24 fps 的格數，第 1 格 = 0 秒）：中性姿勢的右手會讓畫刀、水彩筆穿進腰帶／腰包，
+        // 鉛筆也藏不住，四把統一在收的後段藏起來、拔的第 4 格才出現，看起來像放進腰包再拿出來。
+        // 藏著的時候換武器模型，就看不到跳一下。
+        private const int StowHideFrame = 8;        // 水彩筆從第 7 格就開始穿
+        private const int StowHideFrameBrush = 7;
+        private const int DrawShowFrame = 4;        // 穿模到 Draw 第 3 格為止
+        private static float FrameTime(int frame) => (frame - 1) / 24f;
+
+        private PlayerWeaponVisual _visual;
+        private bool _hidden;
+        private void SetWeaponVisible(bool visible)
+        {
+            if (_visual == null) _visual = Player.GetComponentInChildren<PlayerWeaponVisual>(true);
+            if (_visual != null) _visual.SetWeaponsVisible(visible);
+            _hidden = !visible;
+        }
 
         public WeaponSwitchState(PlayerController p, PlayerStateMachine m) : base(p, m) { }
+
+        private bool HasState(string name) => Anim.HasState(0, Animator.StringToHash(name));
 
         public override void Enter()
         {
             _animDone = false;
-            _elapsed = 0f;
-            _clipLength = -1f;
-            _weaponIndex = Player.PendingWeaponIndex;
+            _applied = false;
+            _phase = Phase.Legacy; // 還沒開始任何一段；StartSecondHalf 用它判斷有沒有收過
+            _hidden = false;
+            _fromIndex = Player.Combat != null ? Player.Combat.CurrentWeaponIndex : 1;
             // 見 LightAttackState.Enter() 註解：移動中攻擊卡住的根因同一套，這裡同樣要關掉。
             SetAnimBool("IsMoving", false);
             SetAnimBool("IsSprinting", false);
-            PlayAnimation($"WeaponSwitch_{_weaponIndex}");
+            ClearPendingTriggers();
             Player.OnWeaponSwitchAnimationEnd += HandleAnimEnd;
             Player.SetInvincible(true);
+
+            string stow = "Stow_" + WeaponSuffix(_fromIndex);
+            if (HasState(stow)) StartSegment(Phase.Stow, stow, StowBlendIn);
+            else StartSecondHalf();
+        }
+
+        private void StartSegment(Phase phase, string stateName, float blend)
+        {
+            _phase = phase;
+            _stateName = stateName;
+            _elapsed = 0f;
+            _clipLength = -1f;
+            _speed = -1f;
+            Anim.CrossFadeInFixedTime(stateName, blend, 0);
+            Player.Feedback?.NotifyState(stateName);
+        }
+
+        /// <summary>收完（或沒有收）之後：新武器有 Draw 就在這裡換武器模型再拔出來，沒有就播舊的整段切換動畫。</summary>
+        private void StartSecondHalf()
+        {
+            int to = Player.PendingWeaponIndex; // 收的途中再按別的武器，會換成最後一次按的
+            string draw = "Draw_" + WeaponSuffix(to);
+            if (HasState(draw))
+            {
+                Player.ApplyWeaponSwitch();
+                _applied = true;
+                SetWeaponVisible(false); // 新武器剛生成，先藏著，Draw 第 DrawShowFrame 格才出現
+                // 有收過：接點姿勢一樣，直接切；沒收（舊武器還沒有 Stow）：從舊武器的待機淡入到中性姿勢
+                StartSegment(Phase.Draw, draw, _phase == Phase.Stow ? DrawBlendIn : NoStowBlendIn);
+            }
+            else
+            {
+                // 舊動畫：跟以前一樣走 Trigger（Any State → WeaponSwitch_<武器>），武器模型在 Exit 才換
+                _phase = Phase.Legacy;
+                SetWeaponVisible(true); // 舊動畫整段都拿著舊武器，最後才換
+                _stateName = "WeaponSwitch_" + WeaponSuffix(to);
+                _elapsed = 0f;
+                _clipLength = -1f;
+                _speed = -1f;
+                PlayAnimation($"WeaponSwitch_{to}");
+            }
         }
 
         public override void Update(float dt)
@@ -1355,25 +1560,45 @@ namespace PilgrimOfSin.StateMachine
             if (ShouldPause()) { RequestTransition(PlayerStateType.Paused); return; }
             if (Player.IsDead) { RequestTransition(PlayerStateType.Dead); return; }
 
-            // 動畫進行中可更新目標武器，動畫結束後套用最後一次輸入
-            if (!_animDone && Input.WeaponSwitchPressed)
+            // 還沒換武器之前可更新目標武器（換過之後就照這次的結果，冷卻完再切）
+            if (!_applied && Input.WeaponSwitchPressed)
                 Player.BufferWeaponSwitch(Input.WeaponSwitchIndex);
 
-            if (!_animDone)
-            {
-                _elapsed += dt;
-                float duration = ResolveDuration(ref _clipLength, "WeaponSwitch_" + WeaponSuffix(_weaponIndex), FallbackDuration);
-                if (_elapsed >= duration) _animDone = true;
-                else return;
-            }
+            _elapsed += dt;
+            // 動畫實際播到的時間（Animator state 速度要算進去）
+            float clipTime = _elapsed * SegmentSpeed();
+            if (_phase == Phase.Stow && !_hidden
+                && clipTime >= FrameTime(_fromIndex == 2 ? StowHideFrameBrush : StowHideFrame))
+                SetWeaponVisible(false);
+            else if (_phase == Phase.Draw && _hidden && clipTime >= FrameTime(DrawShowFrame))
+                SetWeaponVisible(true);
+
+            float fallback = _phase == Phase.Legacy ? FallbackDuration : 0.6f;
+            float duration = ResolveDuration(ref _clipLength, _stateName, fallback) / SegmentSpeed();
+            bool done = _elapsed >= duration || (_phase == Phase.Legacy && _animDone);
+            if (!done) return;
+
+            if (_phase == Phase.Stow) { StartSecondHalf(); return; }
             RequestIdleOrWalk();
+        }
+
+        /// <summary>Animator state 的播放速度（Clip 長度不含它），讀不到就當 1。</summary>
+        private float SegmentSpeed()
+        {
+            if (_speed > 0f) return _speed;
+            var cur = Anim.GetCurrentAnimatorStateInfo(0);
+            var next = Anim.GetNextAnimatorStateInfo(0);
+            if (cur.IsName(_stateName) && cur.speed > 0.01f) _speed = cur.speed;
+            else if (next.IsName(_stateName) && next.speed > 0.01f) _speed = next.speed;
+            return _speed > 0f ? _speed : 1f;
         }
 
         public override void Exit()
         {
             Player.SetInvincible(false);
             Player.OnWeaponSwitchAnimationEnd -= HandleAnimEnd;
-            Player.ApplyWeaponSwitch();
+            if (!_applied) Player.ApplyWeaponSwitch();
+            SetWeaponVisible(true); // 被暫停／死亡打斷時也要把武器顯示回來
             Player.StartWeaponSwitchCooldown();
         }
 
