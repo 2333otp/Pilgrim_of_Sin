@@ -109,11 +109,18 @@ namespace PilgrimOfSin
             ApplyMixerVolume("SFXVolume",    _data.sfxVolume);
         }
 
-        // Slider 值 0~1 轉換為 AudioMixer dB（-80 dB ~ 0 dB）
+        /// <summary>
+        /// BGM 整體降多少 dB（音量滑桿 100% 時的實際音量）。音樂檔比配音大約 12 dB，不降會蓋過配音。
+        /// 改這個值時，GameAudioMixer 的 Music 群組預設音量也要改成一樣（還沒有存檔時用的是那邊的值）。
+        /// </summary>
+        private const float MusicTrimDb = -12f;
+
+        // Slider 值 0~1 轉換為 AudioMixer dB（-80 dB ~ 0 dB；音樂再加上 MusicTrimDb）
         private void ApplyMixerVolume(string exposedParam, float linearValue)
         {
             if (_audioMixer == null) return;
             float db = linearValue > 0.0001f ? Mathf.Log10(linearValue) * 20f : -80f;
+            if (exposedParam == "MusicVolume") db = Mathf.Max(-80f, db + MusicTrimDb);
             _audioMixer.SetFloat(exposedParam, db);
         }
 

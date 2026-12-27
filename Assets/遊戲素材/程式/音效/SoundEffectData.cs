@@ -85,7 +85,10 @@ namespace PilgrimOfSin
             pitch = 1f;
 
             float now = Time.realtimeSinceStartup;
-            if (_minInterval > 0f && now - _lastPlayTime < _minInterval) return false;
+            // 編輯器沒有重新載入 Domain 時，上一次 Play 的紀錄會留著，而計時會重新起算 → 差值變成負的。
+            // 負的代表是舊紀錄，不能當成「剛播過」，否則音效會一直不播。
+            float sinceLast = now - _lastPlayTime;
+            if (_minInterval > 0f && sinceLast >= 0f && sinceLast < _minInterval) return false;
 
             int count = VariantCount;
             if (count == 0) return false;

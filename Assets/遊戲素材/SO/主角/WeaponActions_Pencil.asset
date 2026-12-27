@@ -157,8 +157,8 @@ MonoBehaviour:
     sfxVolume: 1
     sfxNormalizedTime: 0
     voiceEnglish:
-    - {fileID: 8300000, guid: 267b0ce656d40e94e989b5a259801d41, type: 3}
-    - {fileID: 8300000, guid: 616c6abda31e879418dea040247671c3, type: 3}
+    - {fileID: 8300000, guid: ae3675c07964b0b4fb6b1a6103e3f572, type: 3}
+    - {fileID: 8300000, guid: 6ebbfd30bcc917648bd12a10f9377aa4, type: 3}
     voiceTaiwanese:
     - {fileID: 8300000, guid: 1ba69e30b9f8a9e4f87618c3ae339071, type: 3}
     voiceVolume: 1
@@ -224,7 +224,7 @@ MonoBehaviour:
     sfxNormalizedTime: 0
     voiceEnglish:
     - {fileID: 8300000, guid: 6f90f57bd712ae8459c012fddd1a8987, type: 3}
-    - {fileID: 8300000, guid: 9d500384d3993f64b9dd4bd4d0d7538c, type: 3}
+    - {fileID: 8300000, guid: 4888043d954da0944ab15f0712ed0efc, type: 3}
     voiceTaiwanese:
     - {fileID: 8300000, guid: bfd32cf6b152bd540a947ac5821a0352, type: 3}
     - {fileID: 8300000, guid: d4ae58c1b1a513d4b9c2587e93201820, type: 3}
@@ -317,9 +317,23 @@ MonoBehaviour:
       sfx: []
       sfxVolume: 1
       sfxNormalizedTime: 0
-      voiceEnglish: []
-      voiceTaiwanese: []
+      voiceEnglish:
+      - {fileID: 8300000, guid: 2865b3fa1feec9047ac4ced6c61835a1, type: 3}
+      - {fileID: 8300000, guid: 460e320892b4fa04cb23191089ebfe1b, type: 3}
+      - {fileID: 8300000, guid: 767081c19bb1ad141aa9984edfb1fe2b, type: 3}
+      - {fileID: 8300000, guid: c7a83d27045eaa84983bf8a7d651f51c, type: 3}
+      - {fileID: 8300000, guid: d1969a18202454d438bb72878546bb27, type: 3}
+      - {fileID: 8300000, guid: be2e970487b634e469734cff84434dc5, type: 3}
+      voiceTaiwanese:
+      - {fileID: 8300000, guid: 2865b3fa1feec9047ac4ced6c61835a1, type: 3}
+      - {fileID: 8300000, guid: 460e320892b4fa04cb23191089ebfe1b, type: 3}
+      - {fileID: 8300000, guid: 767081c19bb1ad141aa9984edfb1fe2b, type: 3}
+      - {fileID: 8300000, guid: c7a83d27045eaa84983bf8a7d651f51c, type: 3}
+      - {fileID: 8300000, guid: d1969a18202454d438bb72878546bb27, type: 3}
+      - {fileID: 8300000, guid: be2e970487b634e469734cff84434dc5, type: 3}
       voiceVolume: 1
+      voiceChance: 0.5
+      voiceIsShout: 1
       voiceNormalizedTime: 0
       vfx:
       - prefab: {fileID: 8662500761505484649, guid: 718835a27c25f1241b9fe9e1e7438433, type: 3}
@@ -364,9 +378,23 @@ MonoBehaviour:
       sfx: []
       sfxVolume: 1
       sfxNormalizedTime: 0
-      voiceEnglish: []
-      voiceTaiwanese: []
+      voiceEnglish:
+      - {fileID: 8300000, guid: 2865b3fa1feec9047ac4ced6c61835a1, type: 3}
+      - {fileID: 8300000, guid: 460e320892b4fa04cb23191089ebfe1b, type: 3}
+      - {fileID: 8300000, guid: 767081c19bb1ad141aa9984edfb1fe2b, type: 3}
+      - {fileID: 8300000, guid: c7a83d27045eaa84983bf8a7d651f51c, type: 3}
+      - {fileID: 8300000, guid: d1969a18202454d438bb72878546bb27, type: 3}
+      - {fileID: 8300000, guid: be2e970487b634e469734cff84434dc5, type: 3}
+      voiceTaiwanese:
+      - {fileID: 8300000, guid: 2865b3fa1feec9047ac4ced6c61835a1, type: 3}
+      - {fileID: 8300000, guid: 460e320892b4fa04cb23191089ebfe1b, type: 3}
+      - {fileID: 8300000, guid: 767081c19bb1ad141aa9984edfb1fe2b, type: 3}
+      - {fileID: 8300000, guid: c7a83d27045eaa84983bf8a7d651f51c, type: 3}
+      - {fileID: 8300000, guid: d1969a18202454d438bb72878546bb27, type: 3}
+      - {fileID: 8300000, guid: be2e970487b634e469734cff84434dc5, type: 3}
       voiceVolume: 1
+      voiceChance: 0.5
+      voiceIsShout: 1
       voiceNormalizedTime: 0
       vfx:
       - prefab: {fileID: 8662500761505484649, guid: 718835a27c25f1241b9fe9e1e7438433, type: 3}
@@ -411,9 +439,23 @@ MonoBehaviour:
       sfx: []
       sfxVolume: 1
       sfxNormalizedTime: 0
-      voiceEnglish: []
-      voiceTaiwanese: []
+      voiceEnglish:
+      - {fileID: 8300000, guid: 2865b3fa1feec9047ac4ced6c61835a1, type: 3}
+      - {fileID: 8300000, guid: 460e320892b4fa04cb23191089ebfe1b, type: 3}
+      - {fileID: 8300000, guid: 767081c19bb1ad141aa9984edfb1fe2b, type: 3}
+      - {fileID: 8300000, guid: c7a83d27045eaa84983bf8a7d651f51c, type: 3}
+      - {fileID: 8300000, guid: d1969a18202454d438bb72878546bb27, type: 3}
+      - {fileID: 8300000, guid: be2e970487b634e469734cff84434dc5, type: 3}
+      voiceTaiwanese:
+      - {fileID: 8300000, guid: 2865b3fa1feec9047ac4ced6c61835a1, type: 3}
+      - {fileID: 8300000, guid: 460e320892b4fa04cb23191089ebfe1b, type: 3}
+      - {fileID: 8300000, guid: 767081c19bb1ad141aa9984edfb1fe2b, type: 3}
+      - {fileID: 8300000, guid: c7a83d27045eaa84983bf8a7d651f51c, type: 3}
+      - {fileID: 8300000, guid: d1969a18202454d438bb72878546bb27, type: 3}
+      - {fileID: 8300000, guid: be2e970487b634e469734cff84434dc5, type: 3}
       voiceVolume: 1
+      voiceChance: 0.5
+      voiceIsShout: 1
       voiceNormalizedTime: 0
       vfx:
       - prefab: {fileID: 8662500761505484649, guid: 50125936195a4ab4daa5280a0fbecfa1, type: 3}
@@ -472,9 +514,19 @@ MonoBehaviour:
       sfx: []
       sfxVolume: 1
       sfxNormalizedTime: 0
-      voiceEnglish: []
-      voiceTaiwanese: []
+      voiceEnglish:
+      - {fileID: 8300000, guid: 767081c19bb1ad141aa9984edfb1fe2b, type: 3}
+      - {fileID: 8300000, guid: ae59131f99cc70b42ac1792a2bc25e0a, type: 3}
+      - {fileID: 8300000, guid: c7a83d27045eaa84983bf8a7d651f51c, type: 3}
+      - {fileID: 8300000, guid: 7b875b4bfd0030a4580b4f8fd1cb76fc, type: 3}
+      voiceTaiwanese:
+      - {fileID: 8300000, guid: 767081c19bb1ad141aa9984edfb1fe2b, type: 3}
+      - {fileID: 8300000, guid: ae59131f99cc70b42ac1792a2bc25e0a, type: 3}
+      - {fileID: 8300000, guid: c7a83d27045eaa84983bf8a7d651f51c, type: 3}
+      - {fileID: 8300000, guid: 7b875b4bfd0030a4580b4f8fd1cb76fc, type: 3}
       voiceVolume: 1
+      voiceChance: 1
+      voiceIsShout: 1
       voiceNormalizedTime: 0
       vfx:
       - prefab: {fileID: 8662500761505484649, guid: e212bae2cc0582b4f8b5ac88ab9bce6d, type: 3}
@@ -526,9 +578,13 @@ MonoBehaviour:
       sfx: []
       sfxVolume: 1
       sfxNormalizedTime: 0
-      voiceEnglish: []
-      voiceTaiwanese: []
+      voiceEnglish:
+      - {fileID: 8300000, guid: ce4df526b7c786142b3df93b53026bb9, type: 3}
+      voiceTaiwanese:
+      - {fileID: 8300000, guid: ce4df526b7c786142b3df93b53026bb9, type: 3}
       voiceVolume: 1
+      voiceChance: 1
+      voiceIsShout: 1
       voiceNormalizedTime: 0
       vfx: []
     c2:
@@ -566,9 +622,13 @@ MonoBehaviour:
       sfx: []
       sfxVolume: 1
       sfxNormalizedTime: 0
-      voiceEnglish: []
-      voiceTaiwanese: []
+      voiceEnglish:
+      - {fileID: 8300000, guid: 3385d0a774f919b46a4669b740156ca2, type: 3}
+      voiceTaiwanese:
+      - {fileID: 8300000, guid: 8fb615ecdbb03f841b997e63de31b963, type: 3}
       voiceVolume: 1
+      voiceChance: 1
+      voiceIsShout: 0
       voiceNormalizedTime: 0
       vfx: []
     c3:
@@ -620,9 +680,13 @@ MonoBehaviour:
       sfx: []
       sfxVolume: 1
       sfxNormalizedTime: 0
-      voiceEnglish: []
-      voiceTaiwanese: []
+      voiceEnglish:
+      - {fileID: 8300000, guid: 16e9c79bd952ab2489be5c2fbc20cb09, type: 3}
+      voiceTaiwanese:
+      - {fileID: 8300000, guid: c7016ee3b41bcdc46b534e787c96dd71, type: 3}
       voiceVolume: 1
+      voiceChance: 1
+      voiceIsShout: 0
       voiceNormalizedTime: 0
       vfx:
       - prefab: {fileID: 8662500761505484649, guid: 6714c8880914bce4c87614b515d5de8a, type: 3}
@@ -674,9 +738,14 @@ MonoBehaviour:
       sfx: []
       sfxVolume: 1
       sfxNormalizedTime: 0
-      voiceEnglish: []
-      voiceTaiwanese: []
+      voiceEnglish:
+      - {fileID: 8300000, guid: ff5ce6fdf7f4c5f46b23de6d0b91111c, type: 3}
+      - {fileID: 8300000, guid: a8225233a74f9bd46a115236318fa35b, type: 3}
+      voiceTaiwanese:
+      - {fileID: 8300000, guid: 606e23fc0458acd4d857b79187d4ab38, type: 3}
       voiceVolume: 1
+      voiceChance: 1
+      voiceIsShout: 0
       voiceNormalizedTime: 0
       vfx: []
     pauseCombo:
@@ -714,9 +783,15 @@ MonoBehaviour:
       sfx: []
       sfxVolume: 1
       sfxNormalizedTime: 0
-      voiceEnglish: []
-      voiceTaiwanese: []
+      voiceEnglish:
+      - {fileID: 8300000, guid: 2865b3fa1feec9047ac4ced6c61835a1, type: 3}
+      - {fileID: 8300000, guid: 460e320892b4fa04cb23191089ebfe1b, type: 3}
+      voiceTaiwanese:
+      - {fileID: 8300000, guid: 2865b3fa1feec9047ac4ced6c61835a1, type: 3}
+      - {fileID: 8300000, guid: 460e320892b4fa04cb23191089ebfe1b, type: 3}
       voiceVolume: 1
+      voiceChance: 1
+      voiceIsShout: 1
       voiceNormalizedTime: 0
       vfx:
       - prefab: {fileID: 8662500761505484649, guid: 04b6fd3172ad4544995ccb83f72e14f3, type: 3}
@@ -764,9 +839,13 @@ MonoBehaviour:
       sfx: []
       sfxVolume: 1
       sfxNormalizedTime: 0
-      voiceEnglish: []
-      voiceTaiwanese: []
+      voiceEnglish:
+      - {fileID: 8300000, guid: ce4df526b7c786142b3df93b53026bb9, type: 3}
+      voiceTaiwanese:
+      - {fileID: 8300000, guid: ce4df526b7c786142b3df93b53026bb9, type: 3}
       voiceVolume: 1
+      voiceChance: 1
+      voiceIsShout: 1
       voiceNormalizedTime: 0
       vfx:
       - prefab: {fileID: 0}

@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.InputSystem.Utilities;
 using UnityEngine.InputSystem.Users;
 
 namespace PilgrimOfSin.StateMachine
@@ -12,21 +12,17 @@ namespace PilgrimOfSin.StateMachine
     [RequireComponent(typeof(PlayerInput))]
     public class PlayerInputReader : MonoBehaviour
     {
-        // ── 裝置配對修正 ─────────────────────────────────────────────
-        // 專案的 PlayerInputActions 定義了 Control Scheme 後，PlayerInput 只會回應
-        // 「目前 currentControlScheme 對應 group」的 binding，其他 group 的 binding
-        // 即使裝置已連接，事件也會被完全遮蔽、不會觸發任何 SendMessage 回呼。
-        //
-        // 【踩過的坑】一開始這裡曾經在 OnEnable 時主動把手把也預先配對進去，
-        // 結果反而讓問題更嚴重：Unity 的自動裝置切換是靠 InputUser.onUnpairedDeviceUsed
-        // 偵測「未配對裝置的操作」來觸發的——一旦手把被提前配對，它就永遠不會被
-        // 判定為「未配對裝置」，導致 currentControlScheme 永遠切不到 "Gamepad"，
-        // 手把對應的所有按鍵綁定（含攻擊、跳躍、翻滾、Pause…）從此完全失效，
-        // 而且比原本沒修的狀況更難發現。
-        //
-        // 正確做法：鍵盤/滑鼠是預設一開始就能用的裝置，直接配對；手把則刻意
-        // 保持「未配對」，改成訂閱 InputUser.onUnpairedDeviceUsed，偵測到玩家
-        // 第一次操作手把時，才呼叫 PerformPairingWithDevice 觸發配對＋切換 Scheme。
+        // ── 手把／鍵鼠隨時切換 ───────────────────────────────────────
+        // PlayerInput 只會回應「目前 currentControlScheme」的綁定，另一種裝置的事件會被完全遮蔽，
+        // 而且 SwitchCurrentControlScheme 會把另一種裝置解除配對，所以兩個方向都要自己切：
+        //   · 按鍵：訂閱 onAnyButtonPress。它在事件套用到裝置「之前」觸發，
+        //     先切好方案，這一下按鍵就會照新方案算，不會被吃掉。
+        //   · 搖桿、滑鼠移動不算按鍵：每幀跟 InputDeviceStyle（按鍵圖示用的「最後操作裝置」）對齊，
+        //     所以畫面上的圖示跟實際能用的裝置永遠一致。
+        // Unity 內建的自動切換（m_NeverAutoSwitchControlSchemes）是關掉的，不要再打開，會兩邊搶。
+        private const string GamepadScheme = "Gamepad";
+        private const string KeyboardMouseScheme = "Keyboard&Mouse";
+        private System.IDisposable _anyButton;
         private PlayerInput _playerInput;
 
         // ── 暫停備援鍵 ───────────────────────────────────────────────
@@ -47,51 +43,68 @@ namespace PilgrimOfSin.StateMachine
             if (Keyboard.current != null) PairDevice(Keyboard.current);
             if (Mouse.current != null) PairDevice(Mouse.current);
 
-            InputUser.onUnpairedDeviceUsed += OnUnpairedDeviceUsed;
+            _anyButton?.Dispose();
+            _anyButton = InputSystem.onAnyButtonPress.Call(control => SwitchTo(control.device));
         }
 
-        private void OnDisable() => InputUser.onUnpairedDeviceUsed -= OnUnpairedDeviceUsed;
-
-        private void OnUnpairedDeviceUsed(InputControl control, InputEventPtr eventPtr)
+        private void OnDisable()
         {
-            if (control.device is Gamepad gamepad)
-            {
-                PairDevice(gamepad);
-                // 關掉 Unity 內建自動切換（m_NeverAutoSwitchControlSchemes）後，
-                // 配對本身不會再順便切換 currentControlScheme，要在這裡手動補上，
-                // 否則手把第一次被摸到那一下只完成配對、方案還沒切過去，
-                // 導致那次按鍵對應的 Action 用舊方案判斷、被吃掉，要按第二次才有反應。
-                if (_playerInput.currentControlScheme != "Gamepad")
-                    _playerInput.SwitchCurrentControlScheme("Gamepad", gamepad);
-            }
+            _anyButton?.Dispose();
+            _anyButton = null;
+        }
+
+        private void Update()
+        {
+            bool wantGamepad = InputDeviceStyle.IsGamepad;
+            if (wantGamepad == (_playerInput.currentControlScheme == GamepadScheme)) return;
+            SwitchTo(wantGamepad ? PushedGamepad() : (InputDevice)Keyboard.current ?? Mouse.current);
+        }
+
+        // 接了兩支手把時，Gamepad.current 不一定是正在推的那支，所以先找搖桿有推的
+        private static Gamepad PushedGamepad()
+        {
+            var pads = Gamepad.all;
+            for (int i = 0; i < pads.Count; i++)
+                if (pads[i].leftStick.ReadValue().magnitude > 0.5f || pads[i].rightStick.ReadValue().magnitude > 0.5f)
+                    return pads[i];
+            return Gamepad.current;
+        }
+
+        /// <summary>切到這個裝置所屬的方案；已經在用就什麼都不做。</summary>
+        private void SwitchTo(InputDevice device)
+        {
+            if (device == null || !_playerInput.isActiveAndEnabled || !_playerInput.user.valid) return;
+
+            bool isGamepad = device is Gamepad;
+            if (!isGamepad && !(device is Keyboard) && !(device is Mouse)) return;
+
+            string scheme = isGamepad ? GamepadScheme : KeyboardMouseScheme;
+            if (_playerInput.currentControlScheme == scheme && IsPaired(device)) return;
+
+            // 舊裝置按著的方向不會再收到「放開」，先歸零，免得角色一直走；新裝置按著的會重新送進來
+            MoveInput = Vector2.zero;
+            CameraRotateInput = Vector2.zero;
+
+            if (isGamepad)
+                _playerInput.SwitchCurrentControlScheme(scheme, device);
+            else if (Keyboard.current != null && Mouse.current != null)
+                _playerInput.SwitchCurrentControlScheme(scheme, Keyboard.current, Mouse.current);
+            else
+                _playerInput.SwitchCurrentControlScheme(scheme, device);
+        }
+
+        private bool IsPaired(InputDevice device)
+        {
+            var paired = _playerInput.user.pairedDevices;
+            for (int i = 0; i < paired.Count; i++)
+                if (paired[i] == device) return true;
+            return false;
         }
 
         private void PairDevice(InputDevice device)
         {
-            var paired = _playerInput.user.pairedDevices;
-            for (int i = 0; i < paired.Count; i++)
-                if (paired[i] == device) return;
-
+            if (IsPaired(device)) return;
             InputUser.PerformPairingWithDevice(device, _playerInput.user);
-        }
-
-        // 保險機制：onUnpairedDeviceUsed 理論上會在玩家第一次操作手把時自動觸發配對，
-        // 但這個機制依賴 Unity 內部事件時序，曾在測試環境下出現沒有如預期觸發的情況。
-        // 這裡額外主動輪詢手把是否有按鍵操作，確保就算內建機制沒生效，手把也一定能用。
-        private void Update()
-        {
-            var gamepad = Gamepad.current;
-            if (gamepad == null || _playerInput.currentControlScheme == "Gamepad") return;
-
-            foreach (var control in gamepad.allControls)
-            {
-                if (control is UnityEngine.InputSystem.Controls.ButtonControl button && button.wasPressedThisFrame)
-                {
-                    PairDevice(gamepad);
-                    _playerInput.SwitchCurrentControlScheme("Gamepad", gamepad);
-                    break;
-                }
-            }
         }
 
         // ── 移動 ─────────────────────────────────────────────────────

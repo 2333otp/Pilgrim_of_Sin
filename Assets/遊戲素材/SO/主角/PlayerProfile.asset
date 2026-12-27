@@ -40,8 +40,13 @@ MonoBehaviour:
     sfx: []
     sfxVolume: 1
     sfxNormalizedTime: 0
-    voiceEnglish: []
-    voiceTaiwanese: []
+    voiceEnglish:
+    - {fileID: 8300000, guid: 9d500384d3993f64b9dd4bd4d0d7538c, type: 3}
+    - {fileID: 8300000, guid: 89bd687d8449f7c48a35300483b89ec2, type: 3}
+    - {fileID: 8300000, guid: c28573b12b6c64a4583945904ff4f5a5, type: 3}
+    - {fileID: 8300000, guid: dd73148d277ccc34c90f704a344e664a, type: 3}
+    voiceTaiwanese:
+    - {fileID: 8300000, guid: 72429090d82a08a4cb922948d00c5c2b, type: 3}
     voiceVolume: 1
     voiceNormalizedTime: 0
     vfx:

@@ -63,6 +63,11 @@ namespace PilgrimOfSin.StateMachine
         public AudioClip[] voiceEnglish = new AudioClip[0];
         public AudioClip[] voiceTaiwanese = new AudioClip[0];
         [Range(0f, 1f)] public float voiceVolume = 1f;
+        [Range(0f, 1f)]
+        [Tooltip("配音播放機率。1 = 每次出這一招都講；0.33 = 大約三次講一次；0 = 不講。\n常按的招式調低，比較不會吵。")]
+        public float voiceChance = 1f;
+        [Tooltip("勾選 = 喊聲（哈、哼）：有台詞正在講的時候不喊。\n不勾 = 台詞：會把別招的前一句淡出；同一招的還沒講完就不重講。")]
+        public bool voiceIsShout;
         [Range(0f, 1f)] public float voiceNormalizedTime;
 
         public PlayerVfxEntry[] vfx = new PlayerVfxEntry[0];

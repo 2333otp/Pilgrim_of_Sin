@@ -214,7 +214,7 @@ namespace PilgrimOfSin
 
         private void HandleVolumeSubPanelNav()
         {
-            if (_volumeSliders == null)
+            if (_volumeSliders == null || _volumeSliders.Length == 0) // 編輯器重新編譯後，null 陣列會變成空陣列
                 _volumeSliders = new[] { _masterSlider, _musicSlider, _sfxSlider, _voiceSlider };
 
             if (_navCooldown <= 0f && Gamepad.current != null)

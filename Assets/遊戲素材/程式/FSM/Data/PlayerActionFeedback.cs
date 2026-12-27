@@ -134,7 +134,10 @@ namespace PilgrimOfSin.StateMachine
             float length = move.Duration;
 
             Schedule(move.sfxNormalizedTime * length, () => PlayRandom(move.sfx, move.sfxVolume));
-            Schedule(move.voiceNormalizedTime * length, () => PlayRandom(move.GetVoice(GameLanguage.Current), move.voiceVolume));
+            // 播放機率：Random.value 可能剛好等於 1，所以機率 1 要直接放行
+            if (move.voiceChance >= 1f || Random.value < move.voiceChance)
+                Schedule(move.voiceNormalizedTime * length, () => Speak(move.GetVoice(GameLanguage.Current), move.voiceVolume, move,
+                    move.voiceIsShout ? PlayerVoiceKind.Shout : PlayerVoiceKind.Line));
 
             if (move.vfx == null) return;
             foreach (var v in move.vfx)
@@ -151,7 +154,7 @@ namespace PilgrimOfSin.StateMachine
 
             Schedule(entry.sfxNormalizedTime * length, () => PlayRandom(entry.sfx, entry.sfxVolume));
             // 配音依目前語言取清單，在觸發的當下才決定（中途切換語言也會立刻生效）
-            Schedule(entry.voiceNormalizedTime * length, () => PlayRandom(entry.GetVoice(GameLanguage.Current), entry.voiceVolume));
+            Schedule(entry.voiceNormalizedTime * length, () => Speak(entry.GetVoice(GameLanguage.Current), entry.voiceVolume, entry, KindOf(entry)));
 
             if (entry.vfx == null) return;
             foreach (var v in entry.vfx)
@@ -178,13 +181,33 @@ namespace PilgrimOfSin.StateMachine
         // 每份清單上次抽到第幾個，有 2 個以上音檔時避免連續兩次播到同一個
         private readonly Dictionary<AudioClip[], int> _lastPick = new Dictionary<AudioClip[], int>();
 
-        /// <summary>從清單隨機播一個音檔（跳過空格，空清單什麼都不做）。</summary>
+        /// <summary>從清單隨機播一個音效（跳過空格，空清單什麼都不做）。</summary>
         private void PlayRandom(AudioClip[] list, float volume)
+            => SfxPlayer.PlayClip(PickRandom(list), volume, 1f, _profile != null ? _profile.mixerGroup : null, 0f, transform.position);
+
+        // ── 配音：同一時間只講一句，規則見 PlayerVoicePlayer ──────────────
+        private PlayerVoicePlayer _voice;
+        public PlayerVoicePlayer Voice => _voice ??= new PlayerVoicePlayer(this);
+
+        private void Speak(AudioClip[] list, float volume, object owner, PlayerVoiceKind kind)
         {
-            if (list == null || list.Length == 0) return;
+            if (!Voice.CanSpeak(owner, kind)) return; // 先問再抽，沒播的不算進「上次抽到」
+            Voice.Speak(PickRandom(list), volume, owner, kind, _profile != null ? _profile.mixerGroup : null);
+        }
+
+        private static PlayerVoiceKind KindOf(PlayerActionEntry entry) => entry.action switch
+        {
+            PlayerActionId.SpecialSkill or PlayerActionId.Damaged or PlayerActionId.Death => PlayerVoiceKind.Forced,
+            _ => PlayerVoiceKind.Line,
+        };
+
+        /// <summary>從清單隨機抽一個音檔（跳過空格，空清單回傳 null）。</summary>
+        private AudioClip PickRandom(AudioClip[] list)
+        {
+            if (list == null || list.Length == 0) return null;
             int count = 0;
             foreach (var c in list) if (c != null) count++;
-            if (count == 0) return;
+            if (count == 0) return null;
 
             int pick = Random.Range(0, count);
             if (count > 1 && _lastPick.TryGetValue(list, out int last) && pick == last)
@@ -194,10 +217,9 @@ namespace PilgrimOfSin.StateMachine
             foreach (var c in list)
             {
                 if (c == null) continue;
-                if (pick-- != 0) continue;
-                SfxPlayer.PlayClip(c, volume, 1f, _profile != null ? _profile.mixerGroup : null, 0f, transform.position);
-                return;
+                if (pick-- == 0) return c;
             }
+            return null;
         }
 
         private void CancelPending()
