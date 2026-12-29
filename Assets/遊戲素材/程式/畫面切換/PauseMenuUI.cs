@@ -839,7 +839,9 @@ namespace PilgrimOfSin
 
         private void OnResumeClicked()
         {
-            _playerController?.ResumeFromPause();
+            // 有玩家 FSM（Boss 場景）走 PausedState；HubScene 沒有 FSM，改呼叫開選單時傳入的關閉回呼
+            if (_playerController != null) _playerController.ResumeFromPause();
+            else _externalResume?.Invoke();
         }
 
         private void OnReturnHubClicked()

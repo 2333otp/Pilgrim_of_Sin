@@ -102,6 +102,7 @@ namespace PilgrimOfSin.StateMachine
         }
 
         private bool _pauseMenuOpen;
+        private int _pauseMenuClosedFrame = -1;
 
         private void Update()
         {
@@ -134,6 +135,8 @@ namespace PilgrimOfSin.StateMachine
                 return;
             }
             if (_pauseMenuOpen) return; // 選單開著時不處理選關輸入
+            // 選單剛在這一格關掉（例如用 ○ 按「繼續遊戲」）：同一下 ○ 不能再被當成「進入關卡」
+            if (Time.frameCount == _pauseMenuClosedFrame) return;
 
             if (_inputLocked) return;
 
@@ -204,6 +207,7 @@ namespace PilgrimOfSin.StateMachine
                 menu.Hide();
             }
             _pauseMenuOpen = false;
+            _pauseMenuClosedFrame = Time.frameCount;
         }
 
         private void SwitchFocus(int direction)
