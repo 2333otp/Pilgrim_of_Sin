@@ -94,7 +94,7 @@ MonoBehaviour:
     voiceVolume: 1
     voiceNormalizedTime: 0
     vfx:
-    - prefab: {fileID: 7629284104318295746, guid: b0c651a4715af8e42a6b026cecc85ae1, type: 3}
+    - prefab: {fileID: 0}
       boneName: 
       positionOffset: {x: 0, y: 0.5, z: 0}
       rotationOffset: {x: 0, y: 0, z: 0}
@@ -164,7 +164,7 @@ MonoBehaviour:
     voiceVolume: 1
     voiceNormalizedTime: 0
     vfx:
-    - prefab: {fileID: 7629284104318295746, guid: b0c651a4715af8e42a6b026cecc85ae1, type: 3}
+    - prefab: {fileID: 0}
       boneName: 
       positionOffset: {x: 0, y: 0, z: 0}
       rotationOffset: {x: 0, y: 0, z: 0}
@@ -336,7 +336,7 @@ MonoBehaviour:
       voiceIsShout: 1
       voiceNormalizedTime: 0
       vfx:
-      - prefab: {fileID: 8662500761505484649, guid: 718835a27c25f1241b9fe9e1e7438433, type: 3}
+      - prefab: {fileID: 0}
         boneName: 
         positionOffset: {x: 0.46, y: 1.72, z: 0.63}
         rotationOffset: {x: 60, y: -154, z: -36}
@@ -397,7 +397,7 @@ MonoBehaviour:
       voiceIsShout: 1
       voiceNormalizedTime: 0
       vfx:
-      - prefab: {fileID: 8662500761505484649, guid: 718835a27c25f1241b9fe9e1e7438433, type: 3}
+      - prefab: {fileID: 0}
         boneName: 
         positionOffset: {x: 0.08, y: 1.74, z: -0.26}
         rotationOffset: {x: 67, y: -30, z: 97}
@@ -458,7 +458,7 @@ MonoBehaviour:
       voiceIsShout: 1
       voiceNormalizedTime: 0
       vfx:
-      - prefab: {fileID: 8662500761505484649, guid: 50125936195a4ab4daa5280a0fbecfa1, type: 3}
+      - prefab: {fileID: 0}
         boneName: 
         positionOffset: {x: 0.52, y: 0.72, z: -0.36}
         rotationOffset: {x: 2, y: 111, z: -151}
@@ -529,14 +529,14 @@ MonoBehaviour:
       voiceIsShout: 1
       voiceNormalizedTime: 0
       vfx:
-      - prefab: {fileID: 8662500761505484649, guid: e212bae2cc0582b4f8b5ac88ab9bce6d, type: 3}
+      - prefab: {fileID: 0}
         boneName: 
         positionOffset: {x: -0.02, y: 1.21, z: -0.13}
         rotationOffset: {x: 70, y: -37, z: 108}
         normalizedTime: 0.13
         followBone: 0
         lifetime: 1.5
-      - prefab: {fileID: 8662500761505484649, guid: e212bae2cc0582b4f8b5ac88ab9bce6d, type: 3}
+      - prefab: {fileID: 0}
         boneName: 
         positionOffset: {x: 0.16, y: 1.49, z: -0.43}
         rotationOffset: {x: 45, y: -24, z: 98}
@@ -689,14 +689,14 @@ MonoBehaviour:
       voiceIsShout: 0
       voiceNormalizedTime: 0
       vfx:
-      - prefab: {fileID: 8662500761505484649, guid: 6714c8880914bce4c87614b515d5de8a, type: 3}
+      - prefab: {fileID: 0}
         boneName: 
         positionOffset: {x: -0.15, y: 0.97, z: 0.06}
         rotationOffset: {x: 2, y: 110, z: -167}
         normalizedTime: 0.39
         followBone: 0
         lifetime: 1.5
-      - prefab: {fileID: 8662500761505484649, guid: 6714c8880914bce4c87614b515d5de8a, type: 3}
+      - prefab: {fileID: 0}
         boneName: 
         positionOffset: {x: -0.29, y: 0.83, z: 0.45}
         rotationOffset: {x: 23, y: 128, z: -48}
@@ -794,7 +794,7 @@ MonoBehaviour:
       voiceIsShout: 1
       voiceNormalizedTime: 0
       vfx:
-      - prefab: {fileID: 8662500761505484649, guid: 04b6fd3172ad4544995ccb83f72e14f3, type: 3}
+      - prefab: {fileID: 0}
         boneName: 
         positionOffset: {x: -0.25, y: 1.38, z: -0.01}
         rotationOffset: {x: 53, y: 84, z: -152}

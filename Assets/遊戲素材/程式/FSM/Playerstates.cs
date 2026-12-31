@@ -1651,7 +1651,13 @@ namespace PilgrimOfSin.StateMachine
 
         public override void Enter()
         {
-            PlayAnimation("Death");
+            // 走路/跑步中死亡時 IsMoving 還是 true，Any State → Locomotion 會把死亡動畫切回跑步（原地跑、沒倒下）。
+            SetAnimBool("IsMoving", false);
+            SetAnimBool("IsSprinting", false);
+            ClearPendingTriggers();
+            // 不用 Trigger：剛進受傷/待機的淡入期間會被擋下，死亡動畫會慢半拍（同 DamagedState）。
+            Anim.CrossFadeInFixedTime("Death", 0.1f, 0);
+            Player.Feedback?.NotifyState("Death");
             Player.OnDeath();
             BossResultPortal.Instance?.OnPlayerDefeated();
         }

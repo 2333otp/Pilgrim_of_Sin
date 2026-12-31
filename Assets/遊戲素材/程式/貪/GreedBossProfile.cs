@@ -375,11 +375,15 @@ namespace PilgrimOfSin.StateMachine
         public float kickCamBlendIn = 0.6f;
 
         [Range(0f, 1f)]
+        [Tooltip("飛行路徑飛到這個比例就把鏡頭交回玩家（開始淡回操作視角）。越小越早。\n0.7 = 繞完、開始滑翔切入定位點的時候。1 = 飛行中不交回，改由下面的踢翻比例決定。")]
+        public float kickCamFlightReleaseRatio = 0.7f;
+
+        [Range(0f, 1f)]
         [Tooltip("踢翻動畫播到這個比例就把鏡頭交回玩家（開始淡回操作視角）。越小越早，讓玩家有時間看清楚俯衝。\n1 = 踢翻動畫播完才交回。")]
         public float kickCamReleaseRatio = 0.4f;
 
         [Min(0f)] [Tooltip("淡回操作視角的秒數。")]
-        public float kickCamBlendOut = 0.4f;
+        public float kickCamBlendOut = 1.5f;
 
         [Header("踢翻 (Kick)")]
         [Tooltip("踢翻：例如踢擊聲、喊聲（時間點可對到下面的踢中幀）。")]

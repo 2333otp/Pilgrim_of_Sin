@@ -5935,6 +5935,7 @@ GameObject:
   - component: {fileID: 887541780736691224}
   - component: {fileID: 6216259317191791587}
   - component: {fileID: 2041897892862566258}
+  - component: {fileID: 9006944754455316305}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -6267,6 +6268,30 @@ MonoBehaviour:
   _beamRadius: 0.13
   _beamFadeTime: 0.16
   _recoil: 0.22
+--- !u!114 &9006944754455316305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5310141309194871582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90d3eabe738b2b04da5181108a180a59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PilgrimOfSin.StateMachine.PlayerSleevePhysics
+  _pencil: 1
+  _brush: 1
+  _paintKnife: 1
+  _palette: 1
+  _twist: 1
+  _maxTwist: 110
+  _gravity: 0.8
+  _follow: 14
+  _torsoRadius: 0.12
+  _thighRadius: 0.09
+  _sleeveRadius: 0.09
+  _purseRadius: 0.05
 --- !u!1 &5310222708462966727
 GameObject:
   m_ObjectHideFlags: 0

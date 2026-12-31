@@ -63,6 +63,7 @@ namespace PilgrimOfSin.StateMachine
         private Transform _cineTarget;
         private Vector3 _cinePos;
         private Vector3 _cineLook, _cineLookVelocity;
+        private Vector3 _cineReleaseLook;   // 交回時視線要停下來的點
         private float _cineLookHeight, _cineLookSmooth;
 
         /// <summary>演出鏡頭進行中（含淡回操作鏡頭的過程）。</summary>
@@ -107,8 +108,10 @@ namespace PilgrimOfSin.StateMachine
         /// <summary>結束演出鏡頭，用 BeginFollowShot 給的 blendOut 秒數淡回操作鏡頭。重複呼叫無害。</summary>
         public void EndFollowShot()
         {
-            if (!_cineActive) return;
+            if (!_cineActive || !_cineHolding) return;
             _cineHolding = false;
+            // 交回時不再追目標，順著目前的轉動慣性停下來；一邊追一邊淡回，鏡頭會被兩邊拉扯
+            _cineReleaseLook = _cineLook + _cineLookVelocity * _cineLookSmooth;
         }
 
         /// <summary>演出鏡頭疊在操作鏡頭上（操作鏡頭照常算，淡出時才接得回去）。</summary>
@@ -120,7 +123,9 @@ namespace PilgrimOfSin.StateMachine
             else
                 _cineWeight = _cineBlendOut > 0f ? Mathf.MoveTowards(_cineWeight, 0f, dt / _cineBlendOut) : 0f;
 
-            if (_cineTarget != null)
+            if (!_cineHolding)
+                _cineLook = Vector3.SmoothDamp(_cineLook, _cineReleaseLook, ref _cineLookVelocity, _cineLookSmooth);
+            else if (_cineTarget != null)
                 _cineLook = Vector3.SmoothDamp(_cineLook, _cineTarget.position + Vector3.up * _cineLookHeight,
                                                ref _cineLookVelocity, _cineLookSmooth);
 

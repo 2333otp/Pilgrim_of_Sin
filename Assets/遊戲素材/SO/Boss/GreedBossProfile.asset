@@ -339,8 +339,9 @@ MonoBehaviour:
     kickCamLookHeight: 2
     kickCamPullBack: 3
     kickCamBlendIn: 0.6
+    kickCamFlightReleaseRatio: 0.7
     kickCamReleaseRatio: 0.4
-    kickCamBlendOut: 0.4
+    kickCamBlendOut: 1.5
     kick:
       stateName: Kick
       clip: {fileID: 2830126056256830266, guid: 6f743dc9cd84cc240a0622d321c7c850, type: 3}

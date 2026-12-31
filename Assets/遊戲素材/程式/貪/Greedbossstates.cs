@@ -533,6 +533,8 @@ namespace PilgrimOfSin.StateMachine
                     if (!_travelling && !_arrived && Progress >= Mathf.Min(c.liftOffRatio, c.flyHoldRatio))
                         BeginTravel(OrbitPath(Boss.transform.position, _to, Boss.ScaleCenter, c), _to);
                     if (_travelling) StepTravel(dt, c.flySpeed, c.bankAngle, c.flyPitch);
+                    if (_travelling && c.kickCamFlightReleaseRatio < 1f && _pathDist >= _pathLen * c.kickCamFlightReleaseRatio)
+                        Boss.EndKickCamera();   // 飛行途中就交回鏡頭（重複呼叫無害）
                     if (_arrived)   // 到位後收起傾斜 / 前趴、轉向天秤（以身體中心為軸回正）
                         Boss.SetAirPose(_to, Quaternion.Slerp(Boss.transform.rotation, Quaternion.LookRotation(_kickFace), 1f - Mathf.Exp(-8f * dt)));
                     AdvanceAnim(dt, c.flyHoldRatio, _arrived, c.flyLoopEndRatio);
